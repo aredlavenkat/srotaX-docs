@@ -17,3 +17,5 @@ See [verification](docs/verification.md) for evidence and known limits. See [con
 Live site: https://docs.srotax.com/
 
 Pushes to `main` run checks and publish the generated site to `gh-pages`. GitHub Pages serves that branch at the custom domain recorded in `docs/CNAME`. Pull requests run checks without deployment.
+
+Operator guidance: [observability](docs/operations/observability.md) covers health probes, OpenTelemetry configuration, collection and troubleshooting. The downloadable Collector example mirrors `srotax-backend/monitoring/otel-collector.yaml`; refresh it when the backend example changes.
