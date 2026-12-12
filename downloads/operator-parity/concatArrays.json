@@ -16,14 +16,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concatArrays array[0]: null",
@@ -42,14 +43,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concatArrays array[0]: missing",
@@ -66,14 +68,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concatArrays array[0]: zero",
@@ -92,15 +95,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not int",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays array[0]: negative",
@@ -119,15 +124,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not int",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays array[0]: decimal",
@@ -146,15 +153,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not double",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays array[0]: numeric string",
@@ -173,15 +182,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not string",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays array[0]: text",
@@ -200,15 +211,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not string",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays array[0]: empty string",
@@ -227,15 +240,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not string",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays array[0]: boolean",
@@ -254,15 +269,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not bool",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays array[0]: false",
@@ -281,15 +298,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not bool",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays array[0]: typed date",
@@ -310,15 +329,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not date",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays array[0]: decimal128",
@@ -339,15 +360,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not decimal",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays array[0]: empty array",
@@ -366,14 +389,15 @@
       "probe": []
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"2\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concatArrays array[0]: numeric array",
@@ -396,14 +420,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}, {\"$numberInt\": \"2\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concatArrays array[0]: mixed array",
@@ -427,14 +452,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, null, \"x\", {\"$numberInt\": \"3\"}, {\"$numberInt\": \"2\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, null, \"x\", {\"$numberInt\": \"3\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, null, \"x\", {\"$numberInt\": \"3\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concatArrays array[0]: nested array",
@@ -461,14 +487,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}], [{\"$numberInt\": \"3\"}], {\"$numberInt\": \"2\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}], [{\"$numberInt\": \"3\"}], {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}], [{\"$numberInt\": \"3\"}], {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concatArrays array[0]: empty object",
@@ -487,15 +514,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not object",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays array[0]: object",
@@ -516,15 +545,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not object",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays array[0]: ISO date string",
@@ -543,15 +574,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not string",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays array[1]: null",
@@ -570,14 +603,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concatArrays array[1]: missing",
@@ -594,14 +628,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concatArrays array[1]: zero",
@@ -620,15 +655,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not int",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays array[1]: negative",
@@ -647,15 +684,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not int",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays array[1]: decimal",
@@ -674,15 +713,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not double",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays array[1]: numeric string",
@@ -701,15 +742,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not string",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays array[1]: text",
@@ -728,15 +771,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not string",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays array[1]: empty string",
@@ -755,15 +800,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not string",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays array[1]: boolean",
@@ -782,15 +829,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not bool",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays array[1]: false",
@@ -809,15 +858,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not bool",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays array[1]: typed date",
@@ -838,15 +889,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not date",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays array[1]: decimal128",
@@ -867,15 +920,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not decimal",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays array[1]: empty array",
@@ -894,14 +949,15 @@
       "probe": []
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"1\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concatArrays array[1]: numeric array",
@@ -924,14 +980,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concatArrays array[1]: mixed array",
@@ -955,14 +1012,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"1\"}, null, \"x\", {\"$numberInt\": \"3\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"1\"}, null, \"x\", {\"$numberInt\": \"3\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"1\"}, null, \"x\", {\"$numberInt\": \"3\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concatArrays array[1]: nested array",
@@ -989,14 +1047,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}], [{\"$numberInt\": \"3\"}]]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}], [{\"$numberInt\": \"3\"}]]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}], [{\"$numberInt\": \"3\"}]]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concatArrays array[1]: empty object",
@@ -1015,15 +1074,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not object",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays array[1]: object",
@@ -1044,15 +1105,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not object",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays array[1]: ISO date string",
@@ -1071,15 +1134,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays only works with arrays"
+      "message": "$concatArrays only works with arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concatArrays only supports arrays, not string",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concatArrays empty arguments",
@@ -1091,14 +1156,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": []}"
     },
     "mongo": {
       "bson": "{\"v\": []}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concatArrays unknown option",
@@ -1112,14 +1178,16 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concatArrays expects a list of arrays"
+      "message": "$concatArrays expects a list of arrays",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Failed to optimize pipeline :: caused by :: $concatArrays only supports arrays, not object",
       "code": 28664,
       "error": "Location28664"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   }
 ]

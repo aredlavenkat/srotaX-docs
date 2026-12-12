@@ -9,14 +9,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"0.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"0.0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"0.0\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$asin input: null",
@@ -30,14 +31,15 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$asin expects a numeric argument."
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$asin input: missing",
@@ -49,14 +51,15 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$asin expects a numeric argument."
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$asin input: zero",
@@ -70,14 +73,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"0.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"0.0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"0.0\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$asin input: negative",
@@ -91,15 +95,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$asin domain is [-1, 1]"
+      "message": "$asin domain is [-1, 1]",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: cannot apply $asin to -2, value must be in [-1,1]",
       "code": 50989,
       "error": "Location50989"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$asin input: decimal",
@@ -113,15 +119,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$asin domain is [-1, 1]"
+      "message": "$asin domain is [-1, 1]",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: cannot apply $asin to 2.5, value must be in [-1,1]",
       "code": 50989,
       "error": "Location50989"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$asin input: numeric string",
@@ -135,15 +143,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$asin expects a numeric argument."
+      "message": "$asin expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $asin only supports numeric types, not string",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$asin input: text",
@@ -157,15 +167,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$asin expects a numeric argument."
+      "message": "$asin expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $asin only supports numeric types, not string",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$asin input: empty string",
@@ -179,15 +191,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$asin expects a numeric argument."
+      "message": "$asin expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $asin only supports numeric types, not string",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$asin input: boolean",
@@ -201,15 +215,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$asin expects a numeric argument."
+      "message": "$asin expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $asin only supports numeric types, not bool",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$asin input: false",
@@ -223,15 +239,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$asin expects a numeric argument."
+      "message": "$asin expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $asin only supports numeric types, not bool",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$asin input: typed date",
@@ -247,15 +265,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$asin expects a numeric argument."
+      "message": "$asin expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $asin only supports numeric types, not date",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$asin input: decimal128",
@@ -271,15 +291,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$asin domain is [-1, 1]"
+      "message": "$asin argument is outside the supported decimal domain",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: cannot apply $asin to 1.25, value must be in [-1,1]",
       "code": 50989,
       "error": "Location50989"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$asin input: empty array",
@@ -293,15 +315,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$asin expects a numeric argument."
+      "message": "$asin expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $asin only supports numeric types, not array",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$asin input: numeric array",
@@ -319,15 +343,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$asin expects a numeric argument."
+      "message": "$asin expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $asin only supports numeric types, not array",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$asin input: mixed array",
@@ -346,15 +372,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$asin expects a numeric argument."
+      "message": "$asin expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $asin only supports numeric types, not array",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$asin input: nested array",
@@ -376,15 +404,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$asin expects a numeric argument."
+      "message": "$asin expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $asin only supports numeric types, not array",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$asin input: empty object",
@@ -398,15 +428,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$asin expects a numeric argument."
+      "message": "$asin expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $asin only supports numeric types, not object",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$asin input: object",
@@ -422,15 +454,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$asin expects a numeric argument."
+      "message": "$asin expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $asin only supports numeric types, not object",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$asin input: ISO date string",
@@ -444,15 +478,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$asin expects a numeric argument."
+      "message": "$asin expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $asin only supports numeric types, not string",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$asin empty arguments",
@@ -464,15 +500,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$asin expects a numeric argument."
+      "message": "$asin expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $asin takes exactly 1 arguments. 0 were passed in.",
       "code": 16020,
       "error": "Location16020"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$asin unknown option",
@@ -486,14 +524,16 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$asin expects a numeric argument."
+      "message": "$asin expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Failed to optimize pipeline :: caused by :: $asin only supports numeric types, not object",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   }
 ]

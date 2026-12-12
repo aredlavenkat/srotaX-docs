@@ -9,14 +9,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberLong\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberLong\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberLong\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toLong input: null",
@@ -30,14 +31,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toLong input: missing",
@@ -49,14 +51,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toLong input: zero",
@@ -70,14 +73,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberLong\": \"0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberLong\": \"0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberLong\": \"0\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toLong input: negative",
@@ -91,14 +95,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberLong\": \"-2\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberLong\": \"-2\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberLong\": \"-2\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toLong input: decimal",
@@ -112,14 +117,15 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberLong\": \"2\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberLong\": \"2\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberLong\": \"2\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toLong input: numeric string",
@@ -133,14 +139,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberLong\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberLong\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberLong\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toLong input: text",
@@ -154,15 +161,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target long"
+      "message": "$convert failed for target long",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Failed to parse number 'hello' in $convert with no onError value: Did not consume whole string.",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toLong input: empty string",
@@ -176,15 +185,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target long"
+      "message": "$convert failed for target long",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Failed to parse number '' in $convert with no onError value: No digits",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toLong input: boolean",
@@ -198,14 +209,15 @@
       "probe": true
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberLong\": \"1\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberLong\": \"1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberLong\": \"1\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toLong input: false",
@@ -219,14 +231,15 @@
       "probe": false
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberLong\": \"0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberLong\": \"0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberLong\": \"0\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toLong input: typed date",
@@ -242,14 +255,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberLong\": \"1768489200000\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberLong\": \"1768489200000\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberLong\": \"1768489200000\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toLong input: decimal128",
@@ -265,14 +279,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberLong\": \"1\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberLong\": \"1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberLong\": \"1\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toLong input: empty array",
@@ -286,15 +301,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target long"
+      "message": "$convert failed for target long",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from array to long in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toLong input: numeric array",
@@ -312,15 +329,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target long"
+      "message": "$convert failed for target long",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from array to long in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toLong input: mixed array",
@@ -339,15 +358,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target long"
+      "message": "$convert failed for target long",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from array to long in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toLong input: nested array",
@@ -369,15 +390,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target long"
+      "message": "$convert failed for target long",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from array to long in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toLong input: empty object",
@@ -391,15 +414,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target long"
+      "message": "$convert failed for target long",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from object to long in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toLong input: object",
@@ -415,15 +440,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target long"
+      "message": "$convert failed for target long",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from object to long in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toLong input: ISO date string",
@@ -437,15 +464,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target long"
+      "message": "$convert failed for target long",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Failed to parse number '2026-01-15T15:00:00Z' in $convert with no onError value: Did not consume whole string.",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toLong empty arguments",
@@ -457,15 +486,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target long"
+      "message": "$convert failed for target long",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $toLong requires a single argument, got 0",
       "code": 50723,
       "error": "Location50723"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toLong unknown option",
@@ -479,14 +510,16 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target long"
+      "message": "$convert failed for target long",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Failed to optimize pipeline :: caused by :: Unsupported conversion from object to long in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   }
 ]

@@ -7032,7 +7032,7 @@
 
 <h1 id="anyelementtrue">$anyElementTrue</h1>
 <h2 id="definition">Definition</h2>
-<p>Tests whether any array value is truthy under Fluxion coercion.</p>
+<p>Tests whether any array value is truthy under MongoDB coercion.</p>
 <p><strong>Expression operator</strong> · Sets · Studio Visual: available. Studio validates the complete expression separately.</p>
 <h2 id="syntax">Syntax</h2>
 <div class="highlight"><pre><span></span><code>{ "$anyElementTrue": [ &lt;array&gt; ] }
@@ -7072,37 +7072,37 @@
 <tr>
 <td>null</td>
 <td>null</td>
-<td>false</td>
+<td>Error 17041 — $anyElementTrue's argument must be an array, but is null</td>
 </tr>
 <tr>
 <td>missing</td>
 <td>Field absent</td>
-<td>false</td>
+<td>Error 17041 — $anyElementTrue's argument must be an array, but is missing</td>
 </tr>
 <tr>
 <td>decimal</td>
 <td>2.5</td>
-<td>true</td>
+<td>Error 17041 — $anyElementTrue's argument must be an array, but is double</td>
 </tr>
 <tr>
 <td>numeric string</td>
 <td>"12"</td>
-<td>true</td>
+<td>Error 17041 — $anyElementTrue's argument must be an array, but is string</td>
 </tr>
 <tr>
 <td>text</td>
 <td>"hello"</td>
-<td>true</td>
+<td>Error 17041 — $anyElementTrue's argument must be an array, but is string</td>
 </tr>
 <tr>
 <td>boolean</td>
 <td>true</td>
-<td>true</td>
+<td>Error 17041 — $anyElementTrue's argument must be an array, but is bool</td>
 </tr>
 <tr>
 <td>typed date</td>
 <td>{"$date":"2026-01-15T15:00:00Z"}</td>
-<td>true</td>
+<td>Error 17041 — $anyElementTrue's argument must be an array, but is date</td>
 </tr>
 <tr>
 <td>empty array</td>
@@ -7117,7 +7117,7 @@
 <tr>
 <td>object</td>
 <td>{"x":1}</td>
-<td>true</td>
+<td>Error 17041 — $anyElementTrue's argument must be an array, but is object</td>
 </tr>
 </tbody>
 </table>
@@ -7132,11 +7132,11 @@
 <tbody>
 <tr>
 <td>{"$anyElementTrue":[]}</td>
-<td>false</td>
+<td>Error 16020 — Expression $anyElementTrue takes exactly 1 arguments. 0 were passed in.</td>
 </tr>
 <tr>
 <td>{"$anyElementTrue":{"unexpected":1}}</td>
-<td>Error — $anyElementTrue expects an array.</td>
+<td>Error 17041 — $anyElementTrue's argument must be an array, but is object</td>
 </tr>
 </tbody>
 </table>
@@ -7172,62 +7172,62 @@
 <tr>
 <td>null</td>
 <td>null</td>
-<td>false</td>
+<td>Error 17041 — $anyElementTrue's argument must be an array, but is null</td>
 </tr>
 <tr>
 <td>missing</td>
 <td>Field absent</td>
-<td>false</td>
+<td>Error 17041 — $anyElementTrue's argument must be an array, but is missing</td>
 </tr>
 <tr>
 <td>zero</td>
 <td>0</td>
-<td>false</td>
+<td>Error 17041 — $anyElementTrue's argument must be an array, but is int</td>
 </tr>
 <tr>
 <td>negative</td>
 <td>-2</td>
-<td>true</td>
+<td>Error 17041 — $anyElementTrue's argument must be an array, but is int</td>
 </tr>
 <tr>
 <td>decimal</td>
 <td>2.5</td>
-<td>true</td>
+<td>Error 17041 — $anyElementTrue's argument must be an array, but is double</td>
 </tr>
 <tr>
 <td>numeric string</td>
 <td>"12"</td>
-<td>true</td>
+<td>Error 17041 — $anyElementTrue's argument must be an array, but is string</td>
 </tr>
 <tr>
 <td>text</td>
 <td>"hello"</td>
-<td>true</td>
+<td>Error 17041 — $anyElementTrue's argument must be an array, but is string</td>
 </tr>
 <tr>
 <td>empty string</td>
 <td>""</td>
-<td>false</td>
+<td>Error 17041 — $anyElementTrue's argument must be an array, but is string</td>
 </tr>
 <tr>
 <td>boolean</td>
 <td>true</td>
-<td>true</td>
+<td>Error 17041 — $anyElementTrue's argument must be an array, but is bool</td>
 </tr>
 <tr>
 <td>false</td>
 <td>false</td>
-<td>false</td>
+<td>Error 17041 — $anyElementTrue's argument must be an array, but is bool</td>
 </tr>
 <tr>
 <td>typed date</td>
 <td>{"$date":"2026-01-15T15:00:00Z"}</td>
-<td>true</td>
+<td>Error 17041 — $anyElementTrue's argument must be an array, but is date</td>
 </tr>
 <tr>
 <td>decimal128</td>
 <td>{"$numberDecimal":"1.25"}</td>
-<td>true</td>
+<td>Error 17041 — $anyElementTrue's argument must be an array, but is decimal</td>
 </tr>
 <tr>
 <td>empty array</td>
@@ -7252,122 +7252,32 @@
 <tr>
 <td>empty object</td>
 <td>{}</td>
-<td>true</td>
+<td>Error 17041 — $anyElementTrue's argument must be an array, but is object</td>
 </tr>
 <tr>
 <td>object</td>
 <td>{"x":1}</td>
-<td>true</td>
+<td>Error 17041 — $anyElementTrue's argument must be an array, but is object</td>
 </tr>
 <tr>
 <td>ISO date string</td>
 <td>"2026-01-15T15:00:00Z"</td>
-<td>true</td>
+<td>Error 17041 — $anyElementTrue's argument must be an array, but is string</td>
 </tr>
 </tbody>
 </table>
 </details>
 <h2 id="verification">Verification</h2>
+<p>Engine evidence: <strong>2026-12-12</strong>, Core <strong>0.1.7-SNAPSHOT</strong>. This is tested source behavior, not confirmation of deployment.</p>
 <p>This page records <strong>22 executed cases</strong>. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.</p>
-<p><a href="../../../downloads/operator-behavior/anyElementTrue.json">Download exact expressions, inputs and SrotaX results</a>. Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.</p>
+<p><a href="../../../downloads/operator-behavior/anyElementTrue.json">Download exact expressions, inputs and SrotaX results</a>. Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.</p>
 <!-- BEGIN MONGO PARITY -->
 <h2 id="mongodb-differences">MongoDB differences</h2>
-<p>Compared with <strong>MongoDB 9.0.4</strong>: <strong>5 exact BSON matches</strong>, <strong>1 both rejected</strong>, <strong>16 value/type/acceptance differences</strong>, <strong>0 object-field-order differences</strong>.</p>
+<p>Compared with recorded <strong>MongoDB 9.0.4</strong> results from <strong>2026-10-25</strong>: <strong>5 exact BSON matches</strong>, <strong>17 both rejected</strong>, <strong>0 value/type/acceptance differences</strong>, <strong>0 object-field-order differences</strong>.</p>
 <p>“Exact” includes numeric BSON types and object key order. A value of <code>3</code> as int32 differs from <code>3.0</code> as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.</p>
-<details>
-<summary>Show observed differences</summary>
-<table>
-<thead>
-<tr>
-<th>Tested case</th>
-<th>SrotaX</th>
-<th>MongoDB</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>array[0] / null</td>
-<td>false</td>
-<td>Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is null</td>
-</tr>
-<tr>
-<td>array[0] / missing</td>
-<td>false</td>
-<td>Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is missing</td>
-</tr>
-<tr>
-<td>array[0] / zero</td>
-<td>false</td>
-<td>Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is int</td>
-</tr>
-<tr>
-<td>array[0] / negative</td>
-<td>true</td>
-<td>Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is int</td>
-</tr>
-<tr>
-<td>array[0] / decimal</td>
-<td>true</td>
-<td>Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is double</td>
-</tr>
-<tr>
-<td>array[0] / numeric string</td>
-<td>true</td>
-<td>Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is string</td>
-</tr>
-<tr>
-<td>array[0] / text</td>
-<td>true</td>
-<td>Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is string</td>
-</tr>
-<tr>
-<td>array[0] / empty string</td>
-<td>false</td>
-<td>Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is string</td>
-</tr>
-<tr>
-<td>array[0] / boolean</td>
-<td>true</td>
-<td>Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is bool</td>
-</tr>
-<tr>
-<td>array[0] / false</td>
-<td>false</td>
-<td>Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is bool</td>
-</tr>
-<tr>
-<td>array[0] / typed date</td>
-<td>true</td>
-<td>Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is date</td>
-</tr>
-<tr>
-<td>array[0] / decimal128</td>
-<td>true</td>
-<td>Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is decimal</td>
-</tr>
-<tr>
-<td>array[0] / empty object</td>
-<td>true</td>
-<td>Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is object</td>
-</tr>
-<tr>
-<td>array[0] / object</td>
-<td>true</td>
-<td>Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is object</td>
-</tr>
-<tr>
-<td>array[0] / ISO date string</td>
-<td>true</td>
-<td>Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is string</td>
-</tr>
-<tr>
-<td>all / empty arguments</td>
-<td>false</td>
-<td>Error — Invalid $project :: caused by :: Expression $anyElementTrue takes exactly 1 arguments. 0 were passed in.</td>
-</tr>
-</tbody>
-</table>
-</details>
+<p><strong>0 actionable differences; 0 intentionally ignored differences.</strong> Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.</p>
+<p>17 rejected cases also match the recorded MongoDB error code and message after removing its execution-context prefix.</p>
+<p>No actionable differences were observed in the compared cases.</p>
 <p><a href="../../../downloads/operator-parity/anyElementTrue.json">Download full comparison evidence</a>.</p>
 <!-- END MONGO PARITY -->
 

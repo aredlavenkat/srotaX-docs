@@ -7200,7 +7200,7 @@
 <tbody>
 <tr>
 <td>{"$add":[]}</td>
-<td>0.0 (double)</td>
+<td>0 (int32)</td>
 </tr>
 <tr>
 <td>{"$add":{"unexpected":1}}</td>
@@ -7220,7 +7220,7 @@
 <p>Input document:
 <div class="highlight"><pre><span></span><code><span class="p">{}</span>
 </code></pre></div></p>
-<p><strong>Observed SrotaX result:</strong> 5.0 (double).</p>
+<p><strong>Observed SrotaX result:</strong> 5 (int32).</p>
 <h2 id="detailed-input-cases">Detailed input cases</h2>
 <details>
 <summary>Expand the complete argument-by-argument test matrix</summary>
@@ -7248,12 +7248,12 @@
 <tr>
 <td>zero</td>
 <td>0</td>
-<td>3.0 (double)</td>
+<td>3 (int32)</td>
 </tr>
 <tr>
 <td>negative</td>
 <td>-2</td>
-<td>1.0 (double)</td>
+<td>1 (int32)</td>
 </tr>
 <tr>
 <td>decimal</td>
@@ -7293,7 +7293,7 @@
 <tr>
 <td>decimal128</td>
 <td>{"$numberDecimal":"1.25"}</td>
-<td>4.25 (double)</td>
+<td>4.25 (decimal128)</td>
 </tr>
 <tr>
 <td>empty array</td>
@@ -7355,12 +7355,12 @@
 <tr>
 <td>zero</td>
 <td>0</td>
-<td>2.0 (double)</td>
+<td>2 (int32)</td>
 </tr>
 <tr>
 <td>negative</td>
 <td>-2</td>
-<td>0.0 (double)</td>
+<td>0 (int32)</td>
 </tr>
 <tr>
 <td>decimal</td>
@@ -7400,7 +7400,7 @@
 <tr>
 <td>decimal128</td>
 <td>{"$numberDecimal":"1.25"}</td>
-<td>3.25 (double)</td>
+<td>3.25 (decimal128)</td>
 </tr>
 <tr>
 <td>empty array</td>
@@ -7454,7 +7454,7 @@
 <p>Input:
 <div class="highlight"><pre><span></span><code><span class="p">{}</span>
 </code></pre></div></p>
-<p><strong>SrotaX:</strong> 2.147483648E9 (double).</p>
+<p><strong>SrotaX:</strong> 2147483648 (int64).</p>
 <p>Expression:
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"$add"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -7470,79 +7470,18 @@
 <p>Input:
 <div class="highlight"><pre><span></span><code><span class="p">{}</span>
 </code></pre></div></p>
-<p><strong>SrotaX:</strong> 9.007199254740994E15 (double).</p>
+<p><strong>SrotaX:</strong> 9007199254740994 (int64).</p>
 </details>
 <h2 id="verification">Verification</h2>
+<p>Engine evidence: <strong>2026-12-12</strong>, Core <strong>0.1.7-SNAPSHOT</strong>. This is tested source behavior, not confirmation of deployment.</p>
 <p>This page records <strong>43 executed cases</strong>. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.</p>
-<p><a href="../../../downloads/operator-behavior/add.json">Download exact expressions, inputs and SrotaX results</a>. Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.</p>
+<p><a href="../../../downloads/operator-behavior/add.json">Download exact expressions, inputs and SrotaX results</a>. Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.</p>
 <!-- BEGIN MONGO PARITY -->
 <h2 id="mongodb-differences">MongoDB differences</h2>
-<p>Compared with <strong>MongoDB 9.0.4</strong>: <strong>8 exact BSON matches</strong>, <strong>25 both rejected</strong>, <strong>10 value/type/acceptance differences</strong>, <strong>0 object-field-order differences</strong>.</p>
+<p>Compared with recorded <strong>MongoDB 9.0.4</strong> results from <strong>2026-10-25</strong>: <strong>18 exact BSON matches</strong>, <strong>25 both rejected</strong>, <strong>0 value/type/acceptance differences</strong>, <strong>0 object-field-order differences</strong>.</p>
 <p>“Exact” includes numeric BSON types and object key order. A value of <code>3</code> as int32 differs from <code>3.0</code> as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.</p>
-<details>
-<summary>Show observed differences</summary>
-<table>
-<thead>
-<tr>
-<th>Tested case</th>
-<th>SrotaX</th>
-<th>MongoDB</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>all / baseline</td>
-<td>5.0 (double)</td>
-<td>5 (int32)</td>
-</tr>
-<tr>
-<td>number[0] / zero</td>
-<td>3.0 (double)</td>
-<td>3 (int32)</td>
-</tr>
-<tr>
-<td>number[0] / negative</td>
-<td>1.0 (double)</td>
-<td>1 (int32)</td>
-</tr>
-<tr>
-<td>number[0] / decimal128</td>
-<td>4.25 (double)</td>
-<td>4.25 (decimal128)</td>
-</tr>
-<tr>
-<td>number[1] / zero</td>
-<td>2.0 (double)</td>
-<td>2 (int32)</td>
-</tr>
-<tr>
-<td>number[1] / negative</td>
-<td>0.0 (double)</td>
-<td>0 (int32)</td>
-</tr>
-<tr>
-<td>number[1] / decimal128</td>
-<td>3.25 (double)</td>
-<td>3.25 (decimal128)</td>
-</tr>
-<tr>
-<td>all / empty arguments</td>
-<td>0.0 (double)</td>
-<td>0 (int32)</td>
-</tr>
-<tr>
-<td>all / boundary example</td>
-<td>2.147483648E9 (double)</td>
-<td>2147483648 (int64)</td>
-</tr>
-<tr>
-<td>all / boundary example</td>
-<td>9.007199254740994E15 (double)</td>
-<td>9007199254740994 (int64)</td>
-</tr>
-</tbody>
-</table>
-</details>
+<p><strong>0 actionable differences; 0 intentionally ignored differences.</strong> Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.</p>
+<p>No actionable differences were observed in the compared cases.</p>
 <p><a href="../../../downloads/operator-parity/add.json">Download full comparison evidence</a>.</p>
 <!-- END MONGO PARITY -->
 

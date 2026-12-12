@@ -13,14 +13,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": \"ell\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"ell\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"ell\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$substr input[0]: null",
@@ -38,14 +39,15 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "present": true,
+      "bson": "{\"v\": \"\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"\"}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$substr input[0]: missing",
@@ -61,14 +63,15 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "present": true,
+      "bson": "{\"v\": \"\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"\"}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$substr input[0]: zero",
@@ -86,14 +89,15 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "present": true,
+      "bson": "{\"v\": \"\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"\"}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$substr input[0]: negative",
@@ -111,14 +115,15 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "present": true,
+      "bson": "{\"v\": \"2\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2\"}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$substr input[0]: decimal",
@@ -136,14 +141,15 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "present": true,
+      "bson": "{\"v\": \".5\"}"
     },
     "mongo": {
       "bson": "{\"v\": \".5\"}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$substr input[0]: numeric string",
@@ -161,14 +167,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": \"2\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$substr input[0]: text",
@@ -186,14 +193,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": \"ell\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"ell\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"ell\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$substr input[0]: empty string",
@@ -211,14 +219,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": \"\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$substr input[0]: boolean",
@@ -236,15 +245,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type bool to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr input[0]: false",
@@ -262,15 +273,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type bool to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr input[0]: typed date",
@@ -290,14 +303,15 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "present": true,
+      "bson": "{\"v\": \"026\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"026\"}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$substr input[0]: decimal128",
@@ -317,14 +331,15 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "present": true,
+      "bson": "{\"v\": \".25\"}"
     },
     "mongo": {
       "bson": "{\"v\": \".25\"}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$substr input[0]: empty array",
@@ -342,15 +357,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr input[0]: numeric array",
@@ -372,15 +389,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr input[0]: mixed array",
@@ -403,15 +422,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr input[0]: nested array",
@@ -437,15 +458,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr input[0]: empty object",
@@ -463,15 +486,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type object to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr input[0]: object",
@@ -491,15 +516,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type object to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr input[0]: ISO date string",
@@ -517,14 +544,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": \"026\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"026\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"026\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$substr start[1]: null",
@@ -542,15 +570,17 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  starting index must be a numeric type (is BSON type null)",
       "code": 16034,
       "error": "Location16034"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr start[1]: missing",
@@ -566,15 +596,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  starting index must be a numeric type (is BSON type missing)",
       "code": 16034,
       "error": "Location16034"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr start[1]: zero",
@@ -592,14 +624,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": \"hel\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"hel\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"hel\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$substr start[1]: negative",
@@ -617,15 +650,18 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": \"\"}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 50752,
+      "message": "$substrBytes:  starting index must be non-negative (got: -2)"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  starting index must be non-negative (got: -2)",
       "code": 50752,
       "error": "Location50752"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$substr start[1]: decimal",
@@ -643,14 +679,15 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": \"llo\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"llo\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"llo\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$substr start[1]: numeric string",
@@ -668,15 +705,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  starting index must be a numeric type (is BSON type string)",
       "code": 16034,
       "error": "Location16034"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr start[1]: text",
@@ -694,15 +733,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  starting index must be a numeric type (is BSON type string)",
       "code": 16034,
       "error": "Location16034"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr start[1]: empty string",
@@ -720,15 +761,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  starting index must be a numeric type (is BSON type string)",
       "code": 16034,
       "error": "Location16034"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr start[1]: boolean",
@@ -746,15 +789,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  starting index must be a numeric type (is BSON type bool)",
       "code": 16034,
       "error": "Location16034"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr start[1]: false",
@@ -772,15 +817,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  starting index must be a numeric type (is BSON type bool)",
       "code": 16034,
       "error": "Location16034"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr start[1]: typed date",
@@ -800,15 +847,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  starting index must be a numeric type (is BSON type date)",
       "code": 16034,
       "error": "Location16034"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr start[1]: decimal128",
@@ -828,14 +877,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": \"ell\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"ell\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"ell\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$substr start[1]: empty array",
@@ -853,15 +903,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  starting index must be a numeric type (is BSON type array)",
       "code": 16034,
       "error": "Location16034"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr start[1]: numeric array",
@@ -883,15 +935,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  starting index must be a numeric type (is BSON type array)",
       "code": 16034,
       "error": "Location16034"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr start[1]: mixed array",
@@ -914,15 +968,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  starting index must be a numeric type (is BSON type array)",
       "code": 16034,
       "error": "Location16034"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr start[1]: nested array",
@@ -948,15 +1004,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  starting index must be a numeric type (is BSON type array)",
       "code": 16034,
       "error": "Location16034"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr start[1]: empty object",
@@ -974,15 +1032,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  starting index must be a numeric type (is BSON type object)",
       "code": 16034,
       "error": "Location16034"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr start[1]: object",
@@ -1002,15 +1062,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  starting index must be a numeric type (is BSON type object)",
       "code": 16034,
       "error": "Location16034"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr start[1]: ISO date string",
@@ -1028,15 +1090,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  starting index must be a numeric type (is BSON type string)",
       "code": 16034,
       "error": "Location16034"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr length[2]: null",
@@ -1054,15 +1118,17 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  length must be a numeric type (is BSON type null)",
       "code": 16035,
       "error": "Location16035"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr length[2]: missing",
@@ -1078,15 +1144,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  length must be a numeric type (is BSON type missing)",
       "code": 16035,
       "error": "Location16035"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr length[2]: zero",
@@ -1104,14 +1172,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": \"\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$substr length[2]: negative",
@@ -1129,14 +1198,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": \"\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"ello\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"ello\"}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$substr length[2]: decimal",
@@ -1154,14 +1224,15 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": \"el\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"el\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"el\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$substr length[2]: numeric string",
@@ -1179,15 +1250,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  length must be a numeric type (is BSON type string)",
       "code": 16035,
       "error": "Location16035"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr length[2]: text",
@@ -1205,15 +1278,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  length must be a numeric type (is BSON type string)",
       "code": 16035,
       "error": "Location16035"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr length[2]: empty string",
@@ -1231,15 +1306,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  length must be a numeric type (is BSON type string)",
       "code": 16035,
       "error": "Location16035"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr length[2]: boolean",
@@ -1257,15 +1334,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  length must be a numeric type (is BSON type bool)",
       "code": 16035,
       "error": "Location16035"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr length[2]: false",
@@ -1283,15 +1362,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  length must be a numeric type (is BSON type bool)",
       "code": 16035,
       "error": "Location16035"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr length[2]: typed date",
@@ -1311,15 +1392,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  length must be a numeric type (is BSON type date)",
       "code": 16035,
       "error": "Location16035"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr length[2]: decimal128",
@@ -1339,14 +1422,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": \"e\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"e\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"e\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$substr length[2]: empty array",
@@ -1364,15 +1448,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  length must be a numeric type (is BSON type array)",
       "code": 16035,
       "error": "Location16035"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr length[2]: numeric array",
@@ -1394,15 +1480,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  length must be a numeric type (is BSON type array)",
       "code": 16035,
       "error": "Location16035"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr length[2]: mixed array",
@@ -1425,15 +1513,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  length must be a numeric type (is BSON type array)",
       "code": 16035,
       "error": "Location16035"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr length[2]: nested array",
@@ -1459,15 +1549,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  length must be a numeric type (is BSON type array)",
       "code": 16035,
       "error": "Location16035"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr length[2]: empty object",
@@ -1485,15 +1577,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  length must be a numeric type (is BSON type object)",
       "code": 16035,
       "error": "Location16035"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr length[2]: object",
@@ -1513,15 +1607,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  length must be a numeric type (is BSON type object)",
       "code": 16035,
       "error": "Location16035"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr length[2]: ISO date string",
@@ -1539,15 +1635,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr expects (string, int, int)"
+      "message": "Substring index and length must be numeric",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  length must be a numeric type (is BSON type string)",
       "code": 16035,
       "error": "Location16035"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr empty arguments",
@@ -1559,15 +1657,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr requires [string, start, length]"
+      "message": "$substr requires [string, start, length]",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $substrBytes takes exactly 3 arguments. 0 were passed in.",
       "code": 16020,
       "error": "Location16020"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$substr unknown option",
@@ -1581,14 +1681,16 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$substr requires [string, start, length]"
+      "message": "$substr requires [string, start, length]",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $substrBytes takes exactly 3 arguments. 1 were passed in.",
       "code": 16020,
       "error": "Location16020"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   }
 ]

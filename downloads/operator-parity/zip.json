@@ -18,14 +18,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]]}"
     },
     "mongo": {
       "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$zip inputs: null",
@@ -41,15 +42,18 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "error": "MongoExpressionException",
+      "code": 34461,
+      "message": "inputs must be an array of expressions, found string"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: inputs must be an array of expressions, found string",
       "code": 34461,
       "error": "Location34461"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$zip inputs: missing",
@@ -63,15 +67,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "error": "MongoExpressionException",
+      "code": 34461,
+      "message": "inputs must be an array of expressions, found string"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: inputs must be an array of expressions, found string",
       "code": 34461,
       "error": "Location34461"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$zip inputs: zero",
@@ -87,15 +94,18 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "error": "MongoExpressionException",
+      "code": 34461,
+      "message": "inputs must be an array of expressions, found string"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: inputs must be an array of expressions, found string",
       "code": 34461,
       "error": "Location34461"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$zip inputs: negative",
@@ -111,15 +121,18 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "error": "MongoExpressionException",
+      "code": 34461,
+      "message": "inputs must be an array of expressions, found string"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: inputs must be an array of expressions, found string",
       "code": 34461,
       "error": "Location34461"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$zip inputs: decimal",
@@ -135,15 +148,18 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "error": "MongoExpressionException",
+      "code": 34461,
+      "message": "inputs must be an array of expressions, found string"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: inputs must be an array of expressions, found string",
       "code": 34461,
       "error": "Location34461"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$zip inputs: numeric string",
@@ -159,15 +175,18 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "error": "MongoExpressionException",
+      "code": 34461,
+      "message": "inputs must be an array of expressions, found string"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: inputs must be an array of expressions, found string",
       "code": 34461,
       "error": "Location34461"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$zip inputs: text",
@@ -183,15 +202,18 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "error": "MongoExpressionException",
+      "code": 34461,
+      "message": "inputs must be an array of expressions, found string"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: inputs must be an array of expressions, found string",
       "code": 34461,
       "error": "Location34461"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$zip inputs: empty string",
@@ -207,15 +229,18 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "error": "MongoExpressionException",
+      "code": 34461,
+      "message": "inputs must be an array of expressions, found string"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: inputs must be an array of expressions, found string",
       "code": 34461,
       "error": "Location34461"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$zip inputs: boolean",
@@ -231,15 +256,18 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "error": "MongoExpressionException",
+      "code": 34461,
+      "message": "inputs must be an array of expressions, found string"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: inputs must be an array of expressions, found string",
       "code": 34461,
       "error": "Location34461"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$zip inputs: false",
@@ -255,15 +283,18 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "error": "MongoExpressionException",
+      "code": 34461,
+      "message": "inputs must be an array of expressions, found string"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: inputs must be an array of expressions, found string",
       "code": 34461,
       "error": "Location34461"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$zip inputs: typed date",
@@ -281,15 +312,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "error": "MongoExpressionException",
+      "code": 34461,
+      "message": "inputs must be an array of expressions, found string"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: inputs must be an array of expressions, found string",
       "code": 34461,
       "error": "Location34461"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$zip inputs: decimal128",
@@ -307,15 +341,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "error": "MongoExpressionException",
+      "code": 34461,
+      "message": "inputs must be an array of expressions, found string"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: inputs must be an array of expressions, found string",
       "code": 34461,
       "error": "Location34461"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$zip inputs: empty array",
@@ -331,15 +368,18 @@
       "probe": []
     },
     "srotax": {
-      "error": "IndexOutOfBoundsException",
-      "message": "Index 0 out of bounds for length 0"
+      "error": "MongoExpressionException",
+      "code": 34461,
+      "message": "inputs must be an array of expressions, found string"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: inputs must be an array of expressions, found string",
       "code": 34461,
       "error": "Location34461"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$zip inputs: numeric array",
@@ -359,15 +399,18 @@
       ]
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Integer cannot be cast to class java.util.List (java.lang.Integer and java.util.List are in module java.base of loader 'bootstrap')"
+      "error": "MongoExpressionException",
+      "code": 34461,
+      "message": "inputs must be an array of expressions, found string"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: inputs must be an array of expressions, found string",
       "code": 34461,
       "error": "Location34461"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$zip inputs: mixed array",
@@ -388,15 +431,18 @@
       ]
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Integer cannot be cast to class java.util.List (java.lang.Integer and java.util.List are in module java.base of loader 'bootstrap')"
+      "error": "MongoExpressionException",
+      "code": 34461,
+      "message": "inputs must be an array of expressions, found string"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: inputs must be an array of expressions, found string",
       "code": 34461,
       "error": "Location34461"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$zip inputs: nested array",
@@ -420,15 +466,18 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"3\"}]]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 34461,
+      "message": "inputs must be an array of expressions, found string"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: inputs must be an array of expressions, found string",
       "code": 34461,
       "error": "Location34461"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$zip inputs: empty object",
@@ -444,15 +493,18 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "error": "MongoExpressionException",
+      "code": 34461,
+      "message": "inputs must be an array of expressions, found string"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: inputs must be an array of expressions, found string",
       "code": 34461,
       "error": "Location34461"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$zip inputs: object",
@@ -470,15 +522,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "error": "MongoExpressionException",
+      "code": 34461,
+      "message": "inputs must be an array of expressions, found string"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: inputs must be an array of expressions, found string",
       "code": 34461,
       "error": "Location34461"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$zip inputs: ISO date string",
@@ -494,15 +549,18 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "error": "MongoExpressionException",
+      "code": 34461,
+      "message": "inputs must be an array of expressions, found string"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: inputs must be an array of expressions, found string",
       "code": 34461,
       "error": "Location34461"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$zip useLongestLength: null",
@@ -524,15 +582,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "message": "$zip inputs must be array of arrays and useLongestLength a boolean",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: useLongestLength must be a bool, found object",
       "code": 34463,
       "error": "Location34463"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$zip useLongestLength: zero",
@@ -554,15 +614,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "message": "$zip inputs must be array of arrays and useLongestLength a boolean",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: useLongestLength must be a bool, found object",
       "code": 34463,
       "error": "Location34463"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$zip useLongestLength: negative",
@@ -584,15 +646,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "message": "$zip inputs must be array of arrays and useLongestLength a boolean",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: useLongestLength must be a bool, found object",
       "code": 34463,
       "error": "Location34463"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$zip useLongestLength: decimal",
@@ -614,15 +678,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "message": "$zip inputs must be array of arrays and useLongestLength a boolean",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: useLongestLength must be a bool, found object",
       "code": 34463,
       "error": "Location34463"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$zip useLongestLength: numeric string",
@@ -644,15 +710,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "message": "$zip inputs must be array of arrays and useLongestLength a boolean",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: useLongestLength must be a bool, found object",
       "code": 34463,
       "error": "Location34463"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$zip useLongestLength: text",
@@ -674,15 +742,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "message": "$zip inputs must be array of arrays and useLongestLength a boolean",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: useLongestLength must be a bool, found object",
       "code": 34463,
       "error": "Location34463"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$zip useLongestLength: empty string",
@@ -704,15 +774,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "message": "$zip inputs must be array of arrays and useLongestLength a boolean",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: useLongestLength must be a bool, found object",
       "code": 34463,
       "error": "Location34463"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$zip useLongestLength: boolean",
@@ -734,14 +806,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]]}"
     },
     "mongo": {
       "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$zip useLongestLength: false",
@@ -763,14 +836,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]]}"
     },
     "mongo": {
       "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$zip useLongestLength: typed date",
@@ -794,15 +868,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "message": "$zip inputs must be array of arrays and useLongestLength a boolean",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: useLongestLength must be a bool, found object",
       "code": 34463,
       "error": "Location34463"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$zip useLongestLength: decimal128",
@@ -826,15 +902,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "message": "$zip inputs must be array of arrays and useLongestLength a boolean",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: useLongestLength must be a bool, found object",
       "code": 34463,
       "error": "Location34463"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$zip useLongestLength: empty array",
@@ -856,15 +934,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "message": "$zip inputs must be array of arrays and useLongestLength a boolean",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: useLongestLength must be a bool, found object",
       "code": 34463,
       "error": "Location34463"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$zip useLongestLength: numeric array",
@@ -890,15 +970,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "message": "$zip inputs must be array of arrays and useLongestLength a boolean",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: useLongestLength must be a bool, found object",
       "code": 34463,
       "error": "Location34463"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$zip useLongestLength: mixed array",
@@ -925,15 +1007,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "message": "$zip inputs must be array of arrays and useLongestLength a boolean",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: useLongestLength must be a bool, found object",
       "code": 34463,
       "error": "Location34463"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$zip useLongestLength: nested array",
@@ -963,15 +1047,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "message": "$zip inputs must be array of arrays and useLongestLength a boolean",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: useLongestLength must be a bool, found object",
       "code": 34463,
       "error": "Location34463"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$zip useLongestLength: empty object",
@@ -993,15 +1079,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "message": "$zip inputs must be array of arrays and useLongestLength a boolean",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: useLongestLength must be a bool, found object",
       "code": 34463,
       "error": "Location34463"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$zip useLongestLength: object",
@@ -1025,15 +1113,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "message": "$zip inputs must be array of arrays and useLongestLength a boolean",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: useLongestLength must be a bool, found object",
       "code": 34463,
       "error": "Location34463"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$zip useLongestLength: ISO date string",
@@ -1055,15 +1145,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "message": "$zip inputs must be array of arrays and useLongestLength a boolean",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: useLongestLength must be a bool, found object",
       "code": 34463,
       "error": "Location34463"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$zip omit inputs",
@@ -1075,15 +1167,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "error": "MongoExpressionException",
+      "code": 34461,
+      "message": "inputs must be an array of expressions, found null"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $zip requires at least one input array",
       "code": 34465,
       "error": "Location34465"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$zip omit useLongestLength",
@@ -1104,14 +1199,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]]}"
     },
     "mongo": {
       "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$zip empty arguments",
@@ -1123,15 +1219,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip expects an object with 'inputs', optional 'useLongestLength'"
+      "message": "$zip expects an object with 'inputs', optional 'useLongestLength'",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $zip only supports an object as an argument, found array",
       "code": 34460,
       "error": "Location34460"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$zip unknown option",
@@ -1145,14 +1243,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$zip inputs must be array of arrays and useLongestLength a boolean"
+      "error": "MongoExpressionException",
+      "code": 34461,
+      "message": "inputs must be an array of expressions, found null"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $zip found an unknown argument: unexpected",
       "code": 34464,
       "error": "Location34464"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   }
 ]

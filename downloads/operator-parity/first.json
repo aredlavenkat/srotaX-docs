@@ -14,14 +14,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$first input: null",
@@ -35,14 +36,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$first input: missing",
@@ -54,14 +56,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$first input: zero",
@@ -75,15 +78,18 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28689,
+      "message": "$first's argument must be an array, but is int"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $first's argument must be an array, but is int",
       "code": 28689,
       "error": "Location28689"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$first input: negative",
@@ -97,15 +103,18 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28689,
+      "message": "$first's argument must be an array, but is int"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $first's argument must be an array, but is int",
       "code": 28689,
       "error": "Location28689"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$first input: decimal",
@@ -119,15 +128,18 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28689,
+      "message": "$first's argument must be an array, but is double"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $first's argument must be an array, but is double",
       "code": 28689,
       "error": "Location28689"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$first input: numeric string",
@@ -141,15 +153,18 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28689,
+      "message": "$first's argument must be an array, but is string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $first's argument must be an array, but is string",
       "code": 28689,
       "error": "Location28689"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$first input: text",
@@ -163,15 +178,18 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28689,
+      "message": "$first's argument must be an array, but is string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $first's argument must be an array, but is string",
       "code": 28689,
       "error": "Location28689"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$first input: empty string",
@@ -185,15 +203,18 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28689,
+      "message": "$first's argument must be an array, but is string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $first's argument must be an array, but is string",
       "code": 28689,
       "error": "Location28689"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$first input: boolean",
@@ -207,15 +228,18 @@
       "probe": true
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28689,
+      "message": "$first's argument must be an array, but is bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $first's argument must be an array, but is bool",
       "code": 28689,
       "error": "Location28689"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$first input: false",
@@ -229,15 +253,18 @@
       "probe": false
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28689,
+      "message": "$first's argument must be an array, but is bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $first's argument must be an array, but is bool",
       "code": 28689,
       "error": "Location28689"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$first input: typed date",
@@ -253,15 +280,18 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28689,
+      "message": "$first's argument must be an array, but is date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $first's argument must be an array, but is date",
       "code": 28689,
       "error": "Location28689"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$first input: decimal128",
@@ -277,15 +307,18 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28689,
+      "message": "$first's argument must be an array, but is decimal"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $first's argument must be an array, but is decimal",
       "code": 28689,
       "error": "Location28689"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$first input: empty array",
@@ -299,13 +332,13 @@
       "probe": []
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": false
     },
     "mongo": {
       "present": false
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$first input: numeric array",
@@ -323,14 +356,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$first input: mixed array",
@@ -349,14 +383,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$first input: nested array",
@@ -378,14 +413,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$first input: empty object",
@@ -399,15 +435,18 @@
       "probe": {}
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28689,
+      "message": "$first's argument must be an array, but is object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $first's argument must be an array, but is object",
       "code": 28689,
       "error": "Location28689"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$first input: object",
@@ -423,15 +462,18 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28689,
+      "message": "$first's argument must be an array, but is object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $first's argument must be an array, but is object",
       "code": 28689,
       "error": "Location28689"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$first input: ISO date string",
@@ -445,15 +487,18 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28689,
+      "message": "$first's argument must be an array, but is string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $first's argument must be an array, but is string",
       "code": 28689,
       "error": "Location28689"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$first empty arguments",
@@ -465,15 +510,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 16020,
+      "message": "Expression $first takes exactly 1 arguments. 0 were passed in."
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $first takes exactly 1 arguments. 0 were passed in.",
       "code": 16020,
       "error": "Location16020"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$first unknown option",
@@ -487,14 +535,17 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28689,
+      "message": "$first's argument must be an array, but is object"
     },
     "mongo": {
       "message": "Failed to optimize pipeline :: caused by :: $first's argument must be an array, but is object",
       "code": 28689,
       "error": "Location28689"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   }
 ]

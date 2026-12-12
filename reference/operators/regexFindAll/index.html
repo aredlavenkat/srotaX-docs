@@ -7094,6 +7094,8 @@
 <p><code>options</code> accepts any combination of <code>i</code> (case-insensitive), <code>m</code> (multiline anchors), <code>s</code> (dot matches newlines), and <code>x</code> (ignore pattern whitespace/comments). Omit it or use <code>""</code> for no flags. Patterns use Java regular-expression behavior.</p>
 <h2 id="behavior">Behavior</h2>
 <p>The following observations use the example expression below. Each row substitutes one argument while retaining the other example arguments. A missing field differs from an explicit null; the result shown is what Core actually returned.</p>
+<p>Null/missing input or pattern returns an empty array. Null/missing options act as omitted options. Required arguments and invalid types, flags and patterns remain validated. Java regex is not full MongoDB PCRE compatibility.</p>
+<p>Empty matches advance by a Unicode code point. The search stops once the previous match exhausts the input, but empty input is searched once. For <code>"abc"</code> with an empty pattern, the returned indexes are 0, 1 and 2.</p>
 <p>For the <code>input</code> argument:</p>
 <table>
 <thead>
@@ -7107,17 +7109,17 @@
 <tr>
 <td>null</td>
 <td>null</td>
-<td>Error — Cannot invoke "java.lang.CharSequence.length()" because "this.text" is null</td>
+<td>[]</td>
 </tr>
 <tr>
 <td>missing</td>
 <td>Field absent</td>
-<td>Error — Cannot invoke "java.lang.CharSequence.length()" because "this.text" is null</td>
+<td>[]</td>
 </tr>
 <tr>
 <td>decimal</td>
 <td>2.5</td>
-<td>Error — class java.lang.Double cannot be cast to class java.lang.String (java.lang.Double and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll input must be a string</td>
 </tr>
 <tr>
 <td>numeric string</td>
@@ -7132,27 +7134,27 @@
 <tr>
 <td>boolean</td>
 <td>true</td>
-<td>Error — class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll input must be a string</td>
 </tr>
 <tr>
 <td>typed date</td>
 <td>{"$date":"2026-01-15T15:00:00Z"}</td>
-<td>Error — class java.util.Date cannot be cast to class java.lang.String (java.util.Date and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll input must be a string</td>
 </tr>
 <tr>
 <td>empty array</td>
 <td>[]</td>
-<td>Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll input must be a string</td>
 </tr>
 <tr>
 <td>numeric array</td>
 <td>[1,2,3]</td>
-<td>Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll input must be a string</td>
 </tr>
 <tr>
 <td>object</td>
 <td>{"x":1}</td>
-<td>Error — class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstr</td>
+<td>Error — $regexFindAll input must be a string</td>
 </tr>
 </tbody>
 </table>
@@ -7167,11 +7169,11 @@
 <tbody>
 <tr>
 <td>{"$regexFindAll":[]}</td>
-<td>Error — class java.util.ArrayList cannot be cast to class java.util.Map (java.util.ArrayList and java.util.Map are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll requires input and regex</td>
 </tr>
 <tr>
 <td>{"$regexFindAll":{"unexpected":1}}</td>
-<td>Error — Cannot invoke "String.isEmpty()" because "this.pattern" is null</td>
+<td>Error — $regexFindAll requires input and regex</td>
 </tr>
 </tbody>
 </table>
@@ -7187,7 +7189,7 @@
 <p>Input document:
 <div class="highlight"><pre><span></span><code><span class="p">{}</span>
 </code></pre></div></p>
-<p><strong>Observed SrotaX result:</strong> [{"idx":0,"captures":[],"match":"ab"}].</p>
+<p><strong>Observed SrotaX result:</strong> [{"match":"ab","captures":[],"idx":0}].</p>
 <h2 id="detailed-input-cases">Detailed input cases</h2>
 <details>
 <summary>Expand the complete argument-by-argument test matrix</summary>
@@ -7205,27 +7207,27 @@
 <tr>
 <td>null</td>
 <td>null</td>
-<td>Error — Cannot invoke "java.lang.CharSequence.length()" because "this.text" is null</td>
+<td>[]</td>
 </tr>
 <tr>
 <td>missing</td>
 <td>Field absent</td>
-<td>Error — Cannot invoke "java.lang.CharSequence.length()" because "this.text" is null</td>
+<td>[]</td>
 </tr>
 <tr>
 <td>zero</td>
 <td>0</td>
-<td>Error — class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll input must be a string</td>
 </tr>
 <tr>
 <td>negative</td>
 <td>-2</td>
-<td>Error — class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll input must be a string</td>
 </tr>
 <tr>
 <td>decimal</td>
 <td>2.5</td>
-<td>Error — class java.lang.Double cannot be cast to class java.lang.String (java.lang.Double and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll input must be a string</td>
 </tr>
 <tr>
 <td>numeric string</td>
@@ -7245,52 +7247,52 @@
 <tr>
 <td>boolean</td>
 <td>true</td>
-<td>Error — class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll input must be a string</td>
 </tr>
 <tr>
 <td>false</td>
 <td>false</td>
-<td>Error — class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll input must be a string</td>
 </tr>
 <tr>
 <td>typed date</td>
 <td>{"$date":"2026-01-15T15:00:00Z"}</td>
-<td>Error — class java.util.Date cannot be cast to class java.lang.String (java.util.Date and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll input must be a string</td>
 </tr>
 <tr>
 <td>decimal128</td>
 <td>{"$numberDecimal":"1.25"}</td>
-<td>Error — class org.bson.types.Decimal128 cannot be cast to class java.lang.String (org.bson.types.Decimal128 is in unnamed module of loader 'app'; java.lang.String is in module java.base of</td>
+<td>Error — $regexFindAll input must be a string</td>
 </tr>
 <tr>
 <td>empty array</td>
 <td>[]</td>
-<td>Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll input must be a string</td>
 </tr>
 <tr>
 <td>numeric array</td>
 <td>[1,2,3]</td>
-<td>Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll input must be a string</td>
 </tr>
 <tr>
 <td>mixed array</td>
 <td>[1,null,"x",3]</td>
-<td>Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll input must be a string</td>
 </tr>
 <tr>
 <td>nested array</td>
 <td>[[1,2],[3]]</td>
-<td>Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll input must be a string</td>
 </tr>
 <tr>
 <td>empty object</td>
 <td>{}</td>
-<td>Error — class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstr</td>
+<td>Error — $regexFindAll input must be a string</td>
 </tr>
 <tr>
 <td>object</td>
 <td>{"x":1}</td>
-<td>Error — class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstr</td>
+<td>Error — $regexFindAll input must be a string</td>
 </tr>
 <tr>
 <td>ISO date string</td>
@@ -7300,7 +7302,7 @@
 <tr>
 <td>omitted named argument</td>
 <td>Argument removed</td>
-<td>Error — Cannot invoke "java.lang.CharSequence.length()" because "this.text" is null</td>
+<td>Error — $regexFindAll requires input and regex</td>
 </tr>
 </tbody>
 </table>
@@ -7317,27 +7319,27 @@
 <tr>
 <td>null</td>
 <td>null</td>
-<td>Error — Cannot invoke "String.isEmpty()" because "this.pattern" is null</td>
+<td>[]</td>
 </tr>
 <tr>
 <td>missing</td>
 <td>Field absent</td>
-<td>Error — Cannot invoke "String.isEmpty()" because "this.pattern" is null</td>
+<td>[]</td>
 </tr>
 <tr>
 <td>zero</td>
 <td>0</td>
-<td>Error — class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll regex must be a string</td>
 </tr>
 <tr>
 <td>negative</td>
 <td>-2</td>
-<td>Error — class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll regex must be a string</td>
 </tr>
 <tr>
 <td>decimal</td>
 <td>2.5</td>
-<td>Error — class java.lang.Double cannot be cast to class java.lang.String (java.lang.Double and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll regex must be a string</td>
 </tr>
 <tr>
 <td>numeric string</td>
@@ -7352,57 +7354,57 @@
 <tr>
 <td>empty string</td>
 <td>""</td>
-<td>[{"idx":0,"captures":[],"match":""},{"idx":1,"captures":[],"match":""},{"idx":2,"captures":[],"match":""},{"idx":3,"captures":[],"match":""}]</td>
+<td>[{"match":"","captures":[],"idx":0},{"match":"","captures":[],"idx":1},{"match":"","captures":[],"idx":2}]</td>
 </tr>
 <tr>
 <td>boolean</td>
 <td>true</td>
-<td>Error — class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll regex must be a string</td>
 </tr>
 <tr>
 <td>false</td>
 <td>false</td>
-<td>Error — class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll regex must be a string</td>
 </tr>
 <tr>
 <td>typed date</td>
 <td>{"$date":"2026-01-15T15:00:00Z"}</td>
-<td>Error — class java.util.Date cannot be cast to class java.lang.String (java.util.Date and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll regex must be a string</td>
 </tr>
 <tr>
 <td>decimal128</td>
 <td>{"$numberDecimal":"1.25"}</td>
-<td>Error — class org.bson.types.Decimal128 cannot be cast to class java.lang.String (org.bson.types.Decimal128 is in unnamed module of loader 'app'; java.lang.String is in module java.base of</td>
+<td>Error — $regexFindAll regex must be a string</td>
 </tr>
 <tr>
 <td>empty array</td>
 <td>[]</td>
-<td>Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll regex must be a string</td>
 </tr>
 <tr>
 <td>numeric array</td>
 <td>[1,2,3]</td>
-<td>Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll regex must be a string</td>
 </tr>
 <tr>
 <td>mixed array</td>
 <td>[1,null,"x",3]</td>
-<td>Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll regex must be a string</td>
 </tr>
 <tr>
 <td>nested array</td>
 <td>[[1,2],[3]]</td>
-<td>Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll regex must be a string</td>
 </tr>
 <tr>
 <td>empty object</td>
 <td>{}</td>
-<td>Error — class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstr</td>
+<td>Error — $regexFindAll regex must be a string</td>
 </tr>
 <tr>
 <td>object</td>
 <td>{"x":1}</td>
-<td>Error — class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstr</td>
+<td>Error — $regexFindAll regex must be a string</td>
 </tr>
 <tr>
 <td>ISO date string</td>
@@ -7412,7 +7414,7 @@
 <tr>
 <td>omitted named argument</td>
 <td>Argument removed</td>
-<td>Error — Cannot invoke "String.isEmpty()" because "this.pattern" is null</td>
+<td>Error — $regexFindAll requires input and regex</td>
 </tr>
 </tbody>
 </table>
@@ -7429,27 +7431,27 @@
 <tr>
 <td>null</td>
 <td>null</td>
-<td>Error — Cannot invoke "String.matches(String)" because "options" is null</td>
+<td>[{"match":"ab","captures":[],"idx":0}]</td>
 </tr>
 <tr>
 <td>missing</td>
 <td>Field absent</td>
-<td>Error — Cannot invoke "String.matches(String)" because "options" is null</td>
+<td>[{"match":"ab","captures":[],"idx":0}]</td>
 </tr>
 <tr>
 <td>zero</td>
 <td>0</td>
-<td>Error — class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll options must be a string</td>
 </tr>
 <tr>
 <td>negative</td>
 <td>-2</td>
-<td>Error — class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll options must be a string</td>
 </tr>
 <tr>
 <td>decimal</td>
 <td>2.5</td>
-<td>Error — class java.lang.Double cannot be cast to class java.lang.String (java.lang.Double and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll options must be a string</td>
 </tr>
 <tr>
 <td>numeric string</td>
@@ -7464,57 +7466,57 @@
 <tr>
 <td>empty string</td>
 <td>""</td>
-<td>[{"idx":0,"captures":[],"match":"ab"}]</td>
+<td>[{"match":"ab","captures":[],"idx":0}]</td>
 </tr>
 <tr>
 <td>boolean</td>
 <td>true</td>
-<td>Error — class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll options must be a string</td>
 </tr>
 <tr>
 <td>false</td>
 <td>false</td>
-<td>Error — class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll options must be a string</td>
 </tr>
 <tr>
 <td>typed date</td>
 <td>{"$date":"2026-01-15T15:00:00Z"}</td>
-<td>Error — class java.util.Date cannot be cast to class java.lang.String (java.util.Date and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll options must be a string</td>
 </tr>
 <tr>
 <td>decimal128</td>
 <td>{"$numberDecimal":"1.25"}</td>
-<td>Error — class org.bson.types.Decimal128 cannot be cast to class java.lang.String (org.bson.types.Decimal128 is in unnamed module of loader 'app'; java.lang.String is in module java.base of</td>
+<td>Error — $regexFindAll options must be a string</td>
 </tr>
 <tr>
 <td>empty array</td>
 <td>[]</td>
-<td>Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll options must be a string</td>
 </tr>
 <tr>
 <td>numeric array</td>
 <td>[1,2,3]</td>
-<td>Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll options must be a string</td>
 </tr>
 <tr>
 <td>mixed array</td>
 <td>[1,null,"x",3]</td>
-<td>Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll options must be a string</td>
 </tr>
 <tr>
 <td>nested array</td>
 <td>[[1,2],[3]]</td>
-<td>Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')</td>
+<td>Error — $regexFindAll options must be a string</td>
 </tr>
 <tr>
 <td>empty object</td>
 <td>{}</td>
-<td>Error — class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstr</td>
+<td>Error — $regexFindAll options must be a string</td>
 </tr>
 <tr>
 <td>object</td>
 <td>{"x":1}</td>
-<td>Error — class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstr</td>
+<td>Error — $regexFindAll options must be a string</td>
 </tr>
 <tr>
 <td>ISO date string</td>
@@ -7524,20 +7526,23 @@
 <tr>
 <td>omitted named argument</td>
 <td>Argument removed</td>
-<td>[{"idx":0,"captures":[],"match":"ab"}]</td>
+<td>[{"match":"ab","captures":[],"idx":0}]</td>
 </tr>
 </tbody>
 </table>
 </details>
 <h2 id="verification">Verification</h2>
+<p>Engine evidence: <strong>2026-12-12</strong>, Core <strong>0.1.7-SNAPSHOT</strong>. This is tested source behavior, not confirmation of deployment.</p>
 <p>This page records <strong>63 executed cases</strong>. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.</p>
-<p><a href="../../../downloads/operator-behavior/regexFindAll.json">Download exact expressions, inputs and SrotaX results</a>. Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.</p>
+<p><a href="../../../downloads/operator-behavior/regexFindAll.json">Download exact expressions, inputs and SrotaX results</a>. Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.</p>
 <!-- BEGIN MONGO PARITY -->
 <h2 id="mongodb-differences">MongoDB differences</h2>
-<p>Compared with <strong>MongoDB 9.0.4</strong>: <strong>7 exact BSON matches</strong>, <strong>46 both rejected</strong>, <strong>7 value/type/acceptance differences</strong>, <strong>3 object-field-order differences</strong>.</p>
+<p>Compared with recorded <strong>MongoDB 9.0.4</strong> results from <strong>2026-10-25</strong>: <strong>11 exact BSON matches</strong>, <strong>46 both rejected</strong>, <strong>0 value/type/acceptance differences</strong>, <strong>6 object-field-order differences</strong>.</p>
 <p>“Exact” includes numeric BSON types and object key order. A value of <code>3</code> as int32 differs from <code>3.0</code> as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.</p>
+<p><strong>0 actionable differences; 6 intentionally ignored differences.</strong> Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.</p>
+<p>No actionable differences were observed in the compared cases.</p>
 <details>
-<summary>Show observed differences</summary>
+<summary>Show intentionally ignored differences</summary>
 <table>
 <thead>
 <tr>
@@ -7549,52 +7554,32 @@
 <tbody>
 <tr>
 <td>all / baseline</td>
-<td>[{"idx":0,"captures":[],"match":"ab"}]</td>
+<td>[{"match":"ab","captures":[],"idx":0}]</td>
 <td>[{"match":"ab","idx":0,"captures":[]}]</td>
 </tr>
 <tr>
-<td>input / null</td>
-<td>Error — Cannot invoke "java.lang.CharSequence.length()" because "this.text" is null</td>
-<td>[]</td>
-</tr>
-<tr>
-<td>input / missing</td>
-<td>Error — Cannot invoke "java.lang.CharSequence.length()" because "this.text" is null</td>
-<td>[]</td>
-</tr>
-<tr>
-<td>regex / null</td>
-<td>Error — Cannot invoke "String.isEmpty()" because "this.pattern" is null</td>
-<td>[]</td>
-</tr>
-<tr>
-<td>regex / missing</td>
-<td>Error — Cannot invoke "String.isEmpty()" because "this.pattern" is null</td>
-<td>[]</td>
-</tr>
-<tr>
 <td>regex / empty string</td>
-<td>[{"idx":0,"captures":[],"match":""},{"idx":1,"captures":[],"match":""},{"idx":2,"captures":[],"match":""},{"idx":3,"captures":[],"match":""}]</td>
+<td>[{"match":"","captures":[],"idx":0},{"match":"","captures":[],"idx":1},{"match":"","captures":[],"idx":2}]</td>
 <td>[{"match":"","idx":0,"captures":[]},{"match":"","idx":1,"captures":[]},{"match":"","idx":2,"captures":[]}]</td>
 </tr>
 <tr>
 <td>options / null</td>
-<td>Error — Cannot invoke "String.matches(String)" because "options" is null</td>
+<td>[{"match":"ab","captures":[],"idx":0}]</td>
 <td>[{"match":"ab","idx":0,"captures":[]}]</td>
 </tr>
 <tr>
 <td>options / missing</td>
-<td>Error — Cannot invoke "String.matches(String)" because "options" is null</td>
+<td>[{"match":"ab","captures":[],"idx":0}]</td>
 <td>[{"match":"ab","idx":0,"captures":[]}]</td>
 </tr>
 <tr>
 <td>options / empty string</td>
-<td>[{"idx":0,"captures":[],"match":"ab"}]</td>
+<td>[{"match":"ab","captures":[],"idx":0}]</td>
 <td>[{"match":"ab","idx":0,"captures":[]}]</td>
 </tr>
 <tr>
 <td>options / omitted named argument</td>
-<td>[{"idx":0,"captures":[],"match":"ab"}]</td>
+<td>[{"match":"ab","captures":[],"idx":0}]</td>
 <td>[{"match":"ab","idx":0,"captures":[]}]</td>
 </tr>
 </tbody>

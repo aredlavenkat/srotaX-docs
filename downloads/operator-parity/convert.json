@@ -12,14 +12,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert input: null",
@@ -36,14 +37,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert input: missing",
@@ -58,14 +60,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert input: zero",
@@ -82,14 +85,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"0\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert input: negative",
@@ -106,14 +110,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"-2\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"-2\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"-2\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert input: decimal",
@@ -130,14 +135,15 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"2\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"2\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"2\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert input: numeric string",
@@ -154,14 +160,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert input: text",
@@ -178,15 +185,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target int"
+      "message": "$convert failed for target int",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Failed to parse number 'hello' in $convert with no onError value: Did not consume whole string.",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert input: empty string",
@@ -203,15 +212,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target int"
+      "message": "$convert failed for target int",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Failed to parse number '' in $convert with no onError value: No digits",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert input: boolean",
@@ -228,14 +239,15 @@
       "probe": true
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert input: false",
@@ -252,14 +264,15 @@
       "probe": false
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"0\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert input: typed date",
@@ -278,15 +291,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target int"
+      "message": "$convert failed for target int",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from date to int in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert input: decimal128",
@@ -305,14 +320,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert input: empty array",
@@ -329,15 +345,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target int"
+      "message": "$convert failed for target int",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from array to int in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert input: numeric array",
@@ -358,15 +376,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target int"
+      "message": "$convert failed for target int",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from array to int in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert input: mixed array",
@@ -388,15 +408,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target int"
+      "message": "$convert failed for target int",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from array to int in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert input: nested array",
@@ -421,15 +443,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target int"
+      "message": "$convert failed for target int",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from array to int in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert input: empty object",
@@ -446,15 +470,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target int"
+      "message": "$convert failed for target int",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from object to int in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert input: object",
@@ -473,15 +499,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target int"
+      "message": "$convert failed for target int",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from object to int in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert input: ISO date string",
@@ -498,15 +526,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target int"
+      "message": "$convert failed for target int",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Failed to parse number '2026-01-15T15:00:00Z' in $convert with no onError value: Did not consume whole string.",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert to: null",
@@ -523,14 +553,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert to: missing",
@@ -545,14 +576,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert to: zero",
@@ -569,15 +601,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Unsupported BSON type code"
+      "message": "Unsupported BSON type code",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from string to missing in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert to: negative",
@@ -594,15 +628,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Unsupported BSON type code"
+      "message": "Unsupported BSON type code",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: In $convert, numeric value for 'to' does not correspond to a BSON type: -2",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert to: decimal",
@@ -619,15 +655,18 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": \"12\"}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 9,
+      "message": "In $convert, numeric 'to' argument is not an integer"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: In $convert, numeric 'to' argument is not an integer",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$convert to: numeric string",
@@ -644,15 +683,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target 12"
+      "message": "$convert failed for target 12",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unknown type name: 12",
       "code": 2,
       "error": "BadValue"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert to: text",
@@ -669,15 +710,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target hello"
+      "message": "$convert failed for target hello",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unknown type name: hello",
       "code": 2,
       "error": "BadValue"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert to: empty string",
@@ -694,15 +737,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target "
+      "message": "$convert failed for target ",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unknown type name: ",
       "code": 2,
       "error": "BadValue"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert to: boolean",
@@ -719,15 +764,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target true"
+      "message": "$convert failed for target true",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $convert's 'to' argument must be a string or number, but is bool",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert to: false",
@@ -744,15 +791,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target false"
+      "message": "$convert failed for target false",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $convert's 'to' argument must be a string or number, but is bool",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert to: typed date",
@@ -771,15 +820,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target Thu Jan 15 10:00:00 EST 2026"
+      "message": "$convert failed for target Thu Jan 15 10:00:00 EST 2026",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $convert's 'to' argument must be a string or number, but is date",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert to: decimal128",
@@ -798,15 +849,18 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"12.0\"}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 9,
+      "message": "In $convert, numeric 'to' argument is not an integer"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: In $convert, numeric 'to' argument is not an integer",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$convert to: empty array",
@@ -823,15 +877,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target []"
+      "message": "$convert failed for target []",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $convert's 'to' argument must be a string or number, but is array",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert to: numeric array",
@@ -852,15 +908,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target [1, 2, 3]"
+      "message": "$convert failed for target [1, 2, 3]",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $convert's 'to' argument must be a string or number, but is array",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert to: mixed array",
@@ -882,15 +940,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target [1, null, x, 3]"
+      "message": "$convert failed for target [1, null, x, 3]",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $convert's 'to' argument must be a string or number, but is array",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert to: nested array",
@@ -915,15 +975,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target [[1, 2], [3]]"
+      "message": "$convert failed for target [[1, 2], [3]]",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $convert's 'to' argument must be a string or number, but is array",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert to: empty object",
@@ -940,15 +1002,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target Document{{}}"
+      "message": "$convert failed for target Document{{}}",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $convert's 'to' argument must be a string or number, but is missing",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert to: object",
@@ -967,15 +1031,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target Document{{x=1}}"
+      "message": "$convert failed for target Document{{x=1}}",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $convert's 'to' argument must be a string or number, but is missing",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert to: ISO date string",
@@ -992,15 +1058,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target 2026-01-15T15:00:00Z"
+      "message": "$convert failed for target 2026-01-15T15:00:00Z",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unknown type name: 2026-01-15T15:00:00Z",
       "code": 2,
       "error": "BadValue"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert onError: null",
@@ -1018,14 +1086,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onError: missing",
@@ -1041,14 +1110,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onError: zero",
@@ -1066,14 +1136,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onError: negative",
@@ -1091,14 +1162,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onError: decimal",
@@ -1116,14 +1188,15 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onError: numeric string",
@@ -1141,14 +1214,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onError: text",
@@ -1166,14 +1240,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onError: empty string",
@@ -1191,14 +1266,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onError: boolean",
@@ -1216,14 +1292,15 @@
       "probe": true
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onError: false",
@@ -1241,14 +1318,15 @@
       "probe": false
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onError: typed date",
@@ -1268,14 +1346,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onError: decimal128",
@@ -1295,14 +1374,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onError: empty array",
@@ -1320,14 +1400,15 @@
       "probe": []
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onError: numeric array",
@@ -1349,14 +1430,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onError: mixed array",
@@ -1379,14 +1461,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onError: nested array",
@@ -1412,14 +1495,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onError: empty object",
@@ -1437,14 +1521,15 @@
       "probe": {}
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onError: object",
@@ -1464,14 +1549,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onError: ISO date string",
@@ -1489,14 +1575,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onNull: null",
@@ -1514,14 +1601,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onNull: missing",
@@ -1537,14 +1625,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onNull: zero",
@@ -1562,14 +1651,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onNull: negative",
@@ -1587,14 +1677,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onNull: decimal",
@@ -1612,14 +1703,15 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onNull: numeric string",
@@ -1637,14 +1729,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onNull: text",
@@ -1662,14 +1755,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onNull: empty string",
@@ -1687,14 +1781,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onNull: boolean",
@@ -1712,14 +1807,15 @@
       "probe": true
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onNull: false",
@@ -1737,14 +1833,15 @@
       "probe": false
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onNull: typed date",
@@ -1764,14 +1861,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onNull: decimal128",
@@ -1791,14 +1889,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onNull: empty array",
@@ -1816,14 +1915,15 @@
       "probe": []
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onNull: numeric array",
@@ -1845,14 +1945,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onNull: mixed array",
@@ -1875,14 +1976,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onNull: nested array",
@@ -1908,14 +2010,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onNull: empty object",
@@ -1933,14 +2036,15 @@
       "probe": {}
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onNull: object",
@@ -1960,14 +2064,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert onNull: ISO date string",
@@ -1985,14 +2090,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert omit input",
@@ -2006,15 +2112,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert requires input and to"
+      "message": "$convert requires input and to",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Missing 'input' parameter to $convert",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert omit to",
@@ -2028,15 +2136,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert requires input and to"
+      "message": "$convert requires input and to",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Missing 'to' parameter to $convert",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert omit onError",
@@ -2051,14 +2161,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert omit onNull",
@@ -2073,14 +2184,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$convert empty arguments",
@@ -2092,15 +2204,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert requires input and to"
+      "message": "$convert requires input and to",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $convert expects an object of named arguments but found: array",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$convert unknown option",
@@ -2114,15 +2228,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert requires input and to"
+      "message": "$convert requires input and to",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $convert found an unknown argument: unexpected",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:1",
@@ -2139,14 +2255,15 @@
       "value": "[1,2147483648,9223372036854775808,1.5,null,{\"x\":true}]"
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberLong\": \"2147483648\"}, {\"$numberDouble\": \"9.223372036854776E18\"}, {\"$numberDouble\": \"1.5\"}, null, {\"x\": true}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberLong\": \"2147483648\"}, {\"$numberDouble\": \"9.223372036854776E18\"}, {\"$numberDouble\": \"1.5\"}, null, {\"x\": true}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberLong\": \"2147483648\"}, {\"$numberDouble\": \"9.223372036854776E18\"}, {\"$numberDouble\": \"1.5\"}, null, {\"x\": true}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "json-conversion-mongo-cases.json:3",
@@ -2163,14 +2280,15 @@
       "value": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "json-conversion-mongo-cases.json:5",
@@ -2187,15 +2305,17 @@
       "value": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target array"
+      "message": "$convert failed for target array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Input doesn't represent valid JSON",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:7",
@@ -2212,15 +2332,17 @@
       "value": "null"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target array"
+      "message": "$convert failed for target array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Input doesn't represent valid JSON: Unexpected standalone value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:9",
@@ -2237,15 +2359,17 @@
       "value": "123"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target array"
+      "message": "$convert failed for target array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Input doesn't represent valid JSON: Unexpected standalone value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:11",
@@ -2262,15 +2386,17 @@
       "value": "true"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target array"
+      "message": "$convert failed for target array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Input doesn't represent valid JSON: Unexpected standalone value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:13",
@@ -2287,14 +2413,15 @@
       "value": "[]"
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": []}"
     },
     "mongo": {
       "bson": "{\"v\": []}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "json-conversion-mongo-cases.json:15",
@@ -2311,15 +2438,17 @@
       "value": "{}"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target array"
+      "message": "$convert failed for target array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Input doesn't match expected type 'array'",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:17",
@@ -2336,15 +2465,17 @@
       "value": "[1,]"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target array"
+      "message": "$convert failed for target array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Input doesn't represent valid JSON",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:19",
@@ -2361,15 +2492,17 @@
       "value": "{\"x\":1,}"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target array"
+      "message": "$convert failed for target array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Input doesn't represent valid JSON",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:21",
@@ -2386,15 +2519,17 @@
       "value": "/*x*/ []"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target array"
+      "message": "$convert failed for target array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Input doesn't represent valid JSON",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:23",
@@ -2411,15 +2546,17 @@
       "value": "[] {}"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target array"
+      "message": "$convert failed for target array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Input doesn't represent valid JSON",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:25",
@@ -2436,15 +2573,17 @@
       "value": "{\"x\\u0000\":1}"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target array"
+      "message": "$convert failed for target array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Input doesn't represent valid JSON: Illegal embedded null byte",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:27",
@@ -2461,15 +2600,17 @@
       "value": "{\"x\":\"a\\u0000b\"}"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target array"
+      "message": "$convert failed for target array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Input doesn't match expected type 'array'",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:29",
@@ -2486,15 +2627,17 @@
       "value": "[1e400]"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target array"
+      "message": "$convert failed for target array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Input doesn't represent valid JSON",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:31",
@@ -2511,15 +2654,17 @@
       "value": 123
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target array"
+      "message": "$convert failed for target array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from int to array in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:33",
@@ -2536,15 +2681,17 @@
       "value": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target array"
+      "message": "$convert failed for target array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from array to array in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:35",
@@ -2561,15 +2708,17 @@
       "value": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target array"
+      "message": "$convert failed for target array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from object to array in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:37",
@@ -2585,14 +2734,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": \"fallback\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"fallback\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"fallback\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "json-conversion-mongo-cases.json:39",
@@ -2609,14 +2759,15 @@
       "value": "{\"a\":1,\"a\":2,\"nested\":{\"$date\":\"2020\"},\"x\":[1,2]}"
     },
     "srotax": {
-      "bson": "{\"v\": {\"a\": {\"$numberInt\": \"2\"}, \"nested\": {\"$date\": \"2020\"}, \"x\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": {\"$numberInt\": \"2\"}, \"nested\": {\"$date\": \"2020\"}, \"x\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": {\"$numberInt\": \"2\"}, \"nested\": {\"$date\": \"2020\"}, \"x\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "json-conversion-mongo-cases.json:41",
@@ -2633,14 +2784,15 @@
       "value": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "json-conversion-mongo-cases.json:43",
@@ -2657,15 +2809,17 @@
       "value": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target object"
+      "message": "$convert failed for target object",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Input doesn't represent valid JSON",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:45",
@@ -2682,15 +2836,17 @@
       "value": "null"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target object"
+      "message": "$convert failed for target object",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Input doesn't represent valid JSON: Unexpected standalone value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:47",
@@ -2707,15 +2863,17 @@
       "value": "123"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target object"
+      "message": "$convert failed for target object",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Input doesn't represent valid JSON: Unexpected standalone value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:49",
@@ -2732,15 +2890,17 @@
       "value": "true"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target object"
+      "message": "$convert failed for target object",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Input doesn't represent valid JSON: Unexpected standalone value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:51",
@@ -2757,15 +2917,17 @@
       "value": "[]"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target object"
+      "message": "$convert failed for target object",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Input doesn't match expected type 'object'",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:53",
@@ -2782,14 +2944,15 @@
       "value": "{}"
     },
     "srotax": {
-      "bson": "{\"v\": {}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {}}"
     },
     "mongo": {
       "bson": "{\"v\": {}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "json-conversion-mongo-cases.json:55",
@@ -2806,15 +2969,17 @@
       "value": "[1,]"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target object"
+      "message": "$convert failed for target object",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Input doesn't represent valid JSON",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:57",
@@ -2831,15 +2996,17 @@
       "value": "{\"x\":1,}"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target object"
+      "message": "$convert failed for target object",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Input doesn't represent valid JSON",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:59",
@@ -2856,15 +3023,17 @@
       "value": "/*x*/ []"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target object"
+      "message": "$convert failed for target object",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Input doesn't represent valid JSON",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:61",
@@ -2881,15 +3050,17 @@
       "value": "[] {}"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target object"
+      "message": "$convert failed for target object",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Input doesn't represent valid JSON",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:63",
@@ -2906,15 +3077,17 @@
       "value": "{\"x\\u0000\":1}"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target object"
+      "message": "$convert failed for target object",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Input doesn't represent valid JSON: Illegal embedded null byte",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:65",
@@ -2931,14 +3104,15 @@
       "value": "{\"x\":\"a\\u0000b\"}"
     },
     "srotax": {
-      "bson": "{\"v\": {\"x\": \"a\\u0000b\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"x\": \"a\\u0000b\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"x\": \"a\\u0000b\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "json-conversion-mongo-cases.json:67",
@@ -2955,15 +3129,17 @@
       "value": "[1e400]"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target object"
+      "message": "$convert failed for target object",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Input doesn't represent valid JSON",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:69",
@@ -2980,15 +3156,17 @@
       "value": 123
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target object"
+      "message": "$convert failed for target object",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from int to object in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:71",
@@ -3005,15 +3183,17 @@
       "value": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target object"
+      "message": "$convert failed for target object",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from array to object in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:73",
@@ -3030,15 +3210,17 @@
       "value": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target object"
+      "message": "$convert failed for target object",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from object to object in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "json-conversion-mongo-cases.json:75",
@@ -3054,14 +3236,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": \"fallback\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"fallback\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"fallback\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "mongodb-9-boundary-cases.json:15",
@@ -3081,14 +3264,15 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target {type=binData, subtype=0}"
+      "present": true,
+      "bson": "{\"v\": {\"$binary\": {\"base64\": \"DAAAABBhAAEAAAAA\", \"subType\": \"00\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$binary\": {\"base64\": \"DAAAABBhAAEAAAAA\", \"subType\": \"00\"}}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "mongodb-9-boundary-cases.json:16",
@@ -3104,13 +3288,14 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target int"
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"255\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"255\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   }
 ]

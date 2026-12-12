@@ -12,14 +12,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"1.2\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"1.2\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"1.2\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$trunc number[0]: null",
@@ -36,14 +37,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$trunc number[0]: missing",
@@ -58,14 +60,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$trunc number[0]: zero",
@@ -82,14 +85,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"0\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$trunc number[0]: negative",
@@ -106,14 +110,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"-2\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"-2\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"-2\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$trunc number[0]: decimal",
@@ -130,14 +135,15 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"2.5\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"2.5\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"2.5\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$trunc number[0]: numeric string",
@@ -154,15 +160,18 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $trunc only supports numeric types, not string",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc number[0]: text",
@@ -179,15 +188,18 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $trunc only supports numeric types, not string",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc number[0]: empty string",
@@ -204,15 +216,18 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $trunc only supports numeric types, not string",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc number[0]: boolean",
@@ -229,15 +244,18 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $trunc only supports numeric types, not bool",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc number[0]: false",
@@ -254,15 +272,18 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $trunc only supports numeric types, not bool",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc number[0]: typed date",
@@ -281,15 +302,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $trunc only supports numeric types, not date",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc number[0]: decimal128",
@@ -308,14 +332,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"1.2\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDecimal\": \"1.2\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDecimal\": \"1.2\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$trunc number[0]: empty array",
@@ -332,15 +357,18 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $trunc only supports numeric types, not array",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc number[0]: numeric array",
@@ -361,15 +389,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $trunc only supports numeric types, not array",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc number[0]: mixed array",
@@ -391,15 +422,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $trunc only supports numeric types, not array",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc number[0]: nested array",
@@ -424,15 +458,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $trunc only supports numeric types, not array",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc number[0]: empty object",
@@ -449,15 +486,18 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $trunc only supports numeric types, not object",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc number[0]: object",
@@ -476,15 +516,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $trunc only supports numeric types, not object",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc number[0]: ISO date string",
@@ -501,15 +544,18 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $trunc only supports numeric types, not string",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc place[1]: null",
@@ -526,14 +572,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$trunc place[1]: missing",
@@ -548,14 +595,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$trunc place[1]: zero",
@@ -572,14 +620,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"1.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"1.0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"1.0\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$trunc place[1]: negative",
@@ -596,14 +645,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"0.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"0.0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"0.0\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$trunc place[1]: decimal",
@@ -620,15 +670,18 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Precision must be integral"
+      "error": "MongoExpressionException",
+      "code": 51082,
+      "message": "precision argument to  $trunc must be a integral value"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: precision argument to  $trunc must be a integral value",
       "code": 51082,
       "error": "Location51082"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc place[1]: numeric string",
@@ -645,15 +698,18 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type string to long"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to long",
       "code": 16004,
       "error": "Location16004"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc place[1]: text",
@@ -670,15 +726,18 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type string to long"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to long",
       "code": 16004,
       "error": "Location16004"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc place[1]: empty string",
@@ -695,15 +754,18 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type string to long"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to long",
       "code": 16004,
       "error": "Location16004"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc place[1]: boolean",
@@ -720,15 +782,18 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type bool to long"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type bool to long",
       "code": 16004,
       "error": "Location16004"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc place[1]: false",
@@ -745,15 +810,18 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type bool to long"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type bool to long",
       "code": 16004,
       "error": "Location16004"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc place[1]: typed date",
@@ -772,15 +840,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type date to long"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type date to long",
       "code": 16004,
       "error": "Location16004"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc place[1]: decimal128",
@@ -799,15 +870,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Precision must be integral"
+      "error": "MongoExpressionException",
+      "code": 51082,
+      "message": "precision argument to  $trunc must be a integral value"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: precision argument to  $trunc must be a integral value",
       "code": 51082,
       "error": "Location51082"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc place[1]: empty array",
@@ -824,15 +898,18 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type array to long"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to long",
       "code": 16004,
       "error": "Location16004"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc place[1]: numeric array",
@@ -853,15 +930,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type array to long"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to long",
       "code": 16004,
       "error": "Location16004"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc place[1]: mixed array",
@@ -883,15 +963,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type array to long"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to long",
       "code": 16004,
       "error": "Location16004"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc place[1]: nested array",
@@ -916,15 +999,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type array to long"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to long",
       "code": 16004,
       "error": "Location16004"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc place[1]: empty object",
@@ -941,15 +1027,18 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type object to long"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type object to long",
       "code": 16004,
       "error": "Location16004"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc place[1]: object",
@@ -968,15 +1057,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type object to long"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type object to long",
       "code": 16004,
       "error": "Location16004"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc place[1]: ISO date string",
@@ -993,15 +1085,18 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type string to long"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to long",
       "code": 16004,
       "error": "Location16004"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc empty arguments",
@@ -1013,15 +1108,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trunc requires [number, place?]"
+      "error": "MongoExpressionException",
+      "code": 28667,
+      "message": "Expression $trunc takes at least 1 arguments, and at most 2, but 0 were passed in."
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $trunc takes at least 1 arguments, and at most 2, but 0 were passed in.",
       "code": 28667,
       "error": "Location28667"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$trunc unknown option",
@@ -1035,14 +1133,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not object"
     },
     "mongo": {
       "message": "Failed to optimize pipeline :: caused by :: $trunc only supports numeric types, not object",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   }
 ]

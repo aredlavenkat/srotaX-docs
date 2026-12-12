@@ -6849,7 +6849,7 @@
 </tr>
 <tr>
 <td><a href="allElementsTrue/">$allElementsTrue</a></td>
-<td>Tests whether every array value is truthy under Fluxion coercion.</td>
+<td>Tests whether every array value is truthy under MongoDB coercion.</td>
 <td>22</td>
 </tr>
 <tr>
@@ -6859,7 +6859,7 @@
 </tr>
 <tr>
 <td><a href="anyElementTrue/">$anyElementTrue</a></td>
-<td>Tests whether any array value is truthy under Fluxion coercion.</td>
+<td>Tests whether any array value is truthy under MongoDB coercion.</td>
 <td>22</td>
 </tr>
 <tr>
@@ -7064,7 +7064,7 @@
 </tr>
 <tr>
 <td><a href="filter/">$filter</a></td>
-<td>Keeps array elements satisfying a boolean condition.</td>
+<td>Keeps array elements whose condition is truthy, with an optional positive limit.</td>
 <td>64</td>
 </tr>
 <tr>
@@ -7084,7 +7084,7 @@
 </tr>
 <tr>
 <td><a href="function/">$function</a></td>
-<td>Executes a JavaScript function in a restricted GraalJS context.</td>
+<td>Executes a JavaScript function definition or single expression in a restricted GraalJS context.</td>
 <td>61</td>
 </tr>
 <tr>
@@ -7319,7 +7319,7 @@
 </tr>
 <tr>
 <td><a href="range/">$range</a></td>
-<td>Generates numbers from an inclusive start to an exclusive end.</td>
+<td>Generates int32 values from an inclusive start to an exclusive end; operands must be exactly representable as int32.</td>
 <td>41</td>
 </tr>
 <tr>
@@ -7424,7 +7424,7 @@
 </tr>
 <tr>
 <td><a href="slice/">$slice</a></td>
-<td>Extracts an array segment; negative indexes are not Mongo-compatible.</td>
+<td>Extracts an array segment, including negative positions and two-argument negative counts.</td>
 <td>60</td>
 </tr>
 <tr>
@@ -7434,7 +7434,7 @@
 </tr>
 <tr>
 <td><a href="split/">$split</a></td>
-<td>Splits text using a Java regular-expression delimiter.</td>
+<td>Splits text using a literal string delimiter.</td>
 <td>41</td>
 </tr>
 <tr>

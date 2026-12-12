@@ -1,0 +1,2598 @@
+{
+  "reference": "Recorded MongoDB 9.0.4 from 2026-10-25; not a fresh server run",
+  "policy": "Ignore object field order, set-result ordering, decimal scale alone, and at most four ULPs of finite double variation. Retain numeric types and presence. Both rejected is equivalent for broad counts; inspect errorParity separately.",
+  "rawBefore": 320,
+  "rawAfter": 175,
+  "actionableBefore": 295,
+  "actionableAfter": 150,
+  "newlyMatching": [
+    "$bitAnd baseline",
+    "$bitAnd integer[0]: null",
+    "$bitAnd integer[0]: missing",
+    "$bitAnd integer[0]: zero",
+    "$bitAnd integer[0]: negative",
+    "$bitAnd integer[0]: decimal",
+    "$bitAnd integer[0]: decimal128",
+    "$bitAnd integer[1]: null",
+    "$bitAnd integer[1]: missing",
+    "$bitAnd integer[1]: zero",
+    "$bitAnd integer[1]: negative",
+    "$bitAnd integer[1]: decimal",
+    "$bitAnd integer[1]: decimal128",
+    "$bitAnd empty arguments",
+    "$bitOr baseline",
+    "$bitOr integer[0]: null",
+    "$bitOr integer[0]: missing",
+    "$bitOr integer[0]: zero",
+    "$bitOr integer[0]: negative",
+    "$bitOr integer[0]: decimal",
+    "$bitOr integer[0]: decimal128",
+    "$bitOr integer[1]: null",
+    "$bitOr integer[1]: missing",
+    "$bitOr integer[1]: zero",
+    "$bitOr integer[1]: negative",
+    "$bitOr integer[1]: decimal",
+    "$bitOr integer[1]: decimal128",
+    "$bitOr empty arguments",
+    "$bitXor baseline",
+    "$bitXor integer[0]: null",
+    "$bitXor integer[0]: missing",
+    "$bitXor integer[0]: zero",
+    "$bitXor integer[0]: negative",
+    "$bitXor integer[0]: decimal",
+    "$bitXor integer[0]: decimal128",
+    "$bitXor integer[1]: null",
+    "$bitXor integer[1]: missing",
+    "$bitXor integer[1]: zero",
+    "$bitXor integer[1]: negative",
+    "$bitXor integer[1]: decimal",
+    "$bitXor integer[1]: decimal128",
+    "$bitXor empty arguments",
+    "$toLower input: zero",
+    "$toLower input: negative",
+    "$toLower input: decimal",
+    "$toLower input: typed date",
+    "$toLower input: decimal128",
+    "$toUpper input: zero",
+    "$toUpper input: negative",
+    "$toUpper input: decimal",
+    "$toUpper input: typed date",
+    "$toUpper input: decimal128",
+    "$substr input[0]: null",
+    "$substr input[0]: missing",
+    "$substr input[0]: zero",
+    "$substr input[0]: negative",
+    "$substr input[0]: decimal",
+    "$substr input[0]: typed date",
+    "$substr input[0]: decimal128",
+    "$substr start[1]: negative",
+    "$substr length[2]: negative",
+    "$substrBytes input[0]: null",
+    "$substrBytes input[0]: missing",
+    "$substrBytes input[0]: zero",
+    "$substrBytes input[0]: negative",
+    "$substrBytes input[0]: decimal",
+    "$substrBytes input[0]: typed date",
+    "$substrBytes input[0]: decimal128",
+    "$substrBytes start[1]: negative",
+    "$substrBytes length[2]: negative",
+    "$substrCP input[0]: null",
+    "$substrCP input[0]: missing",
+    "$substrCP input[0]: zero",
+    "$substrCP input[0]: negative",
+    "$substrCP input[0]: decimal",
+    "$substrCP input[0]: typed date",
+    "$substrCP input[0]: decimal128",
+    "$substrCP start[1]: negative",
+    "$substrCP start[1]: decimal",
+    "$substrCP start[1]: decimal128",
+    "$substrCP length[2]: negative",
+    "$substrCP length[2]: decimal",
+    "$substrCP length[2]: decimal128",
+    "$strcasecmp left[0]: null",
+    "$strcasecmp left[0]: missing",
+    "$strcasecmp left[0]: zero",
+    "$strcasecmp left[0]: negative",
+    "$strcasecmp left[0]: decimal",
+    "$strcasecmp left[0]: numeric string",
+    "$strcasecmp left[0]: text",
+    "$strcasecmp left[0]: empty string",
+    "$strcasecmp left[0]: typed date",
+    "$strcasecmp left[0]: decimal128",
+    "$strcasecmp left[0]: ISO date string",
+    "$strcasecmp right[1]: null",
+    "$strcasecmp right[1]: missing",
+    "$strcasecmp right[1]: zero",
+    "$strcasecmp right[1]: negative",
+    "$strcasecmp right[1]: decimal",
+    "$strcasecmp right[1]: numeric string",
+    "$strcasecmp right[1]: text",
+    "$strcasecmp right[1]: empty string",
+    "$strcasecmp right[1]: typed date",
+    "$strcasecmp right[1]: decimal128",
+    "$strcasecmp right[1]: ISO date string",
+    "$dateFromParts isoWeekYear: null",
+    "$dateFromParts isoWeekYear: missing",
+    "$dateFromParts isoWeek: null",
+    "$dateFromParts isoWeek: missing",
+    "$dateFromParts isoWeek: zero",
+    "$dateFromParts isoWeek: negative",
+    "$dateFromParts isoWeek: decimal",
+    "$dateFromParts isoWeek: numeric string",
+    "$dateFromParts isoWeek: text",
+    "$dateFromParts isoWeek: empty string",
+    "$dateFromParts isoWeek: boolean",
+    "$dateFromParts isoWeek: false",
+    "$dateFromParts isoWeek: typed date",
+    "$dateFromParts isoWeek: decimal128",
+    "$dateFromParts isoWeek: empty array",
+    "$dateFromParts isoWeek: numeric array",
+    "$dateFromParts isoWeek: mixed array",
+    "$dateFromParts isoWeek: nested array",
+    "$dateFromParts isoWeek: empty object",
+    "$dateFromParts isoWeek: object",
+    "$dateFromParts isoWeek: ISO date string",
+    "$dateFromParts isoDayOfWeek: null",
+    "$dateFromParts isoDayOfWeek: missing",
+    "$dateFromParts isoDayOfWeek: zero",
+    "$dateFromParts isoDayOfWeek: negative",
+    "$dateFromParts isoDayOfWeek: decimal",
+    "$dateFromParts isoDayOfWeek: numeric string",
+    "$dateFromParts isoDayOfWeek: text",
+    "$dateFromParts isoDayOfWeek: empty string",
+    "$dateFromParts isoDayOfWeek: boolean",
+    "$dateFromParts isoDayOfWeek: false",
+    "$dateFromParts isoDayOfWeek: typed date",
+    "$dateFromParts isoDayOfWeek: decimal128",
+    "$dateFromParts isoDayOfWeek: empty array",
+    "$dateFromParts isoDayOfWeek: numeric array",
+    "$dateFromParts isoDayOfWeek: mixed array",
+    "$dateFromParts isoDayOfWeek: nested array",
+    "$dateFromParts isoDayOfWeek: empty object",
+    "$dateFromParts isoDayOfWeek: object",
+    "$dateFromParts isoDayOfWeek: ISO date string"
+  ],
+  "regressions": [],
+  "changedCases": [
+    {
+      "id": "$bitAnd baseline",
+      "operator": "$bitAnd",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"1\"}}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitAnd integer[0]: null",
+      "operator": "$bitAnd",
+      "before": {
+        "message": "$bitAnd expects numeric operands",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitAnd integer[0]: missing",
+      "operator": "$bitAnd",
+      "before": {
+        "message": "$bitAnd expects numeric operands",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitAnd integer[0]: zero",
+      "operator": "$bitAnd",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"0\"}}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"0\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"0\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitAnd integer[0]: negative",
+      "operator": "$bitAnd",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"4\"}}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"4\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"4\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitAnd integer[0]: decimal",
+      "operator": "$bitAnd",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"0\"}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 14,
+        "message": "$bitAnd only supports int and long operands."
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitAnd only supports int and long operands.",
+        "code": 14,
+        "error": "TypeMismatch"
+      }
+    },
+    {
+      "id": "$bitAnd integer[0]: decimal128",
+      "operator": "$bitAnd",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"1\"}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 14,
+        "message": "$bitAnd only supports int and long operands."
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitAnd only supports int and long operands.",
+        "code": 14,
+        "error": "TypeMismatch"
+      }
+    },
+    {
+      "id": "$bitAnd integer[1]: null",
+      "operator": "$bitAnd",
+      "before": {
+        "message": "$bitAnd expects numeric operands",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitAnd integer[1]: missing",
+      "operator": "$bitAnd",
+      "before": {
+        "message": "$bitAnd expects numeric operands",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitAnd integer[1]: zero",
+      "operator": "$bitAnd",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"0\"}}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"0\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"0\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitAnd integer[1]: negative",
+      "operator": "$bitAnd",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"2\"}}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"2\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"2\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitAnd integer[1]: decimal",
+      "operator": "$bitAnd",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"2\"}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 14,
+        "message": "$bitAnd only supports int and long operands."
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitAnd only supports int and long operands.",
+        "code": 14,
+        "error": "TypeMismatch"
+      }
+    },
+    {
+      "id": "$bitAnd integer[1]: decimal128",
+      "operator": "$bitAnd",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"1\"}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 14,
+        "message": "$bitAnd only supports int and long operands."
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitAnd only supports int and long operands.",
+        "code": 14,
+        "error": "TypeMismatch"
+      }
+    },
+    {
+      "id": "$bitAnd empty arguments",
+      "operator": "$bitAnd",
+      "before": {
+        "message": "$bitAnd expects an array of at least two numeric operands",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitOr baseline",
+      "operator": "$bitOr",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"7\"}}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"7\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"7\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitOr integer[0]: null",
+      "operator": "$bitOr",
+      "before": {
+        "message": "$bitOr expects numeric operands",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitOr integer[0]: missing",
+      "operator": "$bitOr",
+      "before": {
+        "message": "$bitOr expects numeric operands",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitOr integer[0]: zero",
+      "operator": "$bitOr",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"5\"}}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"5\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"5\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitOr integer[0]: negative",
+      "operator": "$bitOr",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"-1\"}}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitOr integer[0]: decimal",
+      "operator": "$bitOr",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"7\"}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 14,
+        "message": "$bitOr only supports int and long operands."
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitOr only supports int and long operands.",
+        "code": 14,
+        "error": "TypeMismatch"
+      }
+    },
+    {
+      "id": "$bitOr integer[0]: decimal128",
+      "operator": "$bitOr",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"5\"}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 14,
+        "message": "$bitOr only supports int and long operands."
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitOr only supports int and long operands.",
+        "code": 14,
+        "error": "TypeMismatch"
+      }
+    },
+    {
+      "id": "$bitOr integer[1]: null",
+      "operator": "$bitOr",
+      "before": {
+        "message": "$bitOr expects numeric operands",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitOr integer[1]: missing",
+      "operator": "$bitOr",
+      "before": {
+        "message": "$bitOr expects numeric operands",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitOr integer[1]: zero",
+      "operator": "$bitOr",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"3\"}}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"3\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"3\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitOr integer[1]: negative",
+      "operator": "$bitOr",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"-1\"}}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitOr integer[1]: decimal",
+      "operator": "$bitOr",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"3\"}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 14,
+        "message": "$bitOr only supports int and long operands."
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitOr only supports int and long operands.",
+        "code": 14,
+        "error": "TypeMismatch"
+      }
+    },
+    {
+      "id": "$bitOr integer[1]: decimal128",
+      "operator": "$bitOr",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"3\"}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 14,
+        "message": "$bitOr only supports int and long operands."
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitOr only supports int and long operands.",
+        "code": 14,
+        "error": "TypeMismatch"
+      }
+    },
+    {
+      "id": "$bitOr empty arguments",
+      "operator": "$bitOr",
+      "before": {
+        "message": "$bitOr expects an array of at least two numeric operands",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"0\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"0\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitXor baseline",
+      "operator": "$bitXor",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"6\"}}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"6\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"6\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitXor integer[0]: null",
+      "operator": "$bitXor",
+      "before": {
+        "message": "$bitXor expects numeric operands",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitXor integer[0]: missing",
+      "operator": "$bitXor",
+      "before": {
+        "message": "$bitXor expects numeric operands",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitXor integer[0]: zero",
+      "operator": "$bitXor",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"5\"}}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"5\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"5\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitXor integer[0]: negative",
+      "operator": "$bitXor",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"-5\"}}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"-5\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"-5\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitXor integer[0]: decimal",
+      "operator": "$bitXor",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"7\"}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 14,
+        "message": "$bitXor only supports int and long operands."
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
+        "code": 14,
+        "error": "TypeMismatch"
+      }
+    },
+    {
+      "id": "$bitXor integer[0]: decimal128",
+      "operator": "$bitXor",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"4\"}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 14,
+        "message": "$bitXor only supports int and long operands."
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
+        "code": 14,
+        "error": "TypeMismatch"
+      }
+    },
+    {
+      "id": "$bitXor integer[1]: null",
+      "operator": "$bitXor",
+      "before": {
+        "message": "$bitXor expects numeric operands",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitXor integer[1]: missing",
+      "operator": "$bitXor",
+      "before": {
+        "message": "$bitXor expects numeric operands",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitXor integer[1]: zero",
+      "operator": "$bitXor",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"3\"}}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"3\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"3\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitXor integer[1]: negative",
+      "operator": "$bitXor",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"-3\"}}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"-3\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"-3\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$bitXor integer[1]: decimal",
+      "operator": "$bitXor",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"1\"}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 14,
+        "message": "$bitXor only supports int and long operands."
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
+        "code": 14,
+        "error": "TypeMismatch"
+      }
+    },
+    {
+      "id": "$bitXor integer[1]: decimal128",
+      "operator": "$bitXor",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"2\"}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 14,
+        "message": "$bitXor only supports int and long operands."
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
+        "code": 14,
+        "error": "TypeMismatch"
+      }
+    },
+    {
+      "id": "$bitXor empty arguments",
+      "operator": "$bitXor",
+      "before": {
+        "message": "$bitXor expects an array of at least two numeric operands",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"0\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"0\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$toLower input: zero",
+      "operator": "$toLower",
+      "before": {
+        "message": "$toLower requires a string.",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"0\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"0\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$toLower input: negative",
+      "operator": "$toLower",
+      "before": {
+        "message": "$toLower requires a string.",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"-2\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"-2\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$toLower input: decimal",
+      "operator": "$toLower",
+      "before": {
+        "message": "$toLower requires a string.",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"2.5\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"2.5\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$toLower input: typed date",
+      "operator": "$toLower",
+      "before": {
+        "message": "$toLower requires a string.",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"2026-01-15t15:00:00.000z\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"2026-01-15t15:00:00.000z\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$toLower input: decimal128",
+      "operator": "$toLower",
+      "before": {
+        "message": "$toLower requires a string.",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"1.25\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"1.25\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$toUpper input: zero",
+      "operator": "$toUpper",
+      "before": {
+        "message": "$toUpper requires a string.",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"0\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"0\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$toUpper input: negative",
+      "operator": "$toUpper",
+      "before": {
+        "message": "$toUpper requires a string.",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"-2\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"-2\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$toUpper input: decimal",
+      "operator": "$toUpper",
+      "before": {
+        "message": "$toUpper requires a string.",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"2.5\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"2.5\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$toUpper input: typed date",
+      "operator": "$toUpper",
+      "before": {
+        "message": "$toUpper requires a string.",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"2026-01-15T15:00:00.000Z\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"2026-01-15T15:00:00.000Z\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$toUpper input: decimal128",
+      "operator": "$toUpper",
+      "before": {
+        "message": "$toUpper requires a string.",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"1.25\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"1.25\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$substr input[0]: null",
+      "operator": "$substr",
+      "before": {
+        "message": "$substr expects (string, int, int)",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$substr input[0]: missing",
+      "operator": "$substr",
+      "before": {
+        "message": "$substr expects (string, int, int)",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$substr input[0]: zero",
+      "operator": "$substr",
+      "before": {
+        "message": "$substr expects (string, int, int)",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$substr input[0]: negative",
+      "operator": "$substr",
+      "before": {
+        "message": "$substr expects (string, int, int)",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"2\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"2\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$substr input[0]: decimal",
+      "operator": "$substr",
+      "before": {
+        "message": "$substr expects (string, int, int)",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \".5\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \".5\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$substr input[0]: typed date",
+      "operator": "$substr",
+      "before": {
+        "message": "$substr expects (string, int, int)",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"026\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"026\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$substr input[0]: decimal128",
+      "operator": "$substr",
+      "before": {
+        "message": "$substr expects (string, int, int)",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \".25\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \".25\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$substr start[1]: negative",
+      "operator": "$substr",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": \"\"}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 50752,
+        "message": "$substrBytes:  starting index must be non-negative (got: -2)"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  starting index must be non-negative (got: -2)",
+        "code": 50752,
+        "error": "Location50752"
+      }
+    },
+    {
+      "id": "$substr length[2]: negative",
+      "operator": "$substr",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": \"\"}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"ello\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"ello\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$substrBytes input[0]: null",
+      "operator": "$substrBytes",
+      "before": {
+        "message": "$substrBytes expects (string, int, int)",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$substrBytes input[0]: missing",
+      "operator": "$substrBytes",
+      "before": {
+        "message": "$substrBytes expects (string, int, int)",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$substrBytes input[0]: zero",
+      "operator": "$substrBytes",
+      "before": {
+        "message": "$substrBytes expects (string, int, int)",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$substrBytes input[0]: negative",
+      "operator": "$substrBytes",
+      "before": {
+        "message": "$substrBytes expects (string, int, int)",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"2\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"2\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$substrBytes input[0]: decimal",
+      "operator": "$substrBytes",
+      "before": {
+        "message": "$substrBytes expects (string, int, int)",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \".5\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \".5\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$substrBytes input[0]: typed date",
+      "operator": "$substrBytes",
+      "before": {
+        "message": "$substrBytes expects (string, int, int)",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"026\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"026\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$substrBytes input[0]: decimal128",
+      "operator": "$substrBytes",
+      "before": {
+        "message": "$substrBytes expects (string, int, int)",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \".25\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \".25\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$substrBytes start[1]: negative",
+      "operator": "$substrBytes",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": \"\"}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 50752,
+        "message": "$substrBytes:  starting index must be non-negative (got: -2)"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrBytes:  starting index must be non-negative (got: -2)",
+        "code": 50752,
+        "error": "Location50752"
+      }
+    },
+    {
+      "id": "$substrBytes length[2]: negative",
+      "operator": "$substrBytes",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": \"\"}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"ello\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"ello\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$substrCP input[0]: null",
+      "operator": "$substrCP",
+      "before": {
+        "message": "$substrCP expects (string, int, int)",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$substrCP input[0]: missing",
+      "operator": "$substrCP",
+      "before": {
+        "message": "$substrCP expects (string, int, int)",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$substrCP input[0]: zero",
+      "operator": "$substrCP",
+      "before": {
+        "message": "$substrCP expects (string, int, int)",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$substrCP input[0]: negative",
+      "operator": "$substrCP",
+      "before": {
+        "message": "$substrCP expects (string, int, int)",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"2\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"2\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$substrCP input[0]: decimal",
+      "operator": "$substrCP",
+      "before": {
+        "message": "$substrCP expects (string, int, int)",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \".5\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \".5\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$substrCP input[0]: typed date",
+      "operator": "$substrCP",
+      "before": {
+        "message": "$substrCP expects (string, int, int)",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"026\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"026\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$substrCP input[0]: decimal128",
+      "operator": "$substrCP",
+      "before": {
+        "message": "$substrCP expects (string, int, int)",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \".25\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \".25\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$substrCP start[1]: negative",
+      "operator": "$substrCP",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": \"\"}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 34455,
+        "message": "$substrCP: the starting index must be nonnegative integer."
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrCP: the starting index must be nonnegative integer.",
+        "code": 34455,
+        "error": "Location34455"
+      }
+    },
+    {
+      "id": "$substrCP start[1]: decimal",
+      "operator": "$substrCP",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": \"llo\"}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 34451,
+        "message": "$substrCP: starting index cannot be represented as a 32-bit integral value: 2.5"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrCP: starting index cannot be represented as a 32-bit integral value: 2.5",
+        "code": 34451,
+        "error": "Location34451"
+      }
+    },
+    {
+      "id": "$substrCP start[1]: decimal128",
+      "operator": "$substrCP",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": \"ell\"}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 34451,
+        "message": "$substrCP: starting index cannot be represented as a 32-bit integral value: 1.25"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrCP: starting index cannot be represented as a 32-bit integral value: 1.25",
+        "code": 34451,
+        "error": "Location34451"
+      }
+    },
+    {
+      "id": "$substrCP length[2]: negative",
+      "operator": "$substrCP",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": \"\"}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 34454,
+        "message": "$substrCP: length must be a nonnegative integer."
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrCP: length must be a nonnegative integer.",
+        "code": 34454,
+        "error": "Location34454"
+      }
+    },
+    {
+      "id": "$substrCP length[2]: decimal",
+      "operator": "$substrCP",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": \"el\"}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 34453,
+        "message": "$substrCP: length cannot be represented as a 32-bit integral value: 2.5"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrCP: length cannot be represented as a 32-bit integral value: 2.5",
+        "code": 34453,
+        "error": "Location34453"
+      }
+    },
+    {
+      "id": "$substrCP length[2]: decimal128",
+      "operator": "$substrCP",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": \"e\"}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 34453,
+        "message": "$substrCP: length cannot be represented as a 32-bit integral value: 1.25"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrCP: length cannot be represented as a 32-bit integral value: 1.25",
+        "code": 34453,
+        "error": "Location34453"
+      }
+    },
+    {
+      "id": "$strcasecmp left[0]: null",
+      "operator": "$strcasecmp",
+      "before": {
+        "message": "$strcasecmp expects two strings",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$strcasecmp left[0]: missing",
+      "operator": "$strcasecmp",
+      "before": {
+        "message": "$strcasecmp expects two strings",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$strcasecmp left[0]: zero",
+      "operator": "$strcasecmp",
+      "before": {
+        "message": "$strcasecmp expects two strings",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$strcasecmp left[0]: negative",
+      "operator": "$strcasecmp",
+      "before": {
+        "message": "$strcasecmp expects two strings",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$strcasecmp left[0]: decimal",
+      "operator": "$strcasecmp",
+      "before": {
+        "message": "$strcasecmp expects two strings",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$strcasecmp left[0]: numeric string",
+      "operator": "$strcasecmp",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"-50\"}}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$strcasecmp left[0]: text",
+      "operator": "$strcasecmp",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"5\"}}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$strcasecmp left[0]: empty string",
+      "operator": "$strcasecmp",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"-2\"}}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$strcasecmp left[0]: typed date",
+      "operator": "$strcasecmp",
+      "before": {
+        "message": "$strcasecmp expects two strings",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$strcasecmp left[0]: decimal128",
+      "operator": "$strcasecmp",
+      "before": {
+        "message": "$strcasecmp expects two strings",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$strcasecmp left[0]: ISO date string",
+      "operator": "$strcasecmp",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"-49\"}}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$strcasecmp right[1]: null",
+      "operator": "$strcasecmp",
+      "before": {
+        "message": "$strcasecmp expects two strings",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$strcasecmp right[1]: missing",
+      "operator": "$strcasecmp",
+      "before": {
+        "message": "$strcasecmp expects two strings",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$strcasecmp right[1]: zero",
+      "operator": "$strcasecmp",
+      "before": {
+        "message": "$strcasecmp expects two strings",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$strcasecmp right[1]: negative",
+      "operator": "$strcasecmp",
+      "before": {
+        "message": "$strcasecmp expects two strings",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$strcasecmp right[1]: decimal",
+      "operator": "$strcasecmp",
+      "before": {
+        "message": "$strcasecmp expects two strings",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$strcasecmp right[1]: numeric string",
+      "operator": "$strcasecmp",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"50\"}}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$strcasecmp right[1]: text",
+      "operator": "$strcasecmp",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"-5\"}}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$strcasecmp right[1]: empty string",
+      "operator": "$strcasecmp",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"2\"}}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$strcasecmp right[1]: typed date",
+      "operator": "$strcasecmp",
+      "before": {
+        "message": "$strcasecmp expects two strings",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$strcasecmp right[1]: decimal128",
+      "operator": "$strcasecmp",
+      "before": {
+        "message": "$strcasecmp expects two strings",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$strcasecmp right[1]: ISO date string",
+      "operator": "$strcasecmp",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"49\"}}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$dateFromParts isoWeekYear: null",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoWeekYear: missing",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoWeek: null",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoWeek: missing",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoWeek: zero",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoWeek: negative",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoWeek: decimal",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoWeek: numeric string",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoWeek: text",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoWeek: empty string",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoWeek: boolean",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoWeek: false",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoWeek: typed date",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoWeek: decimal128",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoWeek: empty array",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoWeek: numeric array",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoWeek: mixed array",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoWeek: nested array",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoWeek: empty object",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoWeek: object",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoWeek: ISO date string",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoDayOfWeek: null",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoDayOfWeek: missing",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoDayOfWeek: zero",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoDayOfWeek: negative",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoDayOfWeek: decimal",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoDayOfWeek: numeric string",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoDayOfWeek: text",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoDayOfWeek: empty string",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoDayOfWeek: boolean",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoDayOfWeek: false",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoDayOfWeek: typed date",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoDayOfWeek: decimal128",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoDayOfWeek: empty array",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoDayOfWeek: numeric array",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoDayOfWeek: mixed array",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoDayOfWeek: nested array",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoDayOfWeek: empty object",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoDayOfWeek: object",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    },
+    {
+      "id": "$dateFromParts isoDayOfWeek: ISO date string",
+      "operator": "$dateFromParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
+      },
+      "after": {
+        "error": "MongoExpressionException",
+        "code": 40489,
+        "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
+        "code": 40489,
+        "error": "Location40489"
+      }
+    }
+  ]
+}

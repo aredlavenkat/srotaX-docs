@@ -499,6 +499,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#backend-numeric-formats" class="md-nav__link">
+    <span class="md-ellipsis">
+      Backend numeric formats
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -6926,6 +6935,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#backend-numeric-formats" class="md-nav__link">
+    <span class="md-ellipsis">
+      Backend numeric formats
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -6979,6 +6997,8 @@
 <p>Consumers resolve the current model in their selected change set, falling back to Main when it has not been edited there. The editor refreshes referenced fields on focus and periodically while an editable change set is active; updates are not instant collaborative streaming.</p>
 <p>Merging validates and recompiles affected consumers. Removing a field or changing its type can block merge until those consumers are fixed. Existing executable versions and releases retain their resolved definitions. There is no Update from model button or user-facing model version selector.</p>
 <p>Import translates component names to stable model-ID <code>$ref</code> values; export translates IDs back to component names. A rename does not break a consumer's stored reference. Import is atomic: invalid schemas reject the operation.</p>
+<h2 id="backend-numeric-formats">Backend numeric formats</h2>
+<p>The backend supports explicit int32, int64, double, float and decimal128 model formats. The current Studio schema parser does not yet accept numeric formats or <code>integer</code>; use the <a href="../../reference/schemas/#numeric-formats-backendapi">schema reference</a> to distinguish backend/API support from Studio authoring. Schema examples do not supply runtime defaults, and missing fields differ from explicit null.</p>
 
 
 

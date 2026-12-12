@@ -1,0 +1,149 @@
+{
+  "before": {
+    "compare-int": {
+      "nsPerOpMedian": 14.648,
+      "bytesPerOpMedian": 32.0,
+      "checksum": "9506"
+    },
+    "compare-double": {
+      "nsPerOpMedian": 307.641,
+      "bytesPerOpMedian": 1722.018,
+      "checksum": "-16408"
+    },
+    "type-scalar": {
+      "nsPerOpMedian": 9.529,
+      "bytesPerOpMedian": 16.0,
+      "checksum": "2100000"
+    },
+    "truthy-double": {
+      "nsPerOpMedian": 128.878,
+      "bytesPerOpMedian": 823.9,
+      "checksum": "700000"
+    },
+    "type-container": {
+      "nsPerOpMedian": 182.148,
+      "bytesPerOpMedian": 1232.0,
+      "checksum": "4200000"
+    },
+    "truthy-container": {
+      "nsPerOpMedian": 178.693,
+      "bytesPerOpMedian": 1232.0,
+      "checksum": "700000"
+    },
+    "compare-container": {
+      "nsPerOpMedian": 1053.339,
+      "bytesPerOpMedian": 4704.0,
+      "checksum": "0"
+    },
+    "sort-1024": {
+      "nsPerOpMedian": 260885.18,
+      "bytesPerOpMedian": 1009912.0,
+      "checksum": "21700"
+    },
+    "expression": {
+      "nsPerOpMedian": 124.1,
+      "bytesPerOpMedian": 224.0,
+      "checksum": "2100000"
+    }
+  },
+  "after": {
+    "compare-int": {
+      "nsPerOpMedian": 2.921,
+      "bytesPerOpMedian": 0.0,
+      "checksum": "9506"
+    },
+    "compare-double": {
+      "nsPerOpMedian": 4.671,
+      "bytesPerOpMedian": 0.0,
+      "checksum": "-16408"
+    },
+    "type-scalar": {
+      "nsPerOpMedian": 6.441,
+      "bytesPerOpMedian": 0.0,
+      "checksum": "2100000"
+    },
+    "truthy-double": {
+      "nsPerOpMedian": 7.287,
+      "bytesPerOpMedian": 0.0,
+      "checksum": "700000"
+    },
+    "type-container": {
+      "nsPerOpMedian": 154.404,
+      "bytesPerOpMedian": 320.0,
+      "checksum": "4200000"
+    },
+    "truthy-container": {
+      "nsPerOpMedian": 156.218,
+      "bytesPerOpMedian": 320.0,
+      "checksum": "700000"
+    },
+    "compare-container": {
+      "nsPerOpMedian": 1060.592,
+      "bytesPerOpMedian": 4608.0,
+      "checksum": "0"
+    },
+    "sort-1024": {
+      "nsPerOpMedian": 55575.416,
+      "bytesPerOpMedian": 7400.0,
+      "checksum": "21700"
+    },
+    "expression": {
+      "nsPerOpMedian": 100.757,
+      "bytesPerOpMedian": 96.0,
+      "checksum": "2100000"
+    }
+  },
+  "method": {
+    "date": "2026-12-12",
+    "java": "Microsoft OpenJDK 21.0.6, 64-bit Server VM",
+    "machine": "arm64",
+    "heap": "-Xms256m -Xmx256m",
+    "forksPerVariant": 3,
+    "warmupRounds": 6,
+    "measurementRounds": 7,
+    "measurement": "System.nanoTime and ThreadMXBean current-thread allocated bytes; median of fork means. Fixed inputs and checksum verification. Separate JFR profile recordings; not production throughput or a JMH study.",
+    "iterationsPerRound": {
+      "sort-1024": 100,
+      "compare-container": 10000,
+      "others": 100000
+    }
+  },
+  "beforeSourceSha256": "dc067bd2b0135a476b4edade56a6741e2d7a9f45b920c2ef83aad0974edf25c1",
+  "afterSourceSha256": "d06ec79c9bd124257a7b418bd608c006bd48636c6b5c6053ec7ea8ea4749d1a7",
+  "sampledAllocationWeightsUnderMongoComparison": {
+    "before": {
+      "[Ljava/util/HashMap$Node;": 2121208632,
+      "java/util/LinkedHashMap$Entry": 1413786880,
+      "java/math/BigDecimal": 633090400,
+      "org/bson/BsonInt32": 546475592,
+      "[B": 41859712,
+      "java/util/LinkedHashMap": 39243392,
+      "java/util/AbstractList$RandomAccessSpliterator": 29301456,
+      "java/math/BigInteger": 25639064,
+      "java/util/LinkedHashMap$LinkedEntrySet": 25115880,
+      "ai.fluxion.core.engine.values.MongoComparison$$Lambda+0x000000e801155778/1951963537": 25115832,
+      "org/bson/BsonDocument": 25115736,
+      "[I": 16744016,
+      "java/util/stream/ReferencePipeline$3": 16743808,
+      "org/bson/BsonDouble": 12558080,
+      "java/util/LinkedHashMap$LinkedEntryIterator": 8372000
+    },
+    "after": {
+      "[Ljava/util/HashMap$Node;": 45164648,
+      "java/util/ImmutableCollections$MapN$MapNIterator": 5208872,
+      "java/util/LinkedHashMap$Entry": 3859664,
+      "java/util/LinkedHashMap": 3246960,
+      "[B": 2526040,
+      "java/math/BigInteger": 2092976,
+      "java/math/BigDecimal": 1984264,
+      "java/util/KeyValueHolder": 1892976,
+      "java/util/LinkedHashMap$LinkedEntrySet": 1461000,
+      "java/util/LinkedHashMap$LinkedEntryIterator": 1263016,
+      "org/bson/BsonDouble": 1262960,
+      "[I": 1154208,
+      "org/bson/BsonString": 1046520,
+      "java/util/ArrayList": 937760,
+      "java/util/AbstractList$RandomAccessSpliterator": 937728
+    }
+  }
+}

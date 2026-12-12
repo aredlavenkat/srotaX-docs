@@ -7072,6 +7072,7 @@
 </tr>
 </tbody>
 </table>
+<p>Required options <code>input</code>, <code>find</code>, and <code>replacement</code> must be present, even when an operand evaluates to null. Omitted options fail with codes 51749, 51748, and 51747 respectively; unknown options fail with 51750. Validation precedes operand evaluation. A present null/missing field value still returns null for the tested inputs.</p>
 <h2 id="behavior">Behavior</h2>
 <p>The following observations use the example expression below. Each row substitutes one argument while retaining the other example arguments. A missing field differs from an explicit null; the result shown is what Core actually returned.</p>
 <p>For the <code>input</code> argument:</p>
@@ -7147,11 +7148,11 @@
 <tbody>
 <tr>
 <td>{"$replaceAll":[]}</td>
-<td>Error — class java.util.ArrayList cannot be cast to class java.util.Map (java.util.ArrayList and java.util.Map are in module java.base of loader 'bootstrap')</td>
+<td>Error — $replaceAll requires an object argument</td>
 </tr>
 <tr>
 <td>{"$replaceAll":{"unexpected":1}}</td>
-<td>null</td>
+<td>Error 51750 — $replaceAll found an unknown argument: unexpected</td>
 </tr>
 </tbody>
 </table>
@@ -7281,7 +7282,7 @@
 <tr>
 <td>omitted named argument</td>
 <td>Argument removed</td>
-<td>null</td>
+<td>Error 51749 — $replaceAll requires 'input' to be specified</td>
 </tr>
 </tbody>
 </table>
@@ -7393,7 +7394,7 @@
 <tr>
 <td>omitted named argument</td>
 <td>Argument removed</td>
-<td>null</td>
+<td>Error 51748 — $replaceAll requires 'find' to be specified</td>
 </tr>
 </tbody>
 </table>
@@ -7505,52 +7506,22 @@
 <tr>
 <td>omitted named argument</td>
 <td>Argument removed</td>
-<td>null</td>
+<td>Error 51747 — $replaceAll requires 'replacement' to be specified</td>
 </tr>
 </tbody>
 </table>
 </details>
 <h2 id="verification">Verification</h2>
+<p>Engine evidence: <strong>2026-12-12</strong>, Core <strong>0.1.7-SNAPSHOT</strong>. This is tested source behavior, not confirmation of deployment.</p>
 <p>This page records <strong>63 executed cases</strong>. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.</p>
-<p><a href="../../../downloads/operator-behavior/replaceAll.json">Download exact expressions, inputs and SrotaX results</a>. Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.</p>
+<p><a href="../../../downloads/operator-behavior/replaceAll.json">Download exact expressions, inputs and SrotaX results</a>. Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.</p>
 <!-- BEGIN MONGO PARITY -->
 <h2 id="mongodb-differences">MongoDB differences</h2>
-<p>Compared with <strong>MongoDB 9.0.4</strong>: <strong>19 exact BSON matches</strong>, <strong>40 both rejected</strong>, <strong>4 value/type/acceptance differences</strong>, <strong>0 object-field-order differences</strong>.</p>
+<p>Compared with recorded <strong>MongoDB 9.0.4</strong> results from <strong>2026-10-25</strong>: <strong>19 exact BSON matches</strong>, <strong>44 both rejected</strong>, <strong>0 value/type/acceptance differences</strong>, <strong>0 object-field-order differences</strong>.</p>
 <p>“Exact” includes numeric BSON types and object key order. A value of <code>3</code> as int32 differs from <code>3.0</code> as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.</p>
-<details>
-<summary>Show observed differences</summary>
-<table>
-<thead>
-<tr>
-<th>Tested case</th>
-<th>SrotaX</th>
-<th>MongoDB</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>input / omitted named argument</td>
-<td>null</td>
-<td>Error — Invalid $project :: caused by :: $replaceAll requires 'input' to be specified</td>
-</tr>
-<tr>
-<td>find / omitted named argument</td>
-<td>null</td>
-<td>Error — Invalid $project :: caused by :: $replaceAll requires 'find' to be specified</td>
-</tr>
-<tr>
-<td>replacement / omitted named argument</td>
-<td>null</td>
-<td>Error — Invalid $project :: caused by :: $replaceAll requires 'replacement' to be specified</td>
-</tr>
-<tr>
-<td>all / unknown option</td>
-<td>null</td>
-<td>Error — Invalid $project :: caused by :: $replaceAll found an unknown argument: unexpected</td>
-</tr>
-</tbody>
-</table>
-</details>
+<p><strong>0 actionable differences; 0 intentionally ignored differences.</strong> Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.</p>
+<p>4 rejected cases also match the recorded MongoDB error code and message after removing its execution-context prefix.</p>
+<p>No actionable differences were observed in the compared cases.</p>
 <p><a href="../../../downloads/operator-parity/replaceAll.json">Download full comparison evidence</a>.</p>
 <!-- END MONGO PARITY -->
 

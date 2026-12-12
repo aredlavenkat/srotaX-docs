@@ -18,14 +18,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"2\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setIntersection array[0]: null",
@@ -45,14 +46,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setIntersection array[0]: missing",
@@ -70,14 +72,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setIntersection array[0]: zero",
@@ -97,15 +100,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: int",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection array[0]: negative",
@@ -125,15 +130,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: int",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection array[0]: decimal",
@@ -153,15 +160,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: double",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection array[0]: numeric string",
@@ -181,15 +190,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: string",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection array[0]: text",
@@ -209,15 +220,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: string",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection array[0]: empty string",
@@ -237,15 +250,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: string",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection array[0]: boolean",
@@ -265,15 +280,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: bool",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection array[0]: false",
@@ -293,15 +310,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: bool",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection array[0]: typed date",
@@ -323,15 +342,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: date",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection array[0]: decimal128",
@@ -353,15 +374,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: decimal",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection array[0]: empty array",
@@ -381,14 +404,15 @@
       "probe": []
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": []}"
     },
     "mongo": {
       "bson": "{\"v\": []}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setIntersection array[0]: numeric array",
@@ -412,14 +436,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setIntersection array[0]: mixed array",
@@ -444,14 +469,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"3\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"3\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"3\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setIntersection array[0]: nested array",
@@ -479,14 +505,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": []}"
     },
     "mongo": {
       "bson": "{\"v\": []}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setIntersection array[0]: empty object",
@@ -506,15 +533,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: object",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection array[0]: object",
@@ -536,15 +565,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: object",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection array[0]: ISO date string",
@@ -564,15 +595,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: string",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection other[1]: null",
@@ -592,14 +625,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setIntersection other[1]: missing",
@@ -617,14 +651,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setIntersection other[1]: zero",
@@ -644,15 +679,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: int",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection other[1]: negative",
@@ -672,15 +709,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: int",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection other[1]: decimal",
@@ -700,15 +739,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: double",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection other[1]: numeric string",
@@ -728,15 +769,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: string",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection other[1]: text",
@@ -756,15 +799,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: string",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection other[1]: empty string",
@@ -784,15 +829,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: string",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection other[1]: boolean",
@@ -812,15 +859,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: bool",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection other[1]: false",
@@ -840,15 +889,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: bool",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection other[1]: typed date",
@@ -870,15 +921,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: date",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection other[1]: decimal128",
@@ -900,15 +953,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: decimal",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection other[1]: empty array",
@@ -928,14 +983,15 @@
       "probe": []
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": []}"
     },
     "mongo": {
       "bson": "{\"v\": []}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setIntersection other[1]: numeric array",
@@ -959,14 +1015,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setIntersection other[1]: mixed array",
@@ -991,14 +1048,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"1\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setIntersection other[1]: nested array",
@@ -1026,14 +1084,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": []}"
     },
     "mongo": {
       "bson": "{\"v\": []}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setIntersection other[1]: empty object",
@@ -1053,15 +1112,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: object",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection other[1]: object",
@@ -1083,15 +1144,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: object",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection other[1]: ISO date string",
@@ -1111,15 +1174,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: string",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setIntersection empty arguments",
@@ -1131,14 +1196,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": []}"
     },
     "mongo": {
       "bson": "{\"v\": []}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setIntersection unknown option",
@@ -1152,15 +1218,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection requires an argument list."
+      "message": "$setIntersection requires an argument list.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Failed to optimize pipeline :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: object",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "mongodb-9-boundary-cases.json:17",
@@ -1178,14 +1246,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "mongodb-9-boundary-cases.json:18",
@@ -1200,14 +1269,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "mongodb-9-boundary-cases.json:19",
@@ -1222,15 +1292,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Failed to optimize pipeline :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: int",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "mongodb-9-boundary-cases.json:20",
@@ -1245,15 +1317,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setIntersection arguments must resolve to arrays."
+      "message": "$setIntersection arguments must resolve to arrays.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Failed to optimize pipeline :: caused by :: All operands of $setIntersection must be arrays. One argument is of type: int",
       "code": 17047,
       "error": "Location17047"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "mongodb-9-boundary-cases.json:21",
@@ -1274,14 +1348,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"2\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "mongodb-9-boundary-cases.json:22",
@@ -1308,13 +1383,14 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]]}"
     },
     "mongo": {
       "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   }
 ]

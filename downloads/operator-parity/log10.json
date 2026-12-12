@@ -9,14 +9,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"2.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"2.0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"2.0\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$log10 input: null",
@@ -30,14 +31,15 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$log10 expects a numeric argument."
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$log10 input: missing",
@@ -49,14 +51,15 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$log10 expects a numeric argument."
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$log10 input: zero",
@@ -70,15 +73,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$log10 expects a positive number."
+      "message": "$log10 expects a positive number.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $log10's argument must be a positive number, but is 0",
       "code": 28761,
       "error": "Location28761"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$log10 input: negative",
@@ -92,15 +97,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$log10 expects a positive number."
+      "message": "$log10 expects a positive number.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $log10's argument must be a positive number, but is -2",
       "code": 28761,
       "error": "Location28761"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$log10 input: decimal",
@@ -114,14 +121,15 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"0.3979400086720376\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"0.3979400086720376\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"0.3979400086720376\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$log10 input: numeric string",
@@ -135,15 +143,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$log10 expects a numeric argument."
+      "message": "$log10 expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $log10 only supports numeric types, not string",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$log10 input: text",
@@ -157,15 +167,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$log10 expects a numeric argument."
+      "message": "$log10 expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $log10 only supports numeric types, not string",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$log10 input: empty string",
@@ -179,15 +191,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$log10 expects a numeric argument."
+      "message": "$log10 expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $log10 only supports numeric types, not string",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$log10 input: boolean",
@@ -201,15 +215,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$log10 expects a numeric argument."
+      "message": "$log10 expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $log10 only supports numeric types, not bool",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$log10 input: false",
@@ -223,15 +239,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$log10 expects a numeric argument."
+      "message": "$log10 expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $log10 only supports numeric types, not bool",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$log10 input: typed date",
@@ -247,15 +265,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$log10 expects a numeric argument."
+      "message": "$log10 expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $log10 only supports numeric types, not date",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$log10 input: decimal128",
@@ -271,14 +291,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"0.09691001300805642\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDecimal\": \"0.09691001300805641435878331582652092\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDecimal\": \"0.09691001300805641435878331582652092\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$log10 input: empty array",
@@ -292,15 +313,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$log10 expects a numeric argument."
+      "message": "$log10 expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $log10 only supports numeric types, not array",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$log10 input: numeric array",
@@ -318,15 +341,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$log10 expects a numeric argument."
+      "message": "$log10 expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $log10 only supports numeric types, not array",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$log10 input: mixed array",
@@ -345,15 +370,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$log10 expects a numeric argument."
+      "message": "$log10 expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $log10 only supports numeric types, not array",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$log10 input: nested array",
@@ -375,15 +402,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$log10 expects a numeric argument."
+      "message": "$log10 expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $log10 only supports numeric types, not array",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$log10 input: empty object",
@@ -397,15 +426,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$log10 expects a numeric argument."
+      "message": "$log10 expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $log10 only supports numeric types, not object",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$log10 input: object",
@@ -421,15 +452,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$log10 expects a numeric argument."
+      "message": "$log10 expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $log10 only supports numeric types, not object",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$log10 input: ISO date string",
@@ -443,15 +476,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$log10 expects a numeric argument."
+      "message": "$log10 expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $log10 only supports numeric types, not string",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$log10 empty arguments",
@@ -463,15 +498,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$log10 expects a numeric argument."
+      "message": "$log10 expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $log10 takes exactly 1 arguments. 0 were passed in.",
       "code": 16020,
       "error": "Location16020"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$log10 unknown option",
@@ -485,14 +522,16 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$log10 expects a numeric argument."
+      "message": "$log10 expects a numeric argument.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Failed to optimize pipeline :: caused by :: $log10 only supports numeric types, not object",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   }
 ]

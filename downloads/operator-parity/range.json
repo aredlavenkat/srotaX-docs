@@ -12,14 +12,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [{\"$numberLong\": \"0\"}, {\"$numberLong\": \"1\"}, {\"$numberLong\": \"2\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"0\"}, {\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"0\"}, {\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$range start[0]: null",
@@ -36,15 +37,18 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: null"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric starting value, found value of type: null",
       "code": 34443,
       "error": "Location34443"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range start[0]: missing",
@@ -59,15 +63,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: missing"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric starting value, found value of type: missing",
       "code": 34443,
       "error": "Location34443"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range start[0]: zero",
@@ -84,14 +91,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberLong\": \"0\"}, {\"$numberLong\": \"1\"}, {\"$numberLong\": \"2\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"0\"}, {\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"0\"}, {\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$range start[0]: negative",
@@ -108,14 +116,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberLong\": \"-2\"}, {\"$numberLong\": \"-1\"}, {\"$numberLong\": \"0\"}, {\"$numberLong\": \"1\"}, {\"$numberLong\": \"2\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"-2\"}, {\"$numberInt\": \"-1\"}, {\"$numberInt\": \"0\"}, {\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"-2\"}, {\"$numberInt\": \"-1\"}, {\"$numberInt\": \"0\"}, {\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$range start[0]: decimal",
@@ -132,15 +141,18 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberDouble\": \"2.5\"}]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 34444,
+      "message": "$range requires a starting value that can be represented as a 32-bit integer, found value: 2.5"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a starting value that can be represented as a 32-bit integer, found value: 2.5",
       "code": 34444,
       "error": "Location34444"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range start[0]: numeric string",
@@ -157,15 +169,18 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric starting value, found value of type: string",
       "code": 34443,
       "error": "Location34443"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range start[0]: text",
@@ -182,15 +197,18 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric starting value, found value of type: string",
       "code": 34443,
       "error": "Location34443"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range start[0]: empty string",
@@ -207,15 +225,18 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric starting value, found value of type: string",
       "code": 34443,
       "error": "Location34443"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range start[0]: boolean",
@@ -232,15 +253,18 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric starting value, found value of type: bool",
       "code": 34443,
       "error": "Location34443"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range start[0]: false",
@@ -257,15 +281,18 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric starting value, found value of type: bool",
       "code": 34443,
       "error": "Location34443"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range start[0]: typed date",
@@ -284,15 +311,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric starting value, found value of type: date",
       "code": 34443,
       "error": "Location34443"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range start[0]: decimal128",
@@ -311,15 +341,18 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberDouble\": \"1.25\"}, {\"$numberDouble\": \"2.25\"}]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 34444,
+      "message": "$range requires a starting value that can be represented as a 32-bit integer, found value: 1.25"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a starting value that can be represented as a 32-bit integer, found value: 1.25",
       "code": 34444,
       "error": "Location34444"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range start[0]: empty array",
@@ -336,15 +369,18 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric starting value, found value of type: array",
       "code": 34443,
       "error": "Location34443"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range start[0]: numeric array",
@@ -365,15 +401,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric starting value, found value of type: array",
       "code": 34443,
       "error": "Location34443"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range start[0]: mixed array",
@@ -395,15 +434,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric starting value, found value of type: array",
       "code": 34443,
       "error": "Location34443"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range start[0]: nested array",
@@ -428,15 +470,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric starting value, found value of type: array",
       "code": 34443,
       "error": "Location34443"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range start[0]: empty object",
@@ -453,15 +498,18 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric starting value, found value of type: object",
       "code": 34443,
       "error": "Location34443"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range start[0]: object",
@@ -480,15 +528,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric starting value, found value of type: object",
       "code": 34443,
       "error": "Location34443"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range start[0]: ISO date string",
@@ -505,15 +556,18 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric starting value, found value of type: string",
       "code": 34443,
       "error": "Location34443"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range end[1]: null",
@@ -530,15 +584,18 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: null"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric ending value, found value of type: null",
       "code": 34445,
       "error": "Location34445"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range end[1]: missing",
@@ -553,15 +610,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: missing"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric ending value, found value of type: missing",
       "code": 34445,
       "error": "Location34445"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range end[1]: zero",
@@ -578,14 +638,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": []}"
     },
     "mongo": {
       "bson": "{\"v\": []}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$range end[1]: negative",
@@ -602,14 +663,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": []}"
     },
     "mongo": {
       "bson": "{\"v\": []}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$range end[1]: decimal",
@@ -626,15 +688,18 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberDouble\": \"0.0\"}, {\"$numberDouble\": \"1.0\"}, {\"$numberDouble\": \"2.0\"}]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 34446,
+      "message": "$range requires an ending value that can be represented as a 32-bit integer, found value: 2.5"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires an ending value that can be represented as a 32-bit integer, found value: 2.5",
       "code": 34446,
       "error": "Location34446"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range end[1]: numeric string",
@@ -651,15 +716,18 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric ending value, found value of type: string",
       "code": 34445,
       "error": "Location34445"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range end[1]: text",
@@ -676,15 +744,18 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric ending value, found value of type: string",
       "code": 34445,
       "error": "Location34445"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range end[1]: empty string",
@@ -701,15 +772,18 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric ending value, found value of type: string",
       "code": 34445,
       "error": "Location34445"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range end[1]: boolean",
@@ -726,15 +800,18 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric ending value, found value of type: bool",
       "code": 34445,
       "error": "Location34445"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range end[1]: false",
@@ -751,15 +828,18 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric ending value, found value of type: bool",
       "code": 34445,
       "error": "Location34445"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range end[1]: typed date",
@@ -778,15 +858,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric ending value, found value of type: date",
       "code": 34445,
       "error": "Location34445"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range end[1]: decimal128",
@@ -805,15 +888,18 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberDouble\": \"0.0\"}, {\"$numberDouble\": \"1.0\"}]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 34446,
+      "message": "$range requires an ending value that can be represented as a 32-bit integer, found value: 1.25"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires an ending value that can be represented as a 32-bit integer, found value: 1.25",
       "code": 34446,
       "error": "Location34446"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range end[1]: empty array",
@@ -830,15 +916,18 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric ending value, found value of type: array",
       "code": 34445,
       "error": "Location34445"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range end[1]: numeric array",
@@ -859,15 +948,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric ending value, found value of type: array",
       "code": 34445,
       "error": "Location34445"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range end[1]: mixed array",
@@ -889,15 +981,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric ending value, found value of type: array",
       "code": 34445,
       "error": "Location34445"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range end[1]: nested array",
@@ -922,15 +1017,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric ending value, found value of type: array",
       "code": 34445,
       "error": "Location34445"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range end[1]: empty object",
@@ -947,15 +1045,18 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric ending value, found value of type: object",
       "code": 34445,
       "error": "Location34445"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range end[1]: object",
@@ -974,15 +1075,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric ending value, found value of type: object",
       "code": 34445,
       "error": "Location34445"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range end[1]: ISO date string",
@@ -999,15 +1103,18 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a numeric ending value, found value of type: string",
       "code": 34445,
       "error": "Location34445"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range empty arguments",
@@ -1019,15 +1126,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range expects [start, end, step?]"
+      "error": "MongoExpressionException",
+      "code": 28667,
+      "message": "Expression $range takes at least 2 arguments, and at most 3, but 0 were passed in."
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $range takes at least 2 arguments, and at most 3, but 0 were passed in.",
       "code": 28667,
       "error": "Location28667"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$range unknown option",
@@ -1041,14 +1151,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range expects [start, end, step?]"
+      "error": "MongoExpressionException",
+      "code": 28667,
+      "message": "Expression $range takes at least 2 arguments, and at most 3, but 1 were passed in."
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $range takes at least 2 arguments, and at most 3, but 1 were passed in.",
       "code": 28667,
       "error": "Location28667"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   }
 ]

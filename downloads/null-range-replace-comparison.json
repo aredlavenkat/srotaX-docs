@@ -1,0 +1,404 @@
+{
+  "reference": "Recorded MongoDB 9.0.4 results from 2026-10-25; current Core run 2026-12-12",
+  "policy": "Ignore object field order, set-result ordering, decimal scale alone, and at most four ULPs of finite double variation. Retain numeric types and presence. Both rejected is equivalent for broad counts; inspect errorParity separately.",
+  "rawBefore": 63,
+  "rawAfter": 40,
+  "actionableBefore": 38,
+  "actionableAfter": 15,
+  "newlyMatching": 23,
+  "regressions": [],
+  "changedCases": [
+    {
+      "id": "$split input[0]: null",
+      "operator": "$split",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$split arguments must be strings."
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$split input[0]: missing",
+      "operator": "$split",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$split arguments must be strings."
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$split delimiter[1]: null",
+      "operator": "$split",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$split arguments must be strings."
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$split delimiter[1]: missing",
+      "operator": "$split",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$split arguments must be strings."
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$indexOfBytes input[0]: null",
+      "operator": "$indexOfBytes",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "Expected string."
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$indexOfBytes input[0]: missing",
+      "operator": "$indexOfBytes",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "Expected string."
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$replaceOne omit input",
+      "operator": "$replaceOne",
+      "before": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "after": {
+        "message": "$replaceOne requires 'input' to be specified",
+        "error": "MongoExpressionException",
+        "code": 51749
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $replaceOne requires 'input' to be specified",
+        "code": 51749,
+        "error": "Location51749"
+      }
+    },
+    {
+      "id": "$replaceOne omit find",
+      "operator": "$replaceOne",
+      "before": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "after": {
+        "message": "$replaceOne requires 'find' to be specified",
+        "error": "MongoExpressionException",
+        "code": 51748
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $replaceOne requires 'find' to be specified",
+        "code": 51748,
+        "error": "Location51748"
+      }
+    },
+    {
+      "id": "$replaceOne omit replacement",
+      "operator": "$replaceOne",
+      "before": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "after": {
+        "message": "$replaceOne requires 'replacement' to be specified",
+        "error": "MongoExpressionException",
+        "code": 51747
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $replaceOne requires 'replacement' to be specified",
+        "code": 51747,
+        "error": "Location51747"
+      }
+    },
+    {
+      "id": "$replaceOne unknown option",
+      "operator": "$replaceOne",
+      "before": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "after": {
+        "message": "$replaceOne found an unknown argument: unexpected",
+        "error": "MongoExpressionException",
+        "code": 51750
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $replaceOne found an unknown argument: unexpected",
+        "code": 51750,
+        "error": "Location51750"
+      }
+    },
+    {
+      "id": "$replaceAll omit input",
+      "operator": "$replaceAll",
+      "before": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "after": {
+        "message": "$replaceAll requires 'input' to be specified",
+        "error": "MongoExpressionException",
+        "code": 51749
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $replaceAll requires 'input' to be specified",
+        "code": 51749,
+        "error": "Location51749"
+      }
+    },
+    {
+      "id": "$replaceAll omit find",
+      "operator": "$replaceAll",
+      "before": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "after": {
+        "message": "$replaceAll requires 'find' to be specified",
+        "error": "MongoExpressionException",
+        "code": 51748
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $replaceAll requires 'find' to be specified",
+        "code": 51748,
+        "error": "Location51748"
+      }
+    },
+    {
+      "id": "$replaceAll omit replacement",
+      "operator": "$replaceAll",
+      "before": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "after": {
+        "message": "$replaceAll requires 'replacement' to be specified",
+        "error": "MongoExpressionException",
+        "code": 51747
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $replaceAll requires 'replacement' to be specified",
+        "code": 51747,
+        "error": "Location51747"
+      }
+    },
+    {
+      "id": "$replaceAll unknown option",
+      "operator": "$replaceAll",
+      "before": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "after": {
+        "message": "$replaceAll found an unknown argument: unexpected",
+        "error": "MongoExpressionException",
+        "code": 51750
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $replaceAll found an unknown argument: unexpected",
+        "code": 51750,
+        "error": "Location51750"
+      }
+    },
+    {
+      "id": "$range baseline",
+      "operator": "$range",
+      "before": {
+        "bson": "{\"v\": [{\"$numberLong\": \"0\"}, {\"$numberLong\": \"1\"}, {\"$numberLong\": \"2\"}]}",
+        "present": true
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": [{\"$numberInt\": \"0\"}, {\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
+      },
+      "mongo": {
+        "bson": "{\"v\": [{\"$numberInt\": \"0\"}, {\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
+        "present": true
+      }
+    },
+    {
+      "id": "$range start[0]: zero",
+      "operator": "$range",
+      "before": {
+        "bson": "{\"v\": [{\"$numberLong\": \"0\"}, {\"$numberLong\": \"1\"}, {\"$numberLong\": \"2\"}]}",
+        "present": true
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": [{\"$numberInt\": \"0\"}, {\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
+      },
+      "mongo": {
+        "bson": "{\"v\": [{\"$numberInt\": \"0\"}, {\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
+        "present": true
+      }
+    },
+    {
+      "id": "$range start[0]: negative",
+      "operator": "$range",
+      "before": {
+        "bson": "{\"v\": [{\"$numberLong\": \"-2\"}, {\"$numberLong\": \"-1\"}, {\"$numberLong\": \"0\"}, {\"$numberLong\": \"1\"}, {\"$numberLong\": \"2\"}]}",
+        "present": true
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": [{\"$numberInt\": \"-2\"}, {\"$numberInt\": \"-1\"}, {\"$numberInt\": \"0\"}, {\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
+      },
+      "mongo": {
+        "bson": "{\"v\": [{\"$numberInt\": \"-2\"}, {\"$numberInt\": \"-1\"}, {\"$numberInt\": \"0\"}, {\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
+        "present": true
+      }
+    },
+    {
+      "id": "$range start[0]: decimal",
+      "operator": "$range",
+      "before": {
+        "bson": "{\"v\": [{\"$numberDouble\": \"2.5\"}]}",
+        "present": true
+      },
+      "after": {
+        "message": "$range requires a starting value that can be represented as a 32-bit integer, found value: 2.5",
+        "error": "MongoExpressionException",
+        "code": 34444
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a starting value that can be represented as a 32-bit integer, found value: 2.5",
+        "code": 34444,
+        "error": "Location34444"
+      }
+    },
+    {
+      "id": "$range start[0]: decimal128",
+      "operator": "$range",
+      "before": {
+        "bson": "{\"v\": [{\"$numberDouble\": \"1.25\"}, {\"$numberDouble\": \"2.25\"}]}",
+        "present": true
+      },
+      "after": {
+        "message": "$range requires a starting value that can be represented as a 32-bit integer, found value: 1.25",
+        "error": "MongoExpressionException",
+        "code": 34444
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a starting value that can be represented as a 32-bit integer, found value: 1.25",
+        "code": 34444,
+        "error": "Location34444"
+      }
+    },
+    {
+      "id": "$range end[1]: decimal",
+      "operator": "$range",
+      "before": {
+        "bson": "{\"v\": [{\"$numberDouble\": \"0.0\"}, {\"$numberDouble\": \"1.0\"}, {\"$numberDouble\": \"2.0\"}]}",
+        "present": true
+      },
+      "after": {
+        "message": "$range requires an ending value that can be represented as a 32-bit integer, found value: 2.5",
+        "error": "MongoExpressionException",
+        "code": 34446
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires an ending value that can be represented as a 32-bit integer, found value: 2.5",
+        "code": 34446,
+        "error": "Location34446"
+      }
+    },
+    {
+      "id": "$range end[1]: decimal128",
+      "operator": "$range",
+      "before": {
+        "bson": "{\"v\": [{\"$numberDouble\": \"0.0\"}, {\"$numberDouble\": \"1.0\"}]}",
+        "present": true
+      },
+      "after": {
+        "message": "$range requires an ending value that can be represented as a 32-bit integer, found value: 1.25",
+        "error": "MongoExpressionException",
+        "code": 34446
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires an ending value that can be represented as a 32-bit integer, found value: 1.25",
+        "code": 34446,
+        "error": "Location34446"
+      }
+    },
+    {
+      "id": "$objectToArray input: null",
+      "operator": "$objectToArray",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$objectToArray requires a document input."
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$objectToArray input: missing",
+      "operator": "$objectToArray",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$objectToArray requires a document input."
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    }
+  ]
+}

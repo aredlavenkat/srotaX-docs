@@ -16,14 +16,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map input: null",
@@ -41,14 +42,15 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$map 'input' must resolve to an array"
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map input: missing",
@@ -64,14 +66,15 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$map 'input' must resolve to an array"
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map input: zero",
@@ -89,15 +92,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$map 'input' must resolve to an array"
+      "message": "$map 'input' must resolve to an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $map must be an array not int",
       "code": 16883,
       "error": "Location16883"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map input: negative",
@@ -115,15 +120,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$map 'input' must resolve to an array"
+      "message": "$map 'input' must resolve to an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $map must be an array not int",
       "code": 16883,
       "error": "Location16883"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map input: decimal",
@@ -141,15 +148,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$map 'input' must resolve to an array"
+      "message": "$map 'input' must resolve to an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $map must be an array not double",
       "code": 16883,
       "error": "Location16883"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map input: numeric string",
@@ -167,15 +176,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$map 'input' must resolve to an array"
+      "message": "$map 'input' must resolve to an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $map must be an array not string",
       "code": 16883,
       "error": "Location16883"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map input: text",
@@ -193,15 +204,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$map 'input' must resolve to an array"
+      "message": "$map 'input' must resolve to an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $map must be an array not string",
       "code": 16883,
       "error": "Location16883"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map input: empty string",
@@ -219,15 +232,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$map 'input' must resolve to an array"
+      "message": "$map 'input' must resolve to an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $map must be an array not string",
       "code": 16883,
       "error": "Location16883"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map input: boolean",
@@ -245,15 +260,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$map 'input' must resolve to an array"
+      "message": "$map 'input' must resolve to an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $map must be an array not bool",
       "code": 16883,
       "error": "Location16883"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map input: false",
@@ -271,15 +288,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$map 'input' must resolve to an array"
+      "message": "$map 'input' must resolve to an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $map must be an array not bool",
       "code": 16883,
       "error": "Location16883"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map input: typed date",
@@ -299,15 +318,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$map 'input' must resolve to an array"
+      "message": "$map 'input' must resolve to an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $map must be an array not date",
       "code": 16883,
       "error": "Location16883"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map input: decimal128",
@@ -327,15 +348,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$map 'input' must resolve to an array"
+      "message": "$map 'input' must resolve to an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $map must be an array not decimal",
       "code": 16883,
       "error": "Location16883"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map input: empty array",
@@ -353,14 +376,15 @@
       "probe": []
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": []}"
     },
     "mongo": {
       "bson": "{\"v\": []}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map input: numeric array",
@@ -382,14 +406,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map input: mixed array",
@@ -412,14 +437,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, null, \"x\", {\"$numberInt\": \"3\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, null, \"x\", {\"$numberInt\": \"3\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, null, \"x\", {\"$numberInt\": \"3\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map input: nested array",
@@ -445,14 +471,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}], [{\"$numberInt\": \"3\"}]]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}], [{\"$numberInt\": \"3\"}]]}"
     },
     "mongo": {
       "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}], [{\"$numberInt\": \"3\"}]]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map input: empty object",
@@ -470,15 +497,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$map 'input' must resolve to an array"
+      "message": "$map 'input' must resolve to an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $map must be an array not object",
       "code": 16883,
       "error": "Location16883"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map input: object",
@@ -498,15 +527,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$map 'input' must resolve to an array"
+      "message": "$map 'input' must resolve to an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $map must be an array not object",
       "code": 16883,
       "error": "Location16883"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map input: ISO date string",
@@ -524,15 +555,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$map 'input' must resolve to an array"
+      "message": "$map 'input' must resolve to an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $map must be an array not string",
       "code": 16883,
       "error": "Location16883"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map as: null",
@@ -551,15 +584,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "NullPointerException",
-      "message": "Cannot invoke \"Object.toString()\" because the return value of \"java.util.Map.get(Object)\" is null"
+      "message": "Cannot invoke \"Object.toString()\" because the return value of \"java.util.Map.get(Object)\" is null",
+      "error": "NullPointerException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map as: zero",
@@ -578,15 +613,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [null, null]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17276,
+      "message": "Use of undefined variable: x"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map as: negative",
@@ -605,15 +643,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [null, null]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17276,
+      "message": "Use of undefined variable: x"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map as: decimal",
@@ -632,15 +673,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [null, null]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17276,
+      "message": "Use of undefined variable: x"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map as: numeric string",
@@ -659,15 +703,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [null, null]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17276,
+      "message": "Use of undefined variable: x"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: '12' starts with an invalid character for a user variable name",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map as: text",
@@ -686,15 +733,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [null, null]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17276,
+      "message": "Use of undefined variable: x"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Use of undefined variable: x",
       "code": 17276,
       "error": "Location17276"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$map as: empty string",
@@ -713,15 +763,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [null, null]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17276,
+      "message": "Use of undefined variable: x"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map as: boolean",
@@ -740,15 +793,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [null, null]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17276,
+      "message": "Use of undefined variable: x"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map as: false",
@@ -767,15 +823,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [null, null]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17276,
+      "message": "Use of undefined variable: x"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map as: typed date",
@@ -796,15 +855,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [null, null]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17276,
+      "message": "Use of undefined variable: x"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map as: decimal128",
@@ -825,15 +887,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [null, null]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17276,
+      "message": "Use of undefined variable: x"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map as: empty array",
@@ -852,15 +917,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [null, null]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17276,
+      "message": "Use of undefined variable: x"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map as: numeric array",
@@ -883,15 +951,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [null, null]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17276,
+      "message": "Use of undefined variable: x"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map as: mixed array",
@@ -915,15 +986,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [null, null]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17276,
+      "message": "Use of undefined variable: x"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map as: nested array",
@@ -950,15 +1024,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [null, null]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17276,
+      "message": "Use of undefined variable: x"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map as: empty object",
@@ -977,15 +1054,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [null, null]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17276,
+      "message": "Use of undefined variable: x"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map as: object",
@@ -1006,15 +1086,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [null, null]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17276,
+      "message": "Use of undefined variable: x"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map as: ISO date string",
@@ -1033,15 +1116,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [null, null]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17276,
+      "message": "Use of undefined variable: x"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: '2026-01-15T15:00:00Z' starts with an invalid character for a user variable name",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map in: null",
@@ -1062,14 +1148,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": [null, null]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [null, null]}"
     },
     "mongo": {
       "bson": "{\"v\": [null, null]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map in: missing",
@@ -1088,14 +1175,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [null, null]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [null, null]}"
     },
     "mongo": {
       "bson": "{\"v\": [null, null]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map in: zero",
@@ -1116,14 +1204,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"0\"}, {\"$numberInt\": \"0\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"0\"}, {\"$numberInt\": \"0\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"0\"}, {\"$numberInt\": \"0\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map in: negative",
@@ -1144,14 +1233,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"-2\"}, {\"$numberInt\": \"-2\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"-2\"}, {\"$numberInt\": \"-2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"-2\"}, {\"$numberInt\": \"-2\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map in: decimal",
@@ -1172,14 +1262,15 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberDouble\": \"2.5\"}, {\"$numberDouble\": \"2.5\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberDouble\": \"2.5\"}, {\"$numberDouble\": \"2.5\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberDouble\": \"2.5\"}, {\"$numberDouble\": \"2.5\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map in: numeric string",
@@ -1200,14 +1291,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": [\"12\", \"12\"]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [\"12\", \"12\"]}"
     },
     "mongo": {
       "bson": "{\"v\": [\"12\", \"12\"]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map in: text",
@@ -1228,14 +1320,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": [\"hello\", \"hello\"]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [\"hello\", \"hello\"]}"
     },
     "mongo": {
       "bson": "{\"v\": [\"hello\", \"hello\"]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map in: empty string",
@@ -1256,14 +1349,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": [\"\", \"\"]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [\"\", \"\"]}"
     },
     "mongo": {
       "bson": "{\"v\": [\"\", \"\"]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map in: boolean",
@@ -1284,14 +1378,15 @@
       "probe": true
     },
     "srotax": {
-      "bson": "{\"v\": [true, true]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [true, true]}"
     },
     "mongo": {
       "bson": "{\"v\": [true, true]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map in: false",
@@ -1312,14 +1407,15 @@
       "probe": false
     },
     "srotax": {
-      "bson": "{\"v\": [false, false]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [false, false]}"
     },
     "mongo": {
       "bson": "{\"v\": [false, false]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map in: typed date",
@@ -1342,14 +1438,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$date\": {\"$numberLong\": \"1768489200000\"}}, {\"$date\": {\"$numberLong\": \"1768489200000\"}}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$date\": {\"$numberLong\": \"1768489200000\"}}, {\"$date\": {\"$numberLong\": \"1768489200000\"}}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$date\": {\"$numberLong\": \"1768489200000\"}}, {\"$date\": {\"$numberLong\": \"1768489200000\"}}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map in: decimal128",
@@ -1372,14 +1469,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberDecimal\": \"1.25\"}, {\"$numberDecimal\": \"1.25\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberDecimal\": \"1.25\"}, {\"$numberDecimal\": \"1.25\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberDecimal\": \"1.25\"}, {\"$numberDecimal\": \"1.25\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map in: empty array",
@@ -1400,14 +1498,15 @@
       "probe": []
     },
     "srotax": {
-      "bson": "{\"v\": [[], []]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [[], []]}"
     },
     "mongo": {
       "bson": "{\"v\": [[], []]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map in: numeric array",
@@ -1432,14 +1531,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}], [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}], [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]]}"
     },
     "mongo": {
       "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}], [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map in: mixed array",
@@ -1465,14 +1565,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, null, \"x\", {\"$numberInt\": \"3\"}], [{\"$numberInt\": \"1\"}, null, \"x\", {\"$numberInt\": \"3\"}]]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, null, \"x\", {\"$numberInt\": \"3\"}], [{\"$numberInt\": \"1\"}, null, \"x\", {\"$numberInt\": \"3\"}]]}"
     },
     "mongo": {
       "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, null, \"x\", {\"$numberInt\": \"3\"}], [{\"$numberInt\": \"1\"}, null, \"x\", {\"$numberInt\": \"3\"}]]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map in: nested array",
@@ -1501,14 +1602,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [[[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}], [{\"$numberInt\": \"3\"}]], [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}], [{\"$numberInt\": \"3\"}]]]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [[[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}], [{\"$numberInt\": \"3\"}]], [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}], [{\"$numberInt\": \"3\"}]]]}"
     },
     "mongo": {
       "bson": "{\"v\": [[[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}], [{\"$numberInt\": \"3\"}]], [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}], [{\"$numberInt\": \"3\"}]]]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map in: empty object",
@@ -1529,14 +1631,15 @@
       "probe": {}
     },
     "srotax": {
-      "bson": "{\"v\": [{}, {}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{}, {}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{}, {}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map in: object",
@@ -1559,14 +1662,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": [{\"x\": {\"$numberInt\": \"1\"}}, {\"x\": {\"$numberInt\": \"1\"}}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"x\": {\"$numberInt\": \"1\"}}, {\"x\": {\"$numberInt\": \"1\"}}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"x\": {\"$numberInt\": \"1\"}}, {\"x\": {\"$numberInt\": \"1\"}}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map in: ISO date string",
@@ -1587,14 +1691,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": [\"2026-01-15T15:00:00Z\", \"2026-01-15T15:00:00Z\"]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [\"2026-01-15T15:00:00Z\", \"2026-01-15T15:00:00Z\"]}"
     },
     "mongo": {
       "bson": "{\"v\": [\"2026-01-15T15:00:00Z\", \"2026-01-15T15:00:00Z\"]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$map omit input",
@@ -1609,15 +1714,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$map requires 'input' and 'in' fields"
+      "message": "$map requires 'input' and 'in' fields",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Missing 'input' parameter to $map",
       "code": 16880,
       "error": "Location16880"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map omit as",
@@ -1635,15 +1742,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [null, null]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17276,
+      "message": "Use of undefined variable: x"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Use of undefined variable: x",
       "code": 17276,
       "error": "Location17276"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$map omit in",
@@ -1661,15 +1771,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$map requires 'input' and 'in' fields"
+      "message": "$map requires 'input' and 'in' fields",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Missing 'in' parameter to $map",
       "code": 16882,
       "error": "Location16882"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map empty arguments",
@@ -1681,15 +1793,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$map expects an object with fields: input, as, in"
+      "message": "$map expects an object with fields: input, as, in",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $map only supports an object as its argument",
       "code": 16878,
       "error": "Location16878"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$map unknown option",
@@ -1703,15 +1817,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$map requires 'input' and 'in' fields"
+      "message": "$map requires 'input' and 'in' fields",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Unrecognized parameter to $map: unexpected",
       "code": 16879,
       "error": "Location16879"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "mongodb-9-boundary-cases.json:9",
@@ -1736,13 +1852,14 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [{\"$numberDouble\": \"6.0\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"6\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"6\"}]}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   }
 ]

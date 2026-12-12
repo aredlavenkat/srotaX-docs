@@ -21,14 +21,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"2\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter input: null",
@@ -51,14 +52,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter input: missing",
@@ -79,14 +81,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter input: zero",
@@ -109,15 +112,18 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28651,
+      "message": "input to $filter must be an array not int"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $filter must be an array not int",
       "code": 28651,
       "error": "Location28651"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter input: negative",
@@ -140,15 +146,18 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28651,
+      "message": "input to $filter must be an array not int"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $filter must be an array not int",
       "code": 28651,
       "error": "Location28651"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter input: decimal",
@@ -171,15 +180,18 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28651,
+      "message": "input to $filter must be an array not double"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $filter must be an array not double",
       "code": 28651,
       "error": "Location28651"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter input: numeric string",
@@ -202,15 +214,18 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28651,
+      "message": "input to $filter must be an array not string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $filter must be an array not string",
       "code": 28651,
       "error": "Location28651"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter input: text",
@@ -233,15 +248,18 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28651,
+      "message": "input to $filter must be an array not string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $filter must be an array not string",
       "code": 28651,
       "error": "Location28651"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter input: empty string",
@@ -264,15 +282,18 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28651,
+      "message": "input to $filter must be an array not string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $filter must be an array not string",
       "code": 28651,
       "error": "Location28651"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter input: boolean",
@@ -295,15 +316,18 @@
       "probe": true
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28651,
+      "message": "input to $filter must be an array not bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $filter must be an array not bool",
       "code": 28651,
       "error": "Location28651"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter input: false",
@@ -326,15 +350,18 @@
       "probe": false
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28651,
+      "message": "input to $filter must be an array not bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $filter must be an array not bool",
       "code": 28651,
       "error": "Location28651"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter input: typed date",
@@ -359,15 +386,18 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28651,
+      "message": "input to $filter must be an array not date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $filter must be an array not date",
       "code": 28651,
       "error": "Location28651"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter input: decimal128",
@@ -392,15 +422,18 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28651,
+      "message": "input to $filter must be an array not decimal"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $filter must be an array not decimal",
       "code": 28651,
       "error": "Location28651"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter input: empty array",
@@ -423,14 +456,15 @@
       "probe": []
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": []}"
     },
     "mongo": {
       "bson": "{\"v\": []}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter input: numeric array",
@@ -457,14 +491,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter input: mixed array",
@@ -492,14 +527,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [\"x\", {\"$numberInt\": \"3\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [\"x\", {\"$numberInt\": \"3\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [\"x\", {\"$numberInt\": \"3\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter input: nested array",
@@ -530,14 +566,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}], [{\"$numberInt\": \"3\"}]]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}], [{\"$numberInt\": \"3\"}]]}"
     },
     "mongo": {
       "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}], [{\"$numberInt\": \"3\"}]]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter input: empty object",
@@ -560,15 +597,18 @@
       "probe": {}
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28651,
+      "message": "input to $filter must be an array not object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $filter must be an array not object",
       "code": 28651,
       "error": "Location28651"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter input: object",
@@ -593,15 +633,18 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28651,
+      "message": "input to $filter must be an array not object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $filter must be an array not object",
       "code": 28651,
       "error": "Location28651"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter input: ISO date string",
@@ -624,15 +667,18 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28651,
+      "message": "input to $filter must be an array not string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: input to $filter must be an array not string",
       "code": 28651,
       "error": "Location28651"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter as: null",
@@ -656,15 +702,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "NullPointerException",
-      "message": "Cannot invoke \"Object.toString()\" because the return value of \"java.util.Map.get(Object)\" is null"
+      "error": "MongoExpressionException",
+      "code": 9,
+      "message": "empty variable names are not allowed"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter as: zero",
@@ -688,15 +737,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Undefined variable: $$x"
+      "error": "MongoExpressionException",
+      "code": 9,
+      "message": "empty variable names are not allowed"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter as: negative",
@@ -720,15 +772,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Undefined variable: $$x"
+      "error": "MongoExpressionException",
+      "code": 9,
+      "message": "empty variable names are not allowed"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter as: decimal",
@@ -752,15 +807,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Undefined variable: $$x"
+      "error": "MongoExpressionException",
+      "code": 9,
+      "message": "empty variable names are not allowed"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter as: numeric string",
@@ -784,15 +842,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Undefined variable: $$x"
+      "error": "MongoExpressionException",
+      "code": 9,
+      "message": "'12' starts with an invalid character for a user variable name"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: '12' starts with an invalid character for a user variable name",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter as: text",
@@ -816,15 +877,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Undefined variable: $$x"
+      "error": "MongoExpressionException",
+      "code": 17276,
+      "message": "Use of undefined variable: x"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Use of undefined variable: x",
       "code": 17276,
       "error": "Location17276"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter as: empty string",
@@ -848,15 +912,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Undefined variable: $$x"
+      "error": "MongoExpressionException",
+      "code": 9,
+      "message": "empty variable names are not allowed"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter as: boolean",
@@ -880,15 +947,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Undefined variable: $$x"
+      "error": "MongoExpressionException",
+      "code": 9,
+      "message": "empty variable names are not allowed"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter as: false",
@@ -912,15 +982,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Undefined variable: $$x"
+      "error": "MongoExpressionException",
+      "code": 9,
+      "message": "empty variable names are not allowed"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter as: typed date",
@@ -946,15 +1019,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Undefined variable: $$x"
+      "error": "MongoExpressionException",
+      "code": 9,
+      "message": "empty variable names are not allowed"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter as: decimal128",
@@ -980,15 +1056,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Undefined variable: $$x"
+      "error": "MongoExpressionException",
+      "code": 9,
+      "message": "empty variable names are not allowed"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter as: empty array",
@@ -1012,15 +1091,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Undefined variable: $$x"
+      "error": "MongoExpressionException",
+      "code": 9,
+      "message": "empty variable names are not allowed"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter as: numeric array",
@@ -1048,15 +1130,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Undefined variable: $$x"
+      "error": "MongoExpressionException",
+      "code": 9,
+      "message": "empty variable names are not allowed"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter as: mixed array",
@@ -1085,15 +1170,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Undefined variable: $$x"
+      "error": "MongoExpressionException",
+      "code": 9,
+      "message": "empty variable names are not allowed"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter as: nested array",
@@ -1125,15 +1213,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Undefined variable: $$x"
+      "error": "MongoExpressionException",
+      "code": 9,
+      "message": "empty variable names are not allowed"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter as: empty object",
@@ -1157,15 +1248,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Undefined variable: $$x"
+      "error": "MongoExpressionException",
+      "code": 9,
+      "message": "empty variable names are not allowed"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter as: object",
@@ -1191,15 +1285,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Undefined variable: $$x"
+      "error": "MongoExpressionException",
+      "code": 9,
+      "message": "empty variable names are not allowed"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: empty variable names are not allowed",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter as: ISO date string",
@@ -1223,15 +1320,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Undefined variable: $$x"
+      "error": "MongoExpressionException",
+      "code": 9,
+      "message": "'2026-01-15T15:00:00Z' starts with an invalid character for a user variable name"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: '2026-01-15T15:00:00Z' starts with an invalid character for a user variable name",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter cond: null",
@@ -1252,14 +1352,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": []}"
     },
     "mongo": {
       "bson": "{\"v\": []}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter cond: missing",
@@ -1278,14 +1379,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": []}"
     },
     "mongo": {
       "bson": "{\"v\": []}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter cond: zero",
@@ -1306,14 +1408,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": []}"
     },
     "mongo": {
       "bson": "{\"v\": []}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter cond: negative",
@@ -1334,14 +1437,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter cond: decimal",
@@ -1362,14 +1466,15 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter cond: numeric string",
@@ -1390,14 +1495,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter cond: text",
@@ -1418,14 +1524,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter cond: empty string",
@@ -1446,14 +1553,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter cond: boolean",
@@ -1474,14 +1582,15 @@
       "probe": true
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter cond: false",
@@ -1502,14 +1611,15 @@
       "probe": false
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": []}"
     },
     "mongo": {
       "bson": "{\"v\": []}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter cond: typed date",
@@ -1532,14 +1642,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter cond: decimal128",
@@ -1562,14 +1673,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter cond: empty array",
@@ -1590,14 +1702,15 @@
       "probe": []
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter cond: numeric array",
@@ -1622,14 +1735,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter cond: mixed array",
@@ -1655,14 +1769,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter cond: nested array",
@@ -1691,14 +1806,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter cond: empty object",
@@ -1719,14 +1835,15 @@
       "probe": {}
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter cond: object",
@@ -1749,14 +1866,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter cond: ISO date string",
@@ -1777,14 +1895,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$filter omit input",
@@ -1804,15 +1923,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28648,
+      "message": "Missing 'input' parameter to $filter"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Missing 'input' parameter to $filter",
       "code": 28648,
       "error": "Location28648"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter omit as",
@@ -1835,15 +1957,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Undefined variable: $$x"
+      "error": "MongoExpressionException",
+      "code": 17276,
+      "message": "Use of undefined variable: x"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Use of undefined variable: x",
       "code": 17276,
       "error": "Location17276"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter omit cond",
@@ -1861,15 +1986,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28650,
+      "message": "Missing 'cond' parameter to $filter"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Missing 'cond' parameter to $filter",
       "code": 28650,
       "error": "Location28650"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter empty arguments",
@@ -1881,15 +2009,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$filter expects an object"
+      "error": "MongoExpressionException",
+      "code": 28646,
+      "message": "$filter only supports an object as its argument"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $filter only supports an object as its argument",
       "code": 28646,
       "error": "Location28646"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$filter unknown option",
@@ -1903,15 +2034,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28647,
+      "message": "Unrecognized parameter to $filter: unexpected"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Unrecognized parameter to $filter: unexpected",
       "code": 28647,
       "error": "Location28647"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "mongodb-9-boundary-cases.json:10",
@@ -1932,14 +2066,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}]}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "mongodb-9-boundary-cases.json:11",
@@ -1954,13 +2089,14 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   }
 ]

@@ -15,14 +15,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"2\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"2.0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"2.0\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$function body: null",
@@ -40,15 +41,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'body' must be a JavaScript function body"
+      "message": "$function 'body' must be a JavaScript function body",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The body function must evaluate to type string or code",
       "code": 31262,
       "error": "Location31262"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function body: zero",
@@ -66,15 +69,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'body' must be a JavaScript function body"
+      "message": "$function 'body' must be a JavaScript function body",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The body function must evaluate to type string or code",
       "code": 31262,
       "error": "Location31262"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function body: negative",
@@ -92,15 +97,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'body' must be a JavaScript function body"
+      "message": "$function 'body' must be a JavaScript function body",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The body function must evaluate to type string or code",
       "code": 31262,
       "error": "Location31262"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function body: decimal",
@@ -118,15 +125,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'body' must be a JavaScript function body"
+      "message": "$function 'body' must be a JavaScript function body",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The body function must evaluate to type string or code",
       "code": 31262,
       "error": "Location31262"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function body: numeric string",
@@ -144,14 +153,15 @@
     },
     "input": {},
     "srotax": {
-      "error": "RuntimeException",
-      "message": "JavaScript function execution failed"
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"12.0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"12.0\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$function body: text",
@@ -169,15 +179,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "RuntimeException",
-      "message": "JavaScript function execution failed"
+      "message": "JavaScript function execution failed",
+      "error": "RuntimeException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Failed to invoke JS function :: function id = 1: e-runtime message : 'hello is not defined', file : 'wasm:function', line : 1, column : 15\n@wasm:function:1:15\n",
       "code": 139,
       "error": "JSInterpreterFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function body: empty string",
@@ -195,15 +207,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "RuntimeException",
-      "message": "JavaScript function execution failed"
+      "message": "JavaScript function execution failed",
+      "error": "RuntimeException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Failed to create JS function :: source = : ok message : 'none', file : 'none', line : 0, column : 0",
       "code": 139,
       "error": "JSInterpreterFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function body: boolean",
@@ -221,15 +235,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'body' must be a JavaScript function body"
+      "message": "$function 'body' must be a JavaScript function body",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The body function must evaluate to type string or code",
       "code": 31262,
       "error": "Location31262"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function body: false",
@@ -247,15 +263,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'body' must be a JavaScript function body"
+      "message": "$function 'body' must be a JavaScript function body",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The body function must evaluate to type string or code",
       "code": 31262,
       "error": "Location31262"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function body: typed date",
@@ -275,15 +293,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'body' must be a JavaScript function body"
+      "message": "$function 'body' must be a JavaScript function body",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The body function must evaluate to type string or code",
       "code": 31262,
       "error": "Location31262"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function body: decimal128",
@@ -303,15 +323,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'body' must be a JavaScript function body"
+      "message": "$function 'body' must be a JavaScript function body",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The body function must evaluate to type string or code",
       "code": 31262,
       "error": "Location31262"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function body: empty array",
@@ -329,15 +351,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'body' must be a JavaScript function body"
+      "message": "$function 'body' must be a JavaScript function body",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The body function must be a constant expression",
       "code": 31432,
       "error": "Location31432"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function body: numeric array",
@@ -359,15 +383,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'body' must be a JavaScript function body"
+      "message": "$function 'body' must be a JavaScript function body",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The body function must be a constant expression",
       "code": 31432,
       "error": "Location31432"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function body: mixed array",
@@ -390,15 +416,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'body' must be a JavaScript function body"
+      "message": "$function 'body' must be a JavaScript function body",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The body function must be a constant expression",
       "code": 31432,
       "error": "Location31432"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function body: nested array",
@@ -424,15 +452,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'body' must be a JavaScript function body"
+      "message": "$function 'body' must be a JavaScript function body",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The body function must be a constant expression",
       "code": 31432,
       "error": "Location31432"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function body: empty object",
@@ -450,15 +480,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'body' must be a JavaScript function body"
+      "message": "$function 'body' must be a JavaScript function body",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The body function must evaluate to type string or code",
       "code": 31262,
       "error": "Location31262"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function body: object",
@@ -478,15 +510,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'body' must be a JavaScript function body"
+      "message": "$function 'body' must be a JavaScript function body",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The body function must be a constant expression",
       "code": 31432,
       "error": "Location31432"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function body: ISO date string",
@@ -504,15 +538,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "RuntimeException",
-      "message": "JavaScript function execution failed"
+      "message": "JavaScript function execution failed",
+      "error": "RuntimeException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Failed to create JS function :: source = 2026-01-15T15:00:00Z: e-compile message : 'identifier starts immediately after numeric literal', file : 'common:parseHelper', line : 18, column : 34\nvalue@common:parseHelper:18:34\n",
       "code": 139,
       "error": "JSInterpreterFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function args: null",
@@ -530,15 +566,17 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'args' must be an array"
+      "message": "$function 'args' must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The args field must be of type array",
       "code": 31266,
       "error": "Location31266"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function args: missing",
@@ -554,15 +592,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'args' must be an array"
+      "message": "$function 'args' must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The args field must be of type array",
       "code": 31266,
       "error": "Location31266"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function args: zero",
@@ -580,15 +620,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'args' must be an array"
+      "message": "$function 'args' must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The args field must be of type array",
       "code": 31266,
       "error": "Location31266"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function args: negative",
@@ -606,15 +648,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'args' must be an array"
+      "message": "$function 'args' must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The args field must be of type array",
       "code": 31266,
       "error": "Location31266"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function args: decimal",
@@ -632,15 +676,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'args' must be an array"
+      "message": "$function 'args' must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The args field must be of type array",
       "code": 31266,
       "error": "Location31266"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function args: numeric string",
@@ -658,15 +704,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'args' must be an array"
+      "message": "$function 'args' must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The args field must be of type array",
       "code": 31266,
       "error": "Location31266"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function args: text",
@@ -684,15 +732,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'args' must be an array"
+      "message": "$function 'args' must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The args field must be of type array",
       "code": 31266,
       "error": "Location31266"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function args: empty string",
@@ -710,15 +760,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'args' must be an array"
+      "message": "$function 'args' must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The args field must be of type array",
       "code": 31266,
       "error": "Location31266"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function args: boolean",
@@ -736,15 +788,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'args' must be an array"
+      "message": "$function 'args' must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The args field must be of type array",
       "code": 31266,
       "error": "Location31266"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function args: false",
@@ -762,15 +816,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'args' must be an array"
+      "message": "$function 'args' must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The args field must be of type array",
       "code": 31266,
       "error": "Location31266"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function args: typed date",
@@ -790,15 +846,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'args' must be an array"
+      "message": "$function 'args' must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The args field must be of type array",
       "code": 31266,
       "error": "Location31266"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function args: decimal128",
@@ -818,15 +876,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'args' must be an array"
+      "message": "$function 'args' must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The args field must be of type array",
       "code": 31266,
       "error": "Location31266"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function args: empty array",
@@ -844,14 +904,15 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'args' must be an array"
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"NaN\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"NaN\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$function args: numeric array",
@@ -873,14 +934,15 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'args' must be an array"
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"2.0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"2.0\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$function args: mixed array",
@@ -903,14 +965,15 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'args' must be an array"
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"2.0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"2.0\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$function args: nested array",
@@ -936,14 +999,15 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'args' must be an array"
+      "present": true,
+      "bson": "{\"v\": \"1,21\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"1,21\"}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$function args: empty object",
@@ -961,15 +1025,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'args' must be an array"
+      "message": "$function 'args' must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The args field must be of type array",
       "code": 31266,
       "error": "Location31266"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function args: object",
@@ -989,15 +1055,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'args' must be an array"
+      "message": "$function 'args' must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The args field must be of type array",
       "code": 31266,
       "error": "Location31266"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function args: ISO date string",
@@ -1015,15 +1083,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'args' must be an array"
+      "message": "$function 'args' must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The args field must be of type array",
       "code": 31266,
       "error": "Location31266"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function lang: null",
@@ -1041,15 +1111,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'lang' must be specified and set to 'js'"
+      "message": "$function 'lang' must be specified and set to 'js'",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Currently the only supported language specifier is 'js'.",
       "code": 31419,
       "error": "Location31419"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function lang: zero",
@@ -1067,15 +1139,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'lang' must be specified and set to 'js'"
+      "message": "$function 'lang' must be specified and set to 'js'",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Currently the only supported language specifier is 'js'.",
       "code": 31419,
       "error": "Location31419"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function lang: negative",
@@ -1093,15 +1167,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'lang' must be specified and set to 'js'"
+      "message": "$function 'lang' must be specified and set to 'js'",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Currently the only supported language specifier is 'js'.",
       "code": 31419,
       "error": "Location31419"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function lang: decimal",
@@ -1119,15 +1195,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'lang' must be specified and set to 'js'"
+      "message": "$function 'lang' must be specified and set to 'js'",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Currently the only supported language specifier is 'js'.",
       "code": 31419,
       "error": "Location31419"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function lang: numeric string",
@@ -1145,15 +1223,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'lang' must be specified and set to 'js'"
+      "message": "$function 'lang' must be specified and set to 'js'",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Currently the only supported language specifier is 'js'.",
       "code": 31419,
       "error": "Location31419"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function lang: text",
@@ -1171,15 +1251,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'lang' must be specified and set to 'js'"
+      "message": "$function 'lang' must be specified and set to 'js'",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Currently the only supported language specifier is 'js'.",
       "code": 31419,
       "error": "Location31419"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function lang: empty string",
@@ -1197,15 +1279,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'lang' must be specified and set to 'js'"
+      "message": "$function 'lang' must be specified and set to 'js'",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Currently the only supported language specifier is 'js'.",
       "code": 31419,
       "error": "Location31419"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function lang: boolean",
@@ -1223,15 +1307,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'lang' must be specified and set to 'js'"
+      "message": "$function 'lang' must be specified and set to 'js'",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Currently the only supported language specifier is 'js'.",
       "code": 31419,
       "error": "Location31419"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function lang: false",
@@ -1249,15 +1335,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'lang' must be specified and set to 'js'"
+      "message": "$function 'lang' must be specified and set to 'js'",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Currently the only supported language specifier is 'js'.",
       "code": 31419,
       "error": "Location31419"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function lang: typed date",
@@ -1277,15 +1365,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'lang' must be specified and set to 'js'"
+      "message": "$function 'lang' must be specified and set to 'js'",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Currently the only supported language specifier is 'js'.",
       "code": 31419,
       "error": "Location31419"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function lang: decimal128",
@@ -1305,15 +1395,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'lang' must be specified and set to 'js'"
+      "message": "$function 'lang' must be specified and set to 'js'",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Currently the only supported language specifier is 'js'.",
       "code": 31419,
       "error": "Location31419"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function lang: empty array",
@@ -1331,15 +1423,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'lang' must be specified and set to 'js'"
+      "message": "$function 'lang' must be specified and set to 'js'",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Currently the only supported language specifier is 'js'.",
       "code": 31419,
       "error": "Location31419"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function lang: numeric array",
@@ -1361,15 +1455,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'lang' must be specified and set to 'js'"
+      "message": "$function 'lang' must be specified and set to 'js'",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Currently the only supported language specifier is 'js'.",
       "code": 31419,
       "error": "Location31419"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function lang: mixed array",
@@ -1392,15 +1488,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'lang' must be specified and set to 'js'"
+      "message": "$function 'lang' must be specified and set to 'js'",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Currently the only supported language specifier is 'js'.",
       "code": 31419,
       "error": "Location31419"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function lang: nested array",
@@ -1426,15 +1524,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'lang' must be specified and set to 'js'"
+      "message": "$function 'lang' must be specified and set to 'js'",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Currently the only supported language specifier is 'js'.",
       "code": 31419,
       "error": "Location31419"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function lang: empty object",
@@ -1452,15 +1552,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'lang' must be specified and set to 'js'"
+      "message": "$function 'lang' must be specified and set to 'js'",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Currently the only supported language specifier is 'js'.",
       "code": 31419,
       "error": "Location31419"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function lang: object",
@@ -1480,15 +1582,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'lang' must be specified and set to 'js'"
+      "message": "$function 'lang' must be specified and set to 'js'",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Currently the only supported language specifier is 'js'.",
       "code": 31419,
       "error": "Location31419"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function lang: ISO date string",
@@ -1506,15 +1610,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'lang' must be specified and set to 'js'"
+      "message": "$function 'lang' must be specified and set to 'js'",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Currently the only supported language specifier is 'js'.",
       "code": 31419,
       "error": "Location31419"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function omit body",
@@ -1531,15 +1637,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'body' must be a JavaScript function body"
+      "message": "$function 'body' must be a JavaScript function body",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The body function must be specified.",
       "code": 31261,
       "error": "Location31261"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function omit args",
@@ -1554,15 +1662,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'args' must be an array"
+      "message": "$function 'args' must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The args field must be specified.",
       "code": 31263,
       "error": "Location31263"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function omit lang",
@@ -1579,15 +1689,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'lang' must be specified and set to 'js'"
+      "message": "$function 'lang' must be specified and set to 'js'",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The lang field must be specified.",
       "code": 31418,
       "error": "Location31418"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function empty arguments",
@@ -1599,15 +1711,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function expects a document with 'body', 'args', and 'lang'"
+      "message": "$function expects a document with 'body', 'args', and 'lang'",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $function requires an object as an argument, found: array",
       "code": 31260,
       "error": "Location31260"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$function unknown option",
@@ -1621,14 +1735,16 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$function 'lang' must be specified and set to 'js'"
+      "message": "$function 'lang' must be specified and set to 'js'",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The body function must be specified.",
       "code": 31261,
       "error": "Location31261"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   }
 ]

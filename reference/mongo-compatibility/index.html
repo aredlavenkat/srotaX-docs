@@ -7041,8 +7041,8 @@
 <p>The <a href="../array-statistics/">five new expressions</a> passed 99 focused comparisons against MongoDB 9.0.4: 80 matching results and 19 inputs rejected by both engines. Results allow a relative floating-point tolerance of 1e-12; error-code and message parity remain unverified.</p>
 <h2 id="broader-existing-operator-audit">Broader existing-operator audit</h2>
 <p>A separate audit of an earlier <strong>119-operator Visual catalog snapshot</strong> ran <strong>514 cases</strong> against MongoDB 9.0.4. It produced <strong>284 exact BSON matches</strong>, <strong>122 cases rejected by both engines</strong>, and <strong>108 differences</strong>. This snapshot is not the complete current catalog. The count is a number of test cases, not a number of unsupported operators.</p>
-<p>Differences can be result values, BSON result types, document field order, null/missing behavior, or accepting an input MongoDB rejects. Some differences are representation-only; they are not all wrong business values. They are recorded as open compatibility gaps; the five new operators do not fix these existing differences. The exact-case report is checked in at <code>verification/mongodb-9.0.4-audit.json</code>.</p>
-<p>Examples from the report:</p>
+<p>Differences can be result values, BSON result types, document field order, null/missing behavior, or accepting an input MongoDB rejects. Some differences are representation-only; they are not all wrong business values. They were compatibility gaps at the time of this audit; this table is not a current backlog. The 2026-12-12 fixes address numeric types, field presence, array validation and six numeric operators; consult the current suite for remaining cases. The exact-case report is checked in at <code>verification/mongodb-9.0.4-audit.json</code>.</p>
+<p>Historical examples from the report (the <code>$add</code> integer result, <code>$filter</code> limit and <code>$anyElementTrue</code> null-input cases have since been fixed; field order is intentionally excluded from actionable differences):</p>
 <table>
 <thead>
 <tr>

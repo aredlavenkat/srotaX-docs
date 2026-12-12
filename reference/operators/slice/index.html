@@ -7032,7 +7032,7 @@
 
 <h1 id="slice">$slice</h1>
 <h2 id="definition">Definition</h2>
-<p>Extracts an array segment; negative indexes are not Mongo-compatible.</p>
+<p>Extracts an array segment, including negative positions and two-argument negative counts.</p>
 <p><strong>Expression operator</strong> · Arrays · Studio Visual: available. Studio validates the complete expression separately.</p>
 <h2 id="syntax">Syntax</h2>
 <div class="highlight"><pre><span></span><code>{ "$slice": [ &lt;array&gt;, &lt;positionOrCount&gt;, &lt;count&gt; ] }
@@ -7082,42 +7082,42 @@
 <tr>
 <td>null</td>
 <td>null</td>
-<td>Error — $slice expects first argument to be an array</td>
+<td>null</td>
 </tr>
 <tr>
 <td>missing</td>
 <td>Field absent</td>
-<td>Error — $slice expects first argument to be an array</td>
+<td>null</td>
 </tr>
 <tr>
 <td>decimal</td>
 <td>2.5</td>
-<td>Error — $slice expects first argument to be an array</td>
+<td>Error 28724 — First argument to $slice must be an array, but is of type: double</td>
 </tr>
 <tr>
 <td>numeric string</td>
 <td>"12"</td>
-<td>Error — $slice expects first argument to be an array</td>
+<td>Error 28724 — First argument to $slice must be an array, but is of type: string</td>
 </tr>
 <tr>
 <td>text</td>
 <td>"hello"</td>
-<td>Error — $slice expects first argument to be an array</td>
+<td>Error 28724 — First argument to $slice must be an array, but is of type: string</td>
 </tr>
 <tr>
 <td>boolean</td>
 <td>true</td>
-<td>Error — $slice expects first argument to be an array</td>
+<td>Error 28724 — First argument to $slice must be an array, but is of type: bool</td>
 </tr>
 <tr>
 <td>typed date</td>
 <td>{"$date":"2026-01-15T15:00:00Z"}</td>
-<td>Error — $slice expects first argument to be an array</td>
+<td>Error 28724 — First argument to $slice must be an array, but is of type: date</td>
 </tr>
 <tr>
 <td>empty array</td>
 <td>[]</td>
-<td>Error — fromIndex(1) &gt; toIndex(0)</td>
+<td>[]</td>
 </tr>
 <tr>
 <td>numeric array</td>
@@ -7127,7 +7127,7 @@
 <tr>
 <td>object</td>
 <td>{"x":1}</td>
-<td>Error — $slice expects first argument to be an array</td>
+<td>Error 28724 — First argument to $slice must be an array, but is of type: object</td>
 </tr>
 </tbody>
 </table>
@@ -7142,11 +7142,11 @@
 <tbody>
 <tr>
 <td>{"$slice":[]}</td>
-<td>Error — $slice expects [array, limit] or [array, skip, limit]</td>
+<td>Error 28667 — Expression $slice takes at least 2 arguments, and at most 3, but 0 were passed in.</td>
 </tr>
 <tr>
 <td>{"$slice":{"unexpected":1}}</td>
-<td>Error — $slice expects [array, limit] or [array, skip, limit]</td>
+<td>Error 28667 — Expression $slice takes at least 2 arguments, and at most 3, but 1 were passed in.</td>
 </tr>
 </tbody>
 </table>
@@ -7185,67 +7185,67 @@
 <tr>
 <td>null</td>
 <td>null</td>
-<td>Error — $slice expects first argument to be an array</td>
+<td>null</td>
 </tr>
 <tr>
 <td>missing</td>
 <td>Field absent</td>
-<td>Error — $slice expects first argument to be an array</td>
+<td>null</td>
 </tr>
 <tr>
 <td>zero</td>
 <td>0</td>
-<td>Error — $slice expects first argument to be an array</td>
+<td>Error 28724 — First argument to $slice must be an array, but is of type: int</td>
 </tr>
 <tr>
 <td>negative</td>
 <td>-2</td>
-<td>Error — $slice expects first argument to be an array</td>
+<td>Error 28724 — First argument to $slice must be an array, but is of type: int</td>
 </tr>
 <tr>
 <td>decimal</td>
 <td>2.5</td>
-<td>Error — $slice expects first argument to be an array</td>
+<td>Error 28724 — First argument to $slice must be an array, but is of type: double</td>
 </tr>
 <tr>
 <td>numeric string</td>
 <td>"12"</td>
-<td>Error — $slice expects first argument to be an array</td>
+<td>Error 28724 — First argument to $slice must be an array, but is of type: string</td>
 </tr>
 <tr>
 <td>text</td>
 <td>"hello"</td>
-<td>Error — $slice expects first argument to be an array</td>
+<td>Error 28724 — First argument to $slice must be an array, but is of type: string</td>
 </tr>
 <tr>
 <td>empty string</td>
 <td>""</td>
-<td>Error — $slice expects first argument to be an array</td>
+<td>Error 28724 — First argument to $slice must be an array, but is of type: string</td>
 </tr>
 <tr>
 <td>boolean</td>
 <td>true</td>
-<td>Error — $slice expects first argument to be an array</td>
+<td>Error 28724 — First argument to $slice must be an array, but is of type: bool</td>
 </tr>
 <tr>
 <td>false</td>
 <td>false</td>
-<td>Error — $slice expects first argument to be an array</td>
+<td>Error 28724 — First argument to $slice must be an array, but is of type: bool</td>
 </tr>
 <tr>
 <td>typed date</td>
 <td>{"$date":"2026-01-15T15:00:00Z"}</td>
-<td>Error — $slice expects first argument to be an array</td>
+<td>Error 28724 — First argument to $slice must be an array, but is of type: date</td>
 </tr>
 <tr>
 <td>decimal128</td>
 <td>{"$numberDecimal":"1.25"}</td>
-<td>Error — $slice expects first argument to be an array</td>
+<td>Error 28724 — First argument to $slice must be an array, but is of type: decimal</td>
 </tr>
 <tr>
 <td>empty array</td>
 <td>[]</td>
-<td>Error — fromIndex(1) &gt; toIndex(0)</td>
+<td>[]</td>
 </tr>
 <tr>
 <td>numeric array</td>
@@ -7265,17 +7265,17 @@
 <tr>
 <td>empty object</td>
 <td>{}</td>
-<td>Error — $slice expects first argument to be an array</td>
+<td>Error 28724 — First argument to $slice must be an array, but is of type: object</td>
 </tr>
 <tr>
 <td>object</td>
 <td>{"x":1}</td>
-<td>Error — $slice expects first argument to be an array</td>
+<td>Error 28724 — First argument to $slice must be an array, but is of type: object</td>
 </tr>
 <tr>
 <td>ISO date string</td>
 <td>"2026-01-15T15:00:00Z"</td>
-<td>Error — $slice expects first argument to be an array</td>
+<td>Error 28724 — First argument to $slice must be an array, but is of type: string</td>
 </tr>
 </tbody>
 </table>
@@ -7292,12 +7292,12 @@
 <tr>
 <td>null</td>
 <td>null</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>null</td>
 </tr>
 <tr>
 <td>missing</td>
 <td>Field absent</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>null</td>
 </tr>
 <tr>
 <td>zero</td>
@@ -7307,82 +7307,82 @@
 <tr>
 <td>negative</td>
 <td>-2</td>
-<td>[]</td>
+<td>[2]</td>
 </tr>
 <tr>
 <td>decimal</td>
 <td>2.5</td>
-<td>[3]</td>
+<td>Error 28726 — Second argument to $slice can't be represented as a 32-bit integer: 2.5</td>
 </tr>
 <tr>
 <td>numeric string</td>
 <td>"12"</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28725 — Second argument to $slice must be a numeric value, but is of type: string</td>
 </tr>
 <tr>
 <td>text</td>
 <td>"hello"</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28725 — Second argument to $slice must be a numeric value, but is of type: string</td>
 </tr>
 <tr>
 <td>empty string</td>
 <td>""</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28725 — Second argument to $slice must be a numeric value, but is of type: string</td>
 </tr>
 <tr>
 <td>boolean</td>
 <td>true</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28725 — Second argument to $slice must be a numeric value, but is of type: bool</td>
 </tr>
 <tr>
 <td>false</td>
 <td>false</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28725 — Second argument to $slice must be a numeric value, but is of type: bool</td>
 </tr>
 <tr>
 <td>typed date</td>
 <td>{"$date":"2026-01-15T15:00:00Z"}</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28725 — Second argument to $slice must be a numeric value, but is of type: date</td>
 </tr>
 <tr>
 <td>decimal128</td>
 <td>{"$numberDecimal":"1.25"}</td>
-<td>[2]</td>
+<td>Error 28726 — Second argument to $slice can't be represented as a 32-bit integer: 1.25</td>
 </tr>
 <tr>
 <td>empty array</td>
 <td>[]</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28725 — Second argument to $slice must be a numeric value, but is of type: array</td>
 </tr>
 <tr>
 <td>numeric array</td>
 <td>[1,2,3]</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28725 — Second argument to $slice must be a numeric value, but is of type: array</td>
 </tr>
 <tr>
 <td>mixed array</td>
 <td>[1,null,"x",3]</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28725 — Second argument to $slice must be a numeric value, but is of type: array</td>
 </tr>
 <tr>
 <td>nested array</td>
 <td>[[1,2],[3]]</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28725 — Second argument to $slice must be a numeric value, but is of type: array</td>
 </tr>
 <tr>
 <td>empty object</td>
 <td>{}</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28725 — Second argument to $slice must be a numeric value, but is of type: object</td>
 </tr>
 <tr>
 <td>object</td>
 <td>{"x":1}</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28725 — Second argument to $slice must be a numeric value, but is of type: object</td>
 </tr>
 <tr>
 <td>ISO date string</td>
 <td>"2026-01-15T15:00:00Z"</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28725 — Second argument to $slice must be a numeric value, but is of type: string</td>
 </tr>
 </tbody>
 </table>
@@ -7399,192 +7399,112 @@
 <tr>
 <td>null</td>
 <td>null</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>null</td>
 </tr>
 <tr>
 <td>missing</td>
 <td>Field absent</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>null</td>
 </tr>
 <tr>
 <td>zero</td>
 <td>0</td>
-<td>[]</td>
+<td>Error 28729 — Third argument to $slice must be positive: 0</td>
 </tr>
 <tr>
 <td>negative</td>
 <td>-2</td>
-<td>[]</td>
+<td>Error 28729 — Third argument to $slice must be positive: -2</td>
 </tr>
 <tr>
 <td>decimal</td>
 <td>2.5</td>
-<td>[2,3]</td>
+<td>Error 28728 — Third argument to $slice can't be represented as a 32-bit integer: 2.5</td>
 </tr>
 <tr>
 <td>numeric string</td>
 <td>"12"</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28727 — Third argument to $slice must be numeric, but is of type: string</td>
 </tr>
 <tr>
 <td>text</td>
 <td>"hello"</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28727 — Third argument to $slice must be numeric, but is of type: string</td>
 </tr>
 <tr>
 <td>empty string</td>
 <td>""</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28727 — Third argument to $slice must be numeric, but is of type: string</td>
 </tr>
 <tr>
 <td>boolean</td>
 <td>true</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28727 — Third argument to $slice must be numeric, but is of type: bool</td>
 </tr>
 <tr>
 <td>false</td>
 <td>false</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28727 — Third argument to $slice must be numeric, but is of type: bool</td>
 </tr>
 <tr>
 <td>typed date</td>
 <td>{"$date":"2026-01-15T15:00:00Z"}</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28727 — Third argument to $slice must be numeric, but is of type: date</td>
 </tr>
 <tr>
 <td>decimal128</td>
 <td>{"$numberDecimal":"1.25"}</td>
-<td>[2]</td>
+<td>Error 28728 — Third argument to $slice can't be represented as a 32-bit integer: 1.25</td>
 </tr>
 <tr>
 <td>empty array</td>
 <td>[]</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28727 — Third argument to $slice must be numeric, but is of type: array</td>
 </tr>
 <tr>
 <td>numeric array</td>
 <td>[1,2,3]</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28727 — Third argument to $slice must be numeric, but is of type: array</td>
 </tr>
 <tr>
 <td>mixed array</td>
 <td>[1,null,"x",3]</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28727 — Third argument to $slice must be numeric, but is of type: array</td>
 </tr>
 <tr>
 <td>nested array</td>
 <td>[[1,2],[3]]</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28727 — Third argument to $slice must be numeric, but is of type: array</td>
 </tr>
 <tr>
 <td>empty object</td>
 <td>{}</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28727 — Third argument to $slice must be numeric, but is of type: object</td>
 </tr>
 <tr>
 <td>object</td>
 <td>{"x":1}</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28727 — Third argument to $slice must be numeric, but is of type: object</td>
 </tr>
 <tr>
 <td>ISO date string</td>
 <td>"2026-01-15T15:00:00Z"</td>
-<td>Error — $slice requires numeric skip/limit values</td>
+<td>Error 28727 — Third argument to $slice must be numeric, but is of type: string</td>
 </tr>
 </tbody>
 </table>
 </details>
 <h2 id="verification">Verification</h2>
+<p>Engine evidence: <strong>2026-12-12</strong>, Core <strong>0.1.7-SNAPSHOT</strong>. This is tested source behavior, not confirmation of deployment.</p>
 <p>This page records <strong>60 executed cases</strong>. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.</p>
-<p><a href="../../../downloads/operator-behavior/slice.json">Download exact expressions, inputs and SrotaX results</a>. Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.</p>
+<p><a href="../../../downloads/operator-behavior/slice.json">Download exact expressions, inputs and SrotaX results</a>. Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.</p>
 <!-- BEGIN MONGO PARITY -->
 <h2 id="mongodb-differences">MongoDB differences</h2>
-<p>Compared with <strong>MongoDB 9.0.4</strong>: <strong>5 exact BSON matches</strong>, <strong>41 both rejected</strong>, <strong>14 value/type/acceptance differences</strong>, <strong>0 object-field-order differences</strong>.</p>
+<p>Compared with recorded <strong>MongoDB 9.0.4</strong> results from <strong>2026-10-25</strong>: <strong>13 exact BSON matches</strong>, <strong>47 both rejected</strong>, <strong>0 value/type/acceptance differences</strong>, <strong>0 object-field-order differences</strong>.</p>
 <p>“Exact” includes numeric BSON types and object key order. A value of <code>3</code> as int32 differs from <code>3.0</code> as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.</p>
-<details>
-<summary>Show observed differences</summary>
-<table>
-<thead>
-<tr>
-<th>Tested case</th>
-<th>SrotaX</th>
-<th>MongoDB</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>array[0] / null</td>
-<td>Error — $slice expects first argument to be an array</td>
-<td>null</td>
-</tr>
-<tr>
-<td>array[0] / missing</td>
-<td>Error — $slice expects first argument to be an array</td>
-<td>null</td>
-</tr>
-<tr>
-<td>array[0] / empty array</td>
-<td>Error — fromIndex(1) &gt; toIndex(0)</td>
-<td>[]</td>
-</tr>
-<tr>
-<td>positionOrCount[1] / null</td>
-<td>Error — $slice requires numeric skip/limit values</td>
-<td>null</td>
-</tr>
-<tr>
-<td>positionOrCount[1] / missing</td>
-<td>Error — $slice requires numeric skip/limit values</td>
-<td>null</td>
-</tr>
-<tr>
-<td>positionOrCount[1] / negative</td>
-<td>[]</td>
-<td>[2]</td>
-</tr>
-<tr>
-<td>positionOrCount[1] / decimal</td>
-<td>[3]</td>
-<td>Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Second argument to $slice can't be represented as a 32-bit i</td>
-</tr>
-<tr>
-<td>positionOrCount[1] / decimal128</td>
-<td>[2]</td>
-<td>Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Second argument to $slice can't be represented as a 32-bit i</td>
-</tr>
-<tr>
-<td>count[2] / null</td>
-<td>Error — $slice requires numeric skip/limit values</td>
-<td>null</td>
-</tr>
-<tr>
-<td>count[2] / missing</td>
-<td>Error — $slice requires numeric skip/limit values</td>
-<td>null</td>
-</tr>
-<tr>
-<td>count[2] / zero</td>
-<td>[]</td>
-<td>Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Third argument to $slice must be positive: 0</td>
-</tr>
-<tr>
-<td>count[2] / negative</td>
-<td>[]</td>
-<td>Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Third argument to $slice must be positive: -2</td>
-</tr>
-<tr>
-<td>count[2] / decimal</td>
-<td>[2,3]</td>
-<td>Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Third argument to $slice can't be represented as a 32-bit in</td>
-</tr>
-<tr>
-<td>count[2] / decimal128</td>
-<td>[2]</td>
-<td>Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Third argument to $slice can't be represented as a 32-bit in</td>
-</tr>
-</tbody>
-</table>
-</details>
+<p><strong>0 actionable differences; 0 intentionally ignored differences.</strong> Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.</p>
+<p>47 rejected cases also match the recorded MongoDB error code and message after removing its execution-context prefix.</p>
+<p>No actionable differences were observed in the compared cases.</p>
 <p><a href="../../../downloads/operator-parity/slice.json">Download full comparison evidence</a>.</p>
 <!-- END MONGO PARITY -->
 

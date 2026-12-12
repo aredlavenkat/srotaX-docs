@@ -12,8 +12,8 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"1.2\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"1.2\"}}"
     }
   },
   {
@@ -31,8 +31,8 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     }
   },
   {
@@ -48,8 +48,8 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     }
   },
   {
@@ -67,8 +67,8 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"0\"}}"
     }
   },
   {
@@ -86,8 +86,8 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"-2\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"-2\"}}"
     }
   },
   {
@@ -105,8 +105,8 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"2.5\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"2.5\"}}"
     }
   },
   {
@@ -124,8 +124,9 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not string"
     }
   },
   {
@@ -143,8 +144,9 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not string"
     }
   },
   {
@@ -162,8 +164,9 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not string"
     }
   },
   {
@@ -181,8 +184,9 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not bool"
     }
   },
   {
@@ -200,8 +204,9 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not bool"
     }
   },
   {
@@ -221,8 +226,9 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not date"
     }
   },
   {
@@ -242,8 +248,8 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"1.2\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDecimal\": \"1.2\"}}"
     }
   },
   {
@@ -261,8 +267,9 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not array"
     }
   },
   {
@@ -284,8 +291,9 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not array"
     }
   },
   {
@@ -308,8 +316,9 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not array"
     }
   },
   {
@@ -335,8 +344,9 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not array"
     }
   },
   {
@@ -354,8 +364,9 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not object"
     }
   },
   {
@@ -375,8 +386,9 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not object"
     }
   },
   {
@@ -394,8 +406,9 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not string"
     }
   },
   {
@@ -413,8 +426,8 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     }
   },
   {
@@ -430,8 +443,8 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     }
   },
   {
@@ -449,8 +462,8 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"1.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"1.0\"}}"
     }
   },
   {
@@ -468,8 +481,8 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"0.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"0.0\"}}"
     }
   },
   {
@@ -487,8 +500,9 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Precision must be integral"
+      "error": "MongoExpressionException",
+      "code": 51082,
+      "message": "precision argument to  $trunc must be a integral value"
     }
   },
   {
@@ -506,8 +520,9 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type string to long"
     }
   },
   {
@@ -525,8 +540,9 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type string to long"
     }
   },
   {
@@ -544,8 +560,9 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type string to long"
     }
   },
   {
@@ -563,8 +580,9 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type bool to long"
     }
   },
   {
@@ -582,8 +600,9 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type bool to long"
     }
   },
   {
@@ -603,8 +622,9 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type date to long"
     }
   },
   {
@@ -624,8 +644,9 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Precision must be integral"
+      "error": "MongoExpressionException",
+      "code": 51082,
+      "message": "precision argument to  $trunc must be a integral value"
     }
   },
   {
@@ -643,8 +664,9 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type array to long"
     }
   },
   {
@@ -666,8 +688,9 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type array to long"
     }
   },
   {
@@ -690,8 +713,9 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type array to long"
     }
   },
   {
@@ -717,8 +741,9 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type array to long"
     }
   },
   {
@@ -736,8 +761,9 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type object to long"
     }
   },
   {
@@ -757,8 +783,9 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type object to long"
     }
   },
   {
@@ -776,8 +803,9 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 16004,
+      "message": "can't convert from BSON type string to long"
     }
   },
   {
@@ -790,8 +818,9 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trunc requires [number, place?]"
+      "error": "MongoExpressionException",
+      "code": 28667,
+      "message": "Expression $trunc takes at least 1 arguments, and at most 2, but 0 were passed in."
     }
   },
   {
@@ -806,8 +835,9 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$trunc only supports numeric types, not object"
     }
   }
 ]

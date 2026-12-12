@@ -12,14 +12,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberLong\": \"6\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"6\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"6\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$bitXor integer[0]: null",
@@ -36,14 +37,15 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$bitXor integer[0]: missing",
@@ -58,14 +60,15 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$bitXor integer[0]: zero",
@@ -82,14 +85,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberLong\": \"5\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"5\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"5\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$bitXor integer[0]: negative",
@@ -106,14 +110,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberLong\": \"-5\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"-5\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"-5\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$bitXor integer[0]: decimal",
@@ -130,15 +135,18 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberLong\": \"7\"}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[0]: numeric string",
@@ -155,15 +163,18 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[0]: text",
@@ -180,15 +191,18 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[0]: empty string",
@@ -205,15 +219,18 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[0]: boolean",
@@ -230,15 +247,18 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[0]: false",
@@ -255,15 +275,18 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[0]: typed date",
@@ -282,15 +305,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[0]: decimal128",
@@ -309,15 +335,18 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberLong\": \"4\"}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[0]: empty array",
@@ -334,15 +363,18 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[0]: numeric array",
@@ -363,15 +395,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[0]: mixed array",
@@ -393,15 +428,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[0]: nested array",
@@ -426,15 +464,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[0]: empty object",
@@ -451,15 +492,18 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[0]: object",
@@ -478,15 +522,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[0]: ISO date string",
@@ -503,15 +550,18 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[1]: null",
@@ -528,14 +578,15 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$bitXor integer[1]: missing",
@@ -550,14 +601,15 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$bitXor integer[1]: zero",
@@ -574,14 +626,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberLong\": \"3\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"3\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"3\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$bitXor integer[1]: negative",
@@ -598,14 +651,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberLong\": \"-3\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"-3\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"-3\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$bitXor integer[1]: decimal",
@@ -622,15 +676,18 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberLong\": \"1\"}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[1]: numeric string",
@@ -647,15 +704,18 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[1]: text",
@@ -672,15 +732,18 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[1]: empty string",
@@ -697,15 +760,18 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[1]: boolean",
@@ -722,15 +788,18 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[1]: false",
@@ -747,15 +816,18 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[1]: typed date",
@@ -774,15 +846,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[1]: decimal128",
@@ -801,15 +876,18 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberLong\": \"2\"}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[1]: empty array",
@@ -826,15 +904,18 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[1]: numeric array",
@@ -855,15 +936,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[1]: mixed array",
@@ -885,15 +969,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[1]: nested array",
@@ -918,15 +1005,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[1]: empty object",
@@ -943,15 +1033,18 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[1]: object",
@@ -970,15 +1063,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor integer[1]: ISO date string",
@@ -995,15 +1091,18 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$bitXor empty arguments",
@@ -1015,14 +1114,15 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects an array of at least two numeric operands"
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"0\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$bitXor unknown option",
@@ -1036,14 +1136,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitXor expects an array of at least two numeric operands"
+      "error": "MongoExpressionException",
+      "code": 14,
+      "message": "$bitXor only supports int and long operands."
     },
     "mongo": {
       "message": "Failed to optimize pipeline :: caused by :: $bitXor only supports int and long operands.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   }
 ]

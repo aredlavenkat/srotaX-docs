@@ -12,14 +12,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [\"a\", \"b\"]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [\"a\", \"b\"]}"
     },
     "mongo": {
       "bson": "{\"v\": [\"a\", \"b\"]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$split input[0]: null",
@@ -36,14 +37,15 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$split input[0]: missing",
@@ -58,14 +60,15 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$split input[0]: zero",
@@ -82,15 +85,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string as a first argument, found: int",
       "code": 40085,
       "error": "Location40085"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split input[0]: negative",
@@ -107,15 +112,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string as a first argument, found: int",
       "code": 40085,
       "error": "Location40085"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split input[0]: decimal",
@@ -132,15 +139,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string as a first argument, found: double",
       "code": 40085,
       "error": "Location40085"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split input[0]: numeric string",
@@ -157,14 +166,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": [\"12\"]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [\"12\"]}"
     },
     "mongo": {
       "bson": "{\"v\": [\"12\"]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$split input[0]: text",
@@ -181,14 +191,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": [\"hello\"]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [\"hello\"]}"
     },
     "mongo": {
       "bson": "{\"v\": [\"hello\"]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$split input[0]: empty string",
@@ -205,14 +216,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": [\"\"]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [\"\"]}"
     },
     "mongo": {
       "bson": "{\"v\": [\"\"]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$split input[0]: boolean",
@@ -229,15 +241,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string as a first argument, found: bool",
       "code": 40085,
       "error": "Location40085"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split input[0]: false",
@@ -254,15 +268,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string as a first argument, found: bool",
       "code": 40085,
       "error": "Location40085"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split input[0]: typed date",
@@ -281,15 +297,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string as a first argument, found: date",
       "code": 40085,
       "error": "Location40085"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split input[0]: decimal128",
@@ -308,15 +326,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string as a first argument, found: decimal",
       "code": 40085,
       "error": "Location40085"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split input[0]: empty array",
@@ -333,15 +353,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string as a first argument, found: array",
       "code": 40085,
       "error": "Location40085"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split input[0]: numeric array",
@@ -362,15 +384,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string as a first argument, found: array",
       "code": 40085,
       "error": "Location40085"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split input[0]: mixed array",
@@ -392,15 +416,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string as a first argument, found: array",
       "code": 40085,
       "error": "Location40085"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split input[0]: nested array",
@@ -425,15 +451,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string as a first argument, found: array",
       "code": 40085,
       "error": "Location40085"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split input[0]: empty object",
@@ -450,15 +478,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string as a first argument, found: object",
       "code": 40085,
       "error": "Location40085"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split input[0]: object",
@@ -477,15 +507,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string as a first argument, found: object",
       "code": 40085,
       "error": "Location40085"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split input[0]: ISO date string",
@@ -502,14 +534,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": [\"2026-01-15T15:00:00Z\"]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [\"2026-01-15T15:00:00Z\"]}"
     },
     "mongo": {
       "bson": "{\"v\": [\"2026-01-15T15:00:00Z\"]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$split delimiter[1]: null",
@@ -526,14 +559,15 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$split delimiter[1]: missing",
@@ -548,14 +582,15 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$split delimiter[1]: zero",
@@ -572,15 +607,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string or regular expression as a second argument, found: int",
       "code": 40086,
       "error": "Location40086"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split delimiter[1]: negative",
@@ -597,15 +634,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string or regular expression as a second argument, found: int",
       "code": 40086,
       "error": "Location40086"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split delimiter[1]: decimal",
@@ -622,15 +661,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string or regular expression as a second argument, found: double",
       "code": 40086,
       "error": "Location40086"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split delimiter[1]: numeric string",
@@ -647,14 +688,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": [\"a,b\"]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [\"a,b\"]}"
     },
     "mongo": {
       "bson": "{\"v\": [\"a,b\"]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$split delimiter[1]: text",
@@ -671,14 +713,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": [\"a,b\"]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [\"a,b\"]}"
     },
     "mongo": {
       "bson": "{\"v\": [\"a,b\"]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$split delimiter[1]: empty string",
@@ -695,15 +738,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split delimiter must not be empty"
+      "message": "$split delimiter must not be empty",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires a non-empty separator",
       "code": 40087,
       "error": "Location40087"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split delimiter[1]: boolean",
@@ -720,15 +765,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string or regular expression as a second argument, found: bool",
       "code": 40086,
       "error": "Location40086"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split delimiter[1]: false",
@@ -745,15 +792,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string or regular expression as a second argument, found: bool",
       "code": 40086,
       "error": "Location40086"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split delimiter[1]: typed date",
@@ -772,15 +821,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string or regular expression as a second argument, found: date",
       "code": 40086,
       "error": "Location40086"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split delimiter[1]: decimal128",
@@ -799,15 +850,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string or regular expression as a second argument, found: decimal",
       "code": 40086,
       "error": "Location40086"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split delimiter[1]: empty array",
@@ -824,15 +877,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string or regular expression as a second argument, found: array",
       "code": 40086,
       "error": "Location40086"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split delimiter[1]: numeric array",
@@ -853,15 +908,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string or regular expression as a second argument, found: array",
       "code": 40086,
       "error": "Location40086"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split delimiter[1]: mixed array",
@@ -883,15 +940,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string or regular expression as a second argument, found: array",
       "code": 40086,
       "error": "Location40086"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split delimiter[1]: nested array",
@@ -916,15 +975,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string or regular expression as a second argument, found: array",
       "code": 40086,
       "error": "Location40086"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split delimiter[1]: empty object",
@@ -941,15 +1002,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string or regular expression as a second argument, found: object",
       "code": 40086,
       "error": "Location40086"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split delimiter[1]: object",
@@ -968,15 +1031,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split arguments must be strings."
+      "message": "$split arguments must be strings.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $split requires an expression that evaluates to a string or regular expression as a second argument, found: object",
       "code": 40086,
       "error": "Location40086"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split delimiter[1]: ISO date string",
@@ -993,14 +1058,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": [\"a,b\"]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [\"a,b\"]}"
     },
     "mongo": {
       "bson": "{\"v\": [\"a,b\"]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$split empty arguments",
@@ -1012,15 +1078,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split requires [string, delimiter]"
+      "message": "$split requires [string, delimiter]",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $split takes exactly 2 arguments. 0 were passed in.",
       "code": 16020,
       "error": "Location16020"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$split unknown option",
@@ -1034,14 +1102,16 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$split requires [string, delimiter]"
+      "message": "$split requires [string, delimiter]",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $split takes exactly 2 arguments. 1 were passed in.",
       "code": 16020,
       "error": "Location16020"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   }
 ]

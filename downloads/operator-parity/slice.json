@@ -17,14 +17,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"2\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$slice array[0]: null",
@@ -42,14 +43,15 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice expects first argument to be an array"
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$slice array[0]: missing",
@@ -65,14 +67,15 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice expects first argument to be an array"
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$slice array[0]: zero",
@@ -90,15 +93,18 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice expects first argument to be an array"
+      "error": "MongoExpressionException",
+      "code": 28724,
+      "message": "First argument to $slice must be an array, but is of type: int"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: First argument to $slice must be an array, but is of type: int",
       "code": 28724,
       "error": "Location28724"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice array[0]: negative",
@@ -116,15 +122,18 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice expects first argument to be an array"
+      "error": "MongoExpressionException",
+      "code": 28724,
+      "message": "First argument to $slice must be an array, but is of type: int"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: First argument to $slice must be an array, but is of type: int",
       "code": 28724,
       "error": "Location28724"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice array[0]: decimal",
@@ -142,15 +151,18 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice expects first argument to be an array"
+      "error": "MongoExpressionException",
+      "code": 28724,
+      "message": "First argument to $slice must be an array, but is of type: double"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: First argument to $slice must be an array, but is of type: double",
       "code": 28724,
       "error": "Location28724"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice array[0]: numeric string",
@@ -168,15 +180,18 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice expects first argument to be an array"
+      "error": "MongoExpressionException",
+      "code": 28724,
+      "message": "First argument to $slice must be an array, but is of type: string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: First argument to $slice must be an array, but is of type: string",
       "code": 28724,
       "error": "Location28724"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice array[0]: text",
@@ -194,15 +209,18 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice expects first argument to be an array"
+      "error": "MongoExpressionException",
+      "code": 28724,
+      "message": "First argument to $slice must be an array, but is of type: string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: First argument to $slice must be an array, but is of type: string",
       "code": 28724,
       "error": "Location28724"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice array[0]: empty string",
@@ -220,15 +238,18 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice expects first argument to be an array"
+      "error": "MongoExpressionException",
+      "code": 28724,
+      "message": "First argument to $slice must be an array, but is of type: string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: First argument to $slice must be an array, but is of type: string",
       "code": 28724,
       "error": "Location28724"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice array[0]: boolean",
@@ -246,15 +267,18 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice expects first argument to be an array"
+      "error": "MongoExpressionException",
+      "code": 28724,
+      "message": "First argument to $slice must be an array, but is of type: bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: First argument to $slice must be an array, but is of type: bool",
       "code": 28724,
       "error": "Location28724"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice array[0]: false",
@@ -272,15 +296,18 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice expects first argument to be an array"
+      "error": "MongoExpressionException",
+      "code": 28724,
+      "message": "First argument to $slice must be an array, but is of type: bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: First argument to $slice must be an array, but is of type: bool",
       "code": 28724,
       "error": "Location28724"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice array[0]: typed date",
@@ -300,15 +327,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice expects first argument to be an array"
+      "error": "MongoExpressionException",
+      "code": 28724,
+      "message": "First argument to $slice must be an array, but is of type: date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: First argument to $slice must be an array, but is of type: date",
       "code": 28724,
       "error": "Location28724"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice array[0]: decimal128",
@@ -328,15 +358,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice expects first argument to be an array"
+      "error": "MongoExpressionException",
+      "code": 28724,
+      "message": "First argument to $slice must be an array, but is of type: decimal"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: First argument to $slice must be an array, but is of type: decimal",
       "code": 28724,
       "error": "Location28724"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice array[0]: empty array",
@@ -354,14 +387,15 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "fromIndex(1) > toIndex(0)"
+      "present": true,
+      "bson": "{\"v\": []}"
     },
     "mongo": {
       "bson": "{\"v\": []}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$slice array[0]: numeric array",
@@ -383,14 +417,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"2\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$slice array[0]: mixed array",
@@ -413,14 +448,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [null]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [null]}"
     },
     "mongo": {
       "bson": "{\"v\": [null]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$slice array[0]: nested array",
@@ -446,14 +482,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [[{\"$numberInt\": \"3\"}]]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [[{\"$numberInt\": \"3\"}]]}"
     },
     "mongo": {
       "bson": "{\"v\": [[{\"$numberInt\": \"3\"}]]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$slice array[0]: empty object",
@@ -471,15 +508,18 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice expects first argument to be an array"
+      "error": "MongoExpressionException",
+      "code": 28724,
+      "message": "First argument to $slice must be an array, but is of type: object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: First argument to $slice must be an array, but is of type: object",
       "code": 28724,
       "error": "Location28724"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice array[0]: object",
@@ -499,15 +539,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice expects first argument to be an array"
+      "error": "MongoExpressionException",
+      "code": 28724,
+      "message": "First argument to $slice must be an array, but is of type: object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: First argument to $slice must be an array, but is of type: object",
       "code": 28724,
       "error": "Location28724"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice array[0]: ISO date string",
@@ -525,15 +568,18 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice expects first argument to be an array"
+      "error": "MongoExpressionException",
+      "code": 28724,
+      "message": "First argument to $slice must be an array, but is of type: string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: First argument to $slice must be an array, but is of type: string",
       "code": 28724,
       "error": "Location28724"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice positionOrCount[1]: null",
@@ -555,14 +601,15 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$slice positionOrCount[1]: missing",
@@ -582,14 +629,15 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$slice positionOrCount[1]: zero",
@@ -611,14 +659,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"1\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$slice positionOrCount[1]: negative",
@@ -640,14 +689,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$slice positionOrCount[1]: decimal",
@@ -669,15 +719,18 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"3\"}]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28726,
+      "message": "Second argument to $slice can't be represented as a 32-bit integer: 2.5"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Second argument to $slice can't be represented as a 32-bit integer: 2.5",
       "code": 28726,
       "error": "Location28726"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice positionOrCount[1]: numeric string",
@@ -699,15 +752,18 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28725,
+      "message": "Second argument to $slice must be a numeric value, but is of type: string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Second argument to $slice must be a numeric value, but is of type: string",
       "code": 28725,
       "error": "Location28725"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice positionOrCount[1]: text",
@@ -729,15 +785,18 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28725,
+      "message": "Second argument to $slice must be a numeric value, but is of type: string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Second argument to $slice must be a numeric value, but is of type: string",
       "code": 28725,
       "error": "Location28725"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice positionOrCount[1]: empty string",
@@ -759,15 +818,18 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28725,
+      "message": "Second argument to $slice must be a numeric value, but is of type: string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Second argument to $slice must be a numeric value, but is of type: string",
       "code": 28725,
       "error": "Location28725"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice positionOrCount[1]: boolean",
@@ -789,15 +851,18 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28725,
+      "message": "Second argument to $slice must be a numeric value, but is of type: bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Second argument to $slice must be a numeric value, but is of type: bool",
       "code": 28725,
       "error": "Location28725"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice positionOrCount[1]: false",
@@ -819,15 +884,18 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28725,
+      "message": "Second argument to $slice must be a numeric value, but is of type: bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Second argument to $slice must be a numeric value, but is of type: bool",
       "code": 28725,
       "error": "Location28725"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice positionOrCount[1]: typed date",
@@ -851,15 +919,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28725,
+      "message": "Second argument to $slice must be a numeric value, but is of type: date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Second argument to $slice must be a numeric value, but is of type: date",
       "code": 28725,
       "error": "Location28725"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice positionOrCount[1]: decimal128",
@@ -883,15 +954,18 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"2\"}]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28726,
+      "message": "Second argument to $slice can't be represented as a 32-bit integer: 1.25"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Second argument to $slice can't be represented as a 32-bit integer: 1.25",
       "code": 28726,
       "error": "Location28726"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice positionOrCount[1]: empty array",
@@ -913,15 +987,18 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28725,
+      "message": "Second argument to $slice must be a numeric value, but is of type: array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Second argument to $slice must be a numeric value, but is of type: array",
       "code": 28725,
       "error": "Location28725"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice positionOrCount[1]: numeric array",
@@ -947,15 +1024,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28725,
+      "message": "Second argument to $slice must be a numeric value, but is of type: array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Second argument to $slice must be a numeric value, but is of type: array",
       "code": 28725,
       "error": "Location28725"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice positionOrCount[1]: mixed array",
@@ -982,15 +1062,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28725,
+      "message": "Second argument to $slice must be a numeric value, but is of type: array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Second argument to $slice must be a numeric value, but is of type: array",
       "code": 28725,
       "error": "Location28725"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice positionOrCount[1]: nested array",
@@ -1020,15 +1103,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28725,
+      "message": "Second argument to $slice must be a numeric value, but is of type: array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Second argument to $slice must be a numeric value, but is of type: array",
       "code": 28725,
       "error": "Location28725"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice positionOrCount[1]: empty object",
@@ -1050,15 +1136,18 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28725,
+      "message": "Second argument to $slice must be a numeric value, but is of type: object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Second argument to $slice must be a numeric value, but is of type: object",
       "code": 28725,
       "error": "Location28725"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice positionOrCount[1]: object",
@@ -1082,15 +1171,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28725,
+      "message": "Second argument to $slice must be a numeric value, but is of type: object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Second argument to $slice must be a numeric value, but is of type: object",
       "code": 28725,
       "error": "Location28725"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice positionOrCount[1]: ISO date string",
@@ -1112,15 +1204,18 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28725,
+      "message": "Second argument to $slice must be a numeric value, but is of type: string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Second argument to $slice must be a numeric value, but is of type: string",
       "code": 28725,
       "error": "Location28725"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice count[2]: null",
@@ -1142,14 +1237,15 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$slice count[2]: missing",
@@ -1169,14 +1265,15 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$slice count[2]: zero",
@@ -1198,15 +1295,18 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28729,
+      "message": "Third argument to $slice must be positive: 0"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Third argument to $slice must be positive: 0",
       "code": 28729,
       "error": "Location28729"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice count[2]: negative",
@@ -1228,15 +1328,18 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28729,
+      "message": "Third argument to $slice must be positive: -2"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Third argument to $slice must be positive: -2",
       "code": 28729,
       "error": "Location28729"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice count[2]: decimal",
@@ -1258,15 +1361,18 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28728,
+      "message": "Third argument to $slice can't be represented as a 32-bit integer: 2.5"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Third argument to $slice can't be represented as a 32-bit integer: 2.5",
       "code": 28728,
       "error": "Location28728"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice count[2]: numeric string",
@@ -1288,15 +1394,18 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28727,
+      "message": "Third argument to $slice must be numeric, but is of type: string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Third argument to $slice must be numeric, but is of type: string",
       "code": 28727,
       "error": "Location28727"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice count[2]: text",
@@ -1318,15 +1427,18 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28727,
+      "message": "Third argument to $slice must be numeric, but is of type: string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Third argument to $slice must be numeric, but is of type: string",
       "code": 28727,
       "error": "Location28727"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice count[2]: empty string",
@@ -1348,15 +1460,18 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28727,
+      "message": "Third argument to $slice must be numeric, but is of type: string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Third argument to $slice must be numeric, but is of type: string",
       "code": 28727,
       "error": "Location28727"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice count[2]: boolean",
@@ -1378,15 +1493,18 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28727,
+      "message": "Third argument to $slice must be numeric, but is of type: bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Third argument to $slice must be numeric, but is of type: bool",
       "code": 28727,
       "error": "Location28727"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice count[2]: false",
@@ -1408,15 +1526,18 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28727,
+      "message": "Third argument to $slice must be numeric, but is of type: bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Third argument to $slice must be numeric, but is of type: bool",
       "code": 28727,
       "error": "Location28727"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice count[2]: typed date",
@@ -1440,15 +1561,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28727,
+      "message": "Third argument to $slice must be numeric, but is of type: date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Third argument to $slice must be numeric, but is of type: date",
       "code": 28727,
       "error": "Location28727"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice count[2]: decimal128",
@@ -1472,15 +1596,18 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"2\"}]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 28728,
+      "message": "Third argument to $slice can't be represented as a 32-bit integer: 1.25"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Third argument to $slice can't be represented as a 32-bit integer: 1.25",
       "code": 28728,
       "error": "Location28728"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice count[2]: empty array",
@@ -1502,15 +1629,18 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28727,
+      "message": "Third argument to $slice must be numeric, but is of type: array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Third argument to $slice must be numeric, but is of type: array",
       "code": 28727,
       "error": "Location28727"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice count[2]: numeric array",
@@ -1536,15 +1666,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28727,
+      "message": "Third argument to $slice must be numeric, but is of type: array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Third argument to $slice must be numeric, but is of type: array",
       "code": 28727,
       "error": "Location28727"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice count[2]: mixed array",
@@ -1571,15 +1704,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28727,
+      "message": "Third argument to $slice must be numeric, but is of type: array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Third argument to $slice must be numeric, but is of type: array",
       "code": 28727,
       "error": "Location28727"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice count[2]: nested array",
@@ -1609,15 +1745,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28727,
+      "message": "Third argument to $slice must be numeric, but is of type: array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Third argument to $slice must be numeric, but is of type: array",
       "code": 28727,
       "error": "Location28727"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice count[2]: empty object",
@@ -1639,15 +1778,18 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28727,
+      "message": "Third argument to $slice must be numeric, but is of type: object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Third argument to $slice must be numeric, but is of type: object",
       "code": 28727,
       "error": "Location28727"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice count[2]: object",
@@ -1671,15 +1813,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28727,
+      "message": "Third argument to $slice must be numeric, but is of type: object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Third argument to $slice must be numeric, but is of type: object",
       "code": 28727,
       "error": "Location28727"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice count[2]: ISO date string",
@@ -1701,15 +1846,18 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice requires numeric skip/limit values"
+      "error": "MongoExpressionException",
+      "code": 28727,
+      "message": "Third argument to $slice must be numeric, but is of type: string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Third argument to $slice must be numeric, but is of type: string",
       "code": 28727,
       "error": "Location28727"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice empty arguments",
@@ -1721,15 +1869,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice expects [array, limit] or [array, skip, limit]"
+      "error": "MongoExpressionException",
+      "code": 28667,
+      "message": "Expression $slice takes at least 2 arguments, and at most 3, but 0 were passed in."
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $slice takes at least 2 arguments, and at most 3, but 0 were passed in.",
       "code": 28667,
       "error": "Location28667"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$slice unknown option",
@@ -1743,14 +1894,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$slice expects [array, limit] or [array, skip, limit]"
+      "error": "MongoExpressionException",
+      "code": 28667,
+      "message": "Expression $slice takes at least 2 arguments, and at most 3, but 1 were passed in."
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $slice takes at least 2 arguments, and at most 3, but 1 were passed in.",
       "code": 28667,
       "error": "Location28667"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   }
 ]

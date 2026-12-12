@@ -11,14 +11,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": \"hi\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"hi\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"hi\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$ltrim input: null",
@@ -34,14 +35,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$ltrim input: missing",
@@ -55,14 +57,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$ltrim input: zero",
@@ -78,15 +81,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim input must be a string"
+      "message": "$trim input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires its input to be a string, got 0 (of type int) instead.",
       "code": 50699,
       "error": "Location50699"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim input: negative",
@@ -102,15 +107,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim input must be a string"
+      "message": "$trim input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires its input to be a string, got -2 (of type int) instead.",
       "code": 50699,
       "error": "Location50699"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim input: decimal",
@@ -126,15 +133,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim input must be a string"
+      "message": "$trim input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires its input to be a string, got 2.5 (of type double) instead.",
       "code": 50699,
       "error": "Location50699"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim input: numeric string",
@@ -150,14 +159,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": \"12\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"12\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"12\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$ltrim input: text",
@@ -173,14 +183,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": \"hello\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"hello\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"hello\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$ltrim input: empty string",
@@ -196,14 +207,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": \"\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$ltrim input: boolean",
@@ -219,15 +231,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim input must be a string"
+      "message": "$trim input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires its input to be a string, got true (of type bool) instead.",
       "code": 50699,
       "error": "Location50699"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim input: false",
@@ -243,15 +257,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim input must be a string"
+      "message": "$trim input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires its input to be a string, got false (of type bool) instead.",
       "code": 50699,
       "error": "Location50699"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim input: typed date",
@@ -269,15 +285,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim input must be a string"
+      "message": "$trim input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires its input to be a string, got 2026-01-15T15:00:00.000Z (of type date) instead.",
       "code": 50699,
       "error": "Location50699"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim input: decimal128",
@@ -295,15 +313,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim input must be a string"
+      "message": "$trim input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires its input to be a string, got 1.25 (of type decimal) instead.",
       "code": 50699,
       "error": "Location50699"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim input: empty array",
@@ -319,15 +339,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim input must be a string"
+      "message": "$trim input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires its input to be a string, got [] (of type array) instead.",
       "code": 50699,
       "error": "Location50699"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim input: numeric array",
@@ -347,15 +369,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim input must be a string"
+      "message": "$trim input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires its input to be a string, got [1, 2, 3] (of type array) instead.",
       "code": 50699,
       "error": "Location50699"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim input: mixed array",
@@ -376,15 +400,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim input must be a string"
+      "message": "$trim input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires its input to be a string, got [1, null, \"x\", 3] (of type array) instead.",
       "code": 50699,
       "error": "Location50699"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim input: nested array",
@@ -408,15 +434,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim input must be a string"
+      "message": "$trim input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires its input to be a string, got [[1, 2], [3]] (of type array) instead.",
       "code": 50699,
       "error": "Location50699"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim input: empty object",
@@ -432,15 +460,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim input must be a string"
+      "message": "$trim input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires its input to be a string, got {} (of type object) instead.",
       "code": 50699,
       "error": "Location50699"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim input: object",
@@ -458,15 +488,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim input must be a string"
+      "message": "$trim input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires its input to be a string, got {x: 1} (of type object) instead.",
       "code": 50699,
       "error": "Location50699"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim input: ISO date string",
@@ -482,14 +514,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": \"2026-01-15T15:00:00Z\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2026-01-15T15:00:00Z\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2026-01-15T15:00:00Z\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$ltrim chars: null",
@@ -506,14 +539,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$ltrim chars: missing",
@@ -528,14 +562,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$ltrim chars: zero",
@@ -552,15 +587,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim chars must be a string"
+      "message": "$trim chars must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires 'chars' to be a string, got 0 (of type int) instead.",
       "code": 50700,
       "error": "Location50700"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim chars: negative",
@@ -577,15 +614,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim chars must be a string"
+      "message": "$trim chars must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires 'chars' to be a string, got -2 (of type int) instead.",
       "code": 50700,
       "error": "Location50700"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim chars: decimal",
@@ -602,15 +641,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim chars must be a string"
+      "message": "$trim chars must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires 'chars' to be a string, got 2.5 (of type double) instead.",
       "code": 50700,
       "error": "Location50700"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim chars: numeric string",
@@ -627,14 +668,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": \"  hi\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"  hi\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"  hi\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$ltrim chars: text",
@@ -651,14 +693,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": \"  hi\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"  hi\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"  hi\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$ltrim chars: empty string",
@@ -675,14 +718,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": \"  hi\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"  hi\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"  hi\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$ltrim chars: boolean",
@@ -699,15 +743,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim chars must be a string"
+      "message": "$trim chars must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires 'chars' to be a string, got true (of type bool) instead.",
       "code": 50700,
       "error": "Location50700"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim chars: false",
@@ -724,15 +770,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim chars must be a string"
+      "message": "$trim chars must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires 'chars' to be a string, got false (of type bool) instead.",
       "code": 50700,
       "error": "Location50700"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim chars: typed date",
@@ -751,15 +799,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim chars must be a string"
+      "message": "$trim chars must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires 'chars' to be a string, got 2026-01-15T15:00:00.000Z (of type date) instead.",
       "code": 50700,
       "error": "Location50700"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim chars: decimal128",
@@ -778,15 +828,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim chars must be a string"
+      "message": "$trim chars must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires 'chars' to be a string, got 1.25 (of type decimal) instead.",
       "code": 50700,
       "error": "Location50700"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim chars: empty array",
@@ -803,15 +855,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim chars must be a string"
+      "message": "$trim chars must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires 'chars' to be a string, got [] (of type array) instead.",
       "code": 50700,
       "error": "Location50700"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim chars: numeric array",
@@ -832,15 +886,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim chars must be a string"
+      "message": "$trim chars must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires 'chars' to be a string, got [1, 2, 3] (of type array) instead.",
       "code": 50700,
       "error": "Location50700"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim chars: mixed array",
@@ -862,15 +918,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim chars must be a string"
+      "message": "$trim chars must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires 'chars' to be a string, got [1, null, \"x\", 3] (of type array) instead.",
       "code": 50700,
       "error": "Location50700"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim chars: nested array",
@@ -895,15 +953,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim chars must be a string"
+      "message": "$trim chars must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires 'chars' to be a string, got [[1, 2], [3]] (of type array) instead.",
       "code": 50700,
       "error": "Location50700"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim chars: empty object",
@@ -920,15 +980,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim chars must be a string"
+      "message": "$trim chars must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires 'chars' to be a string, got {} (of type object) instead.",
       "code": 50700,
       "error": "Location50700"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim chars: object",
@@ -947,15 +1009,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim chars must be a string"
+      "message": "$trim chars must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $ltrim requires 'chars' to be a string, got {x: 1} (of type object) instead.",
       "code": 50700,
       "error": "Location50700"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim chars: ISO date string",
@@ -972,14 +1036,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": \"  hi\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"  hi\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"  hi\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$ltrim omit input",
@@ -991,15 +1056,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim requires input and optional chars"
+      "message": "$trim requires input and optional chars",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $ltrim requires an 'input' field",
       "code": 50695,
       "error": "Location50695"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim omit chars",
@@ -1013,14 +1080,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": \"hi\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"hi\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"hi\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$ltrim empty arguments",
@@ -1032,15 +1100,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim requires input and optional chars"
+      "message": "$trim requires input and optional chars",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $ltrim only supports an object as an argument, found array",
       "code": 50696,
       "error": "Location50696"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$ltrim unknown option",
@@ -1054,14 +1124,16 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$trim requires input and optional chars"
+      "message": "$trim requires input and optional chars",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $ltrim found an unknown argument: unexpected",
       "code": 50694,
       "error": "Location50694"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   }
 ]

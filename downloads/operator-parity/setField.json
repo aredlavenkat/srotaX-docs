@@ -13,14 +13,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"a\": {\"$numberInt\": \"1\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": {\"$numberInt\": \"1\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": {\"$numberInt\": \"1\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setField field: null",
@@ -38,15 +39,18 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "error": "MongoExpressionException",
+      "code": 4161108,
+      "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
       "code": 4161108,
       "error": "Location4161108"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$setField field: missing",
@@ -62,15 +66,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "error": "MongoExpressionException",
+      "code": 4161108,
+      "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
       "code": 4161108,
       "error": "Location4161108"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$setField field: zero",
@@ -88,15 +95,18 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "error": "MongoExpressionException",
+      "code": 4161108,
+      "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
       "code": 4161108,
       "error": "Location4161108"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$setField field: negative",
@@ -114,15 +124,18 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "error": "MongoExpressionException",
+      "code": 4161108,
+      "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
       "code": 4161108,
       "error": "Location4161108"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$setField field: decimal",
@@ -140,15 +153,18 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "error": "MongoExpressionException",
+      "code": 4161108,
+      "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
       "code": 4161108,
       "error": "Location4161108"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$setField field: numeric string",
@@ -166,15 +182,18 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": {\"12\": {\"$numberInt\": \"1\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 4161108,
+      "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
       "code": 4161108,
       "error": "Location4161108"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$setField field: text",
@@ -192,15 +211,18 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": {\"hello\": {\"$numberInt\": \"1\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 4161108,
+      "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
       "code": 4161108,
       "error": "Location4161108"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$setField field: empty string",
@@ -218,15 +240,18 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": {\"\": {\"$numberInt\": \"1\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 4161108,
+      "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
       "code": 4161108,
       "error": "Location4161108"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$setField field: boolean",
@@ -244,15 +269,18 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "error": "MongoExpressionException",
+      "code": 4161108,
+      "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
       "code": 4161108,
       "error": "Location4161108"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$setField field: false",
@@ -270,15 +298,18 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "error": "MongoExpressionException",
+      "code": 4161108,
+      "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
       "code": 4161108,
       "error": "Location4161108"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$setField field: typed date",
@@ -298,15 +329,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "error": "MongoExpressionException",
+      "code": 4161108,
+      "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
       "code": 4161108,
       "error": "Location4161108"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$setField field: decimal128",
@@ -326,15 +360,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "error": "MongoExpressionException",
+      "code": 4161108,
+      "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
       "code": 4161108,
       "error": "Location4161108"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$setField field: empty array",
@@ -352,15 +389,18 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "error": "MongoExpressionException",
+      "code": 4161108,
+      "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
       "code": 4161108,
       "error": "Location4161108"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$setField field: numeric array",
@@ -382,15 +422,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "error": "MongoExpressionException",
+      "code": 4161108,
+      "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
       "code": 4161108,
       "error": "Location4161108"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$setField field: mixed array",
@@ -413,15 +456,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "error": "MongoExpressionException",
+      "code": 4161108,
+      "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
       "code": 4161108,
       "error": "Location4161108"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$setField field: nested array",
@@ -447,15 +493,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "error": "MongoExpressionException",
+      "code": 4161108,
+      "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
       "code": 4161108,
       "error": "Location4161108"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$setField field: empty object",
@@ -473,15 +522,18 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "error": "MongoExpressionException",
+      "code": 4161108,
+      "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
       "code": 4161108,
       "error": "Location4161108"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$setField field: object",
@@ -501,15 +553,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "error": "MongoExpressionException",
+      "code": 4161108,
+      "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
       "code": 4161108,
       "error": "Location4161108"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$setField field: ISO date string",
@@ -527,15 +582,18 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": {\"2026-01-15T15:00:00Z\": {\"$numberInt\": \"1\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 4161108,
+      "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
       "code": 4161108,
       "error": "Location4161108"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$setField input: null",
@@ -553,14 +611,15 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setField input: missing",
@@ -576,14 +635,15 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setField input: zero",
@@ -601,15 +661,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "message": "$setField requires document input and string field.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $setField requires 'input' to evaluate to type Object",
       "code": 4161105,
       "error": "Location4161105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setField input: negative",
@@ -627,15 +689,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "message": "$setField requires document input and string field.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $setField requires 'input' to evaluate to type Object",
       "code": 4161105,
       "error": "Location4161105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setField input: decimal",
@@ -653,15 +717,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "message": "$setField requires document input and string field.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $setField requires 'input' to evaluate to type Object",
       "code": 4161105,
       "error": "Location4161105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setField input: numeric string",
@@ -679,15 +745,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "message": "$setField requires document input and string field.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $setField requires 'input' to evaluate to type Object",
       "code": 4161105,
       "error": "Location4161105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setField input: text",
@@ -705,15 +773,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "message": "$setField requires document input and string field.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $setField requires 'input' to evaluate to type Object",
       "code": 4161105,
       "error": "Location4161105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setField input: empty string",
@@ -731,15 +801,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "message": "$setField requires document input and string field.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $setField requires 'input' to evaluate to type Object",
       "code": 4161105,
       "error": "Location4161105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setField input: boolean",
@@ -757,15 +829,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "message": "$setField requires document input and string field.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $setField requires 'input' to evaluate to type Object",
       "code": 4161105,
       "error": "Location4161105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setField input: false",
@@ -783,15 +857,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "message": "$setField requires document input and string field.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $setField requires 'input' to evaluate to type Object",
       "code": 4161105,
       "error": "Location4161105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setField input: typed date",
@@ -811,15 +887,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "message": "$setField requires document input and string field.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $setField requires 'input' to evaluate to type Object",
       "code": 4161105,
       "error": "Location4161105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setField input: decimal128",
@@ -839,15 +917,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "message": "$setField requires document input and string field.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $setField requires 'input' to evaluate to type Object",
       "code": 4161105,
       "error": "Location4161105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setField input: empty array",
@@ -865,15 +945,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "message": "$setField requires document input and string field.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $setField requires 'input' to evaluate to type Object",
       "code": 4161105,
       "error": "Location4161105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setField input: numeric array",
@@ -895,15 +977,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "message": "$setField requires document input and string field.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $setField requires 'input' to evaluate to type Object",
       "code": 4161105,
       "error": "Location4161105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setField input: mixed array",
@@ -926,15 +1010,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "message": "$setField requires document input and string field.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $setField requires 'input' to evaluate to type Object",
       "code": 4161105,
       "error": "Location4161105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setField input: nested array",
@@ -960,15 +1046,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "message": "$setField requires document input and string field.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $setField requires 'input' to evaluate to type Object",
       "code": 4161105,
       "error": "Location4161105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setField input: empty object",
@@ -986,14 +1074,15 @@
       "probe": {}
     },
     "srotax": {
-      "bson": "{\"v\": {\"a\": {\"$numberInt\": \"1\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": {\"$numberInt\": \"1\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": {\"$numberInt\": \"1\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setField input: object",
@@ -1013,14 +1102,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"x\": {\"$numberInt\": \"1\"}, \"a\": {\"$numberInt\": \"1\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"x\": {\"$numberInt\": \"1\"}, \"a\": {\"$numberInt\": \"1\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"x\": {\"$numberInt\": \"1\"}, \"a\": {\"$numberInt\": \"1\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setField input: ISO date string",
@@ -1038,15 +1128,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires document input and string field."
+      "message": "$setField requires document input and string field.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $setField requires 'input' to evaluate to type Object",
       "code": 4161105,
       "error": "Location4161105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setField value: null",
@@ -1064,14 +1156,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": {\"a\": null}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": null}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": null}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setField value: missing",
@@ -1087,14 +1180,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"a\": null}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {}}"
     },
     "mongo": {
       "bson": "{\"v\": {}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setField value: zero",
@@ -1112,14 +1206,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"a\": {\"$numberInt\": \"0\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": {\"$numberInt\": \"0\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": {\"$numberInt\": \"0\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setField value: negative",
@@ -1137,14 +1232,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"a\": {\"$numberInt\": \"-2\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": {\"$numberInt\": \"-2\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": {\"$numberInt\": \"-2\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setField value: decimal",
@@ -1162,14 +1258,15 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": {\"a\": {\"$numberDouble\": \"2.5\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": {\"$numberDouble\": \"2.5\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": {\"$numberDouble\": \"2.5\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setField value: numeric string",
@@ -1187,14 +1284,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": {\"a\": \"12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": \"12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": \"12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setField value: text",
@@ -1212,14 +1310,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": {\"a\": \"hello\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": \"hello\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": \"hello\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setField value: empty string",
@@ -1237,14 +1336,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": {\"a\": \"\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": \"\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": \"\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setField value: boolean",
@@ -1262,14 +1362,15 @@
       "probe": true
     },
     "srotax": {
-      "bson": "{\"v\": {\"a\": true}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": true}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": true}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setField value: false",
@@ -1287,14 +1388,15 @@
       "probe": false
     },
     "srotax": {
-      "bson": "{\"v\": {\"a\": false}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": false}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": false}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setField value: typed date",
@@ -1314,14 +1416,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"a\": {\"$date\": {\"$numberLong\": \"1768489200000\"}}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": {\"$date\": {\"$numberLong\": \"1768489200000\"}}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": {\"$date\": {\"$numberLong\": \"1768489200000\"}}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setField value: decimal128",
@@ -1341,14 +1444,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"a\": {\"$numberDecimal\": \"1.25\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": {\"$numberDecimal\": \"1.25\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": {\"$numberDecimal\": \"1.25\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setField value: empty array",
@@ -1366,14 +1470,15 @@
       "probe": []
     },
     "srotax": {
-      "bson": "{\"v\": {\"a\": []}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": []}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": []}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setField value: numeric array",
@@ -1395,14 +1500,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": {\"a\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setField value: mixed array",
@@ -1425,14 +1531,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": {\"a\": [{\"$numberInt\": \"1\"}, null, \"x\", {\"$numberInt\": \"3\"}]}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": [{\"$numberInt\": \"1\"}, null, \"x\", {\"$numberInt\": \"3\"}]}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": [{\"$numberInt\": \"1\"}, null, \"x\", {\"$numberInt\": \"3\"}]}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setField value: nested array",
@@ -1458,14 +1565,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": {\"a\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}], [{\"$numberInt\": \"3\"}]]}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}], [{\"$numberInt\": \"3\"}]]}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}], [{\"$numberInt\": \"3\"}]]}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setField value: empty object",
@@ -1483,14 +1591,15 @@
       "probe": {}
     },
     "srotax": {
-      "bson": "{\"v\": {\"a\": {}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": {}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": {}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setField value: object",
@@ -1510,14 +1619,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"a\": {\"x\": {\"$numberInt\": \"1\"}}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": {\"x\": {\"$numberInt\": \"1\"}}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": {\"x\": {\"$numberInt\": \"1\"}}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setField value: ISO date string",
@@ -1535,14 +1645,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": {\"a\": \"2026-01-15T15:00:00Z\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": \"2026-01-15T15:00:00Z\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": \"2026-01-15T15:00:00Z\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$setField omit field",
@@ -1557,15 +1668,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires 'field', 'input', and 'value' keys."
+      "message": "$setField requires 'field', 'input', and 'value' keys.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $setField requires 'field' to be specified",
       "code": 4161102,
       "error": "Location4161102"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setField omit input",
@@ -1580,15 +1693,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires 'field', 'input', and 'value' keys."
+      "message": "$setField requires 'field', 'input', and 'value' keys.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $setField requires 'input' to be specified",
       "code": 4161109,
       "error": "Location4161109"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setField omit value",
@@ -1603,15 +1718,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires 'field', 'input', and 'value' keys."
+      "message": "$setField requires 'field', 'input', and 'value' keys.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $setField requires 'value' to be specified",
       "code": 4161103,
       "error": "Location4161103"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setField empty arguments",
@@ -1623,15 +1740,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires 'field', 'input', and 'value' keys."
+      "message": "$setField requires 'field', 'input', and 'value' keys.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $setField only supports an object as its argument",
       "code": 4161100,
       "error": "Location4161100"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$setField unknown option",
@@ -1645,14 +1764,16 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$setField requires 'field', 'input', and 'value' keys."
+      "message": "$setField requires 'field', 'input', and 'value' keys.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $setField found an unknown argument: unexpected",
       "code": 4161101,
       "error": "Location4161101"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   }
 ]

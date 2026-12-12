@@ -7085,6 +7085,7 @@
 </tbody>
 </table>
 <p>Arguments are positional: keep the order shown. The authoring signature accepts 3–3 arguments.</p>
+<p><strong>Accepted optimizer difference:</strong> for <code>{"$cond":[1,"yes",{"$divide":[1,0]}]}</code>, Core returns <code>"yes"</code> by short-circuiting. Recorded MongoDB 9.0.4 fails during optimization with code 2. This specific case is intentionally excluded from actionable counts; runtime behavior is unchanged. Other conditional differences remain actionable.</p>
 <h2 id="behavior">Behavior</h2>
 <p>The following observations use the example expression below. Each row substitutes one argument while retaining the other example arguments. A missing field differs from an explicit null; the result shown is what Core actually returned.</p>
 <p>For the <code>if</code> argument:</p>
@@ -7311,7 +7312,7 @@
 <tr>
 <td>missing</td>
 <td>Field absent</td>
-<td>null</td>
+<td>Missing (field omitted)</td>
 </tr>
 <tr>
 <td>zero</td>
@@ -7531,14 +7532,17 @@
 <p><strong>SrotaX:</strong> "yes".</p>
 </details>
 <h2 id="verification">Verification</h2>
+<p>Engine evidence: <strong>2026-12-12</strong>, Core <strong>0.1.7-SNAPSHOT</strong>. This is tested source behavior, not confirmation of deployment.</p>
 <p>This page records <strong>61 executed cases</strong>. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.</p>
-<p><a href="../../../downloads/operator-behavior/cond.json">Download exact expressions, inputs and SrotaX results</a>. Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.</p>
+<p><a href="../../../downloads/operator-behavior/cond.json">Download exact expressions, inputs and SrotaX results</a>. Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.</p>
 <!-- BEGIN MONGO PARITY -->
 <h2 id="mongodb-differences">MongoDB differences</h2>
-<p>Compared with <strong>MongoDB 9.0.4</strong>: <strong>57 exact BSON matches</strong>, <strong>2 both rejected</strong>, <strong>2 value/type/acceptance differences</strong>, <strong>0 object-field-order differences</strong>.</p>
+<p>Compared with recorded <strong>MongoDB 9.0.4</strong> results from <strong>2026-10-25</strong>: <strong>58 exact BSON matches</strong>, <strong>2 both rejected</strong>, <strong>1 value/type/acceptance differences</strong>, <strong>0 object-field-order differences</strong>.</p>
 <p>“Exact” includes numeric BSON types and object key order. A value of <code>3</code> as int32 differs from <code>3.0</code> as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.</p>
+<p><strong>0 actionable differences; 1 intentionally ignored differences.</strong> Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.</p>
+<p>No actionable differences were observed in the compared cases.</p>
 <details>
-<summary>Show observed differences</summary>
+<summary>Show intentionally ignored differences</summary>
 <table>
 <thead>
 <tr>
@@ -7549,14 +7553,9 @@
 </thead>
 <tbody>
 <tr>
-<td>then[1] / missing</td>
-<td>null</td>
-<td>Missing (field omitted)</td>
-</tr>
-<tr>
 <td>all / boundary example</td>
 <td>"yes"</td>
-<td>Error — Failed to optimize pipeline :: caused by :: can't $divide by zero</td>
+<td>Error 2 — Failed to optimize pipeline :: caused by :: can't $divide by zero</td>
 </tr>
 </tbody>
 </table>

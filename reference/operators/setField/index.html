@@ -7058,7 +7058,7 @@
 <tr>
 <td><code>field</code></td>
 <td>Yes</td>
-<td>Expression supplying the field name to read or change.</td>
+<td>Constant string expression naming the field. Document field-path references are rejected; use <code>$literal</code> for names beginning with <code>$</code>.</td>
 </tr>
 <tr>
 <td><code>input</code></td>
@@ -7074,6 +7074,7 @@
 </table>
 <h2 id="behavior">Behavior</h2>
 <p>The following observations use the example expression below. Each row substitutes one argument while retaining the other example arguments. A missing field differs from an explicit null; the result shown is what Core actually returned.</p>
+<p>The field name must be a constant string expression. A document field-path reference such as <code>"$probe"</code> is rejected with code 4161108 before input evaluation. Use <code>{"$literal":"$price"}</code> to name a field literally <code>$price</code>. Null/missing input returns null.</p>
 <p>For the <code>field</code> argument:</p>
 <table>
 <thead>
@@ -7087,52 +7088,52 @@
 <tr>
 <td>null</td>
 <td>null</td>
-<td>Error — $setField requires document input and string field.</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>missing</td>
 <td>Field absent</td>
-<td>Error — $setField requires document input and string field.</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>decimal</td>
 <td>2.5</td>
-<td>Error — $setField requires document input and string field.</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>numeric string</td>
 <td>"12"</td>
-<td>{"12":1}</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>text</td>
 <td>"hello"</td>
-<td>{"hello":1}</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>boolean</td>
 <td>true</td>
-<td>Error — $setField requires document input and string field.</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>typed date</td>
 <td>{"$date":"2026-01-15T15:00:00Z"}</td>
-<td>Error — $setField requires document input and string field.</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>empty array</td>
 <td>[]</td>
-<td>Error — $setField requires document input and string field.</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>numeric array</td>
 <td>[1,2,3]</td>
-<td>Error — $setField requires document input and string field.</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>object</td>
 <td>{"x":1}</td>
-<td>Error — $setField requires document input and string field.</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 </tbody>
 </table>
@@ -7186,97 +7187,97 @@
 <tr>
 <td>null</td>
 <td>null</td>
-<td>Error — $setField requires document input and string field.</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>missing</td>
 <td>Field absent</td>
-<td>Error — $setField requires document input and string field.</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>zero</td>
 <td>0</td>
-<td>Error — $setField requires document input and string field.</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>negative</td>
 <td>-2</td>
-<td>Error — $setField requires document input and string field.</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>decimal</td>
 <td>2.5</td>
-<td>Error — $setField requires document input and string field.</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>numeric string</td>
 <td>"12"</td>
-<td>{"12":1}</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>text</td>
 <td>"hello"</td>
-<td>{"hello":1}</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>empty string</td>
 <td>""</td>
-<td>{"":1}</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>boolean</td>
 <td>true</td>
-<td>Error — $setField requires document input and string field.</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>false</td>
 <td>false</td>
-<td>Error — $setField requires document input and string field.</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>typed date</td>
 <td>{"$date":"2026-01-15T15:00:00Z"}</td>
-<td>Error — $setField requires document input and string field.</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>decimal128</td>
 <td>{"$numberDecimal":"1.25"}</td>
-<td>Error — $setField requires document input and string field.</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>empty array</td>
 <td>[]</td>
-<td>Error — $setField requires document input and string field.</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>numeric array</td>
 <td>[1,2,3]</td>
-<td>Error — $setField requires document input and string field.</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>mixed array</td>
 <td>[1,null,"x",3]</td>
-<td>Error — $setField requires document input and string field.</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>nested array</td>
 <td>[[1,2],[3]]</td>
-<td>Error — $setField requires document input and string field.</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>empty object</td>
 <td>{}</td>
-<td>Error — $setField requires document input and string field.</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>object</td>
 <td>{"x":1}</td>
-<td>Error — $setField requires document input and string field.</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>ISO date string</td>
 <td>"2026-01-15T15:00:00Z"</td>
-<td>{"2026-01-15T15:00:00Z":1}</td>
+<td>Error 4161108 — '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
 </tr>
 <tr>
 <td>omitted named argument</td>
@@ -7298,12 +7299,12 @@
 <tr>
 <td>null</td>
 <td>null</td>
-<td>Error — $setField requires document input and string field.</td>
+<td>null</td>
 </tr>
 <tr>
 <td>missing</td>
 <td>Field absent</td>
-<td>Error — $setField requires document input and string field.</td>
+<td>null</td>
 </tr>
 <tr>
 <td>zero</td>
@@ -7415,7 +7416,7 @@
 <tr>
 <td>missing</td>
 <td>Field absent</td>
-<td>{"a":null}</td>
+<td>{}</td>
 </tr>
 <tr>
 <td>zero</td>
@@ -7511,61 +7512,16 @@
 </table>
 </details>
 <h2 id="verification">Verification</h2>
+<p>Engine evidence: <strong>2026-12-12</strong>, Core <strong>0.1.7-SNAPSHOT</strong>. This is tested source behavior, not confirmation of deployment.</p>
 <p>This page records <strong>63 executed cases</strong>. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.</p>
-<p><a href="../../../downloads/operator-behavior/setField.json">Download exact expressions, inputs and SrotaX results</a>. Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.</p>
+<p><a href="../../../downloads/operator-behavior/setField.json">Download exact expressions, inputs and SrotaX results</a>. Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.</p>
 <!-- BEGIN MONGO PARITY -->
 <h2 id="mongodb-differences">MongoDB differences</h2>
-<p>Compared with <strong>MongoDB 9.0.4</strong>: <strong>21 exact BSON matches</strong>, <strong>35 both rejected</strong>, <strong>7 value/type/acceptance differences</strong>, <strong>0 object-field-order differences</strong>.</p>
+<p>Compared with recorded <strong>MongoDB 9.0.4</strong> results from <strong>2026-10-25</strong>: <strong>24 exact BSON matches</strong>, <strong>39 both rejected</strong>, <strong>0 value/type/acceptance differences</strong>, <strong>0 object-field-order differences</strong>.</p>
 <p>“Exact” includes numeric BSON types and object key order. A value of <code>3</code> as int32 differs from <code>3.0</code> as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.</p>
-<details>
-<summary>Show observed differences</summary>
-<table>
-<thead>
-<tr>
-<th>Tested case</th>
-<th>SrotaX</th>
-<th>MongoDB</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>field / numeric string</td>
-<td>{"12":1}</td>
-<td>Error — Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
-</tr>
-<tr>
-<td>field / text</td>
-<td>{"hello":1}</td>
-<td>Error — Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
-</tr>
-<tr>
-<td>field / empty string</td>
-<td>{"":1}</td>
-<td>Error — Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
-</tr>
-<tr>
-<td>field / ISO date string</td>
-<td>{"2026-01-15T15:00:00Z":1}</td>
-<td>Error — Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?</td>
-</tr>
-<tr>
-<td>input / null</td>
-<td>Error — $setField requires document input and string field.</td>
-<td>null</td>
-</tr>
-<tr>
-<td>input / missing</td>
-<td>Error — $setField requires document input and string field.</td>
-<td>null</td>
-</tr>
-<tr>
-<td>value / missing</td>
-<td>{"a":null}</td>
-<td>{}</td>
-</tr>
-</tbody>
-</table>
-</details>
+<p><strong>0 actionable differences; 0 intentionally ignored differences.</strong> Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.</p>
+<p>19 rejected cases also match the recorded MongoDB error code and message after removing its execution-context prefix.</p>
+<p>No actionable differences were observed in the compared cases.</p>
 <p><a href="../../../downloads/operator-parity/setField.json">Download full comparison evidence</a>.</p>
 <!-- END MONGO PARITY -->
 

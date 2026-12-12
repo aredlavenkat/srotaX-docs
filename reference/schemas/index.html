@@ -903,6 +903,19 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Schema format
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="./" class="md-nav__link md-nav__link--active">
         
   
@@ -914,6 +927,43 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#numeric-formats-backendapi" class="md-nav__link">
+    <span class="md-ellipsis">
+      Numeric formats (backend/API)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#missing-and-null" class="md-nav__link">
+    <span class="md-ellipsis">
+      Missing and null
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -6798,6 +6848,32 @@
     
   
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#numeric-formats-backendapi" class="md-nav__link">
+    <span class="md-ellipsis">
+      Numeric formats (backend/API)
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#missing-and-null" class="md-nav__link">
+    <span class="md-ellipsis">
+      Missing and null
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
 </nav>
                   </div>
                 </div>
@@ -6841,8 +6917,8 @@
 <td><code>type: object</code>, <code>properties</code>, optional <code>required</code> array</td>
 </tr>
 <tr>
-<td>Scalar</td>
-<td><code>string</code>, <code>number</code>, <code>boolean</code></td>
+<td>Scalar (backend/API)</td>
+<td><code>string</code>, <code>integer</code>, <code>number</code>, <code>boolean</code></td>
 </tr>
 <tr>
 <td>Date/time</td>
@@ -6863,9 +6939,68 @@
 </tbody>
 </table>
 <p>Stored refs use model UUIDs, not names. OpenAPI import/export converts readable external component names at the boundary. <code>$ref</code> objects cannot add sibling custom fields. Examples must match scalar types.</p>
-<p>Unsupported keywords are rejected, including unrestricted <code>oneOf</code>, <code>allOf</code>, <code>anyOf</code>, <code>enum</code>, validation constraints such as <code>minimum</code>, and arbitrary <code>additionalProperties</code>. Use a decision or validation step for business constraints supported by the editor. <code>integer</code> is not a separate accepted scalar type here; use <code>number</code>.</p>
+<p>Unsupported keywords are rejected, including unrestricted <code>oneOf</code>, <code>allOf</code>, <code>anyOf</code>, <code>enum</code>, validation constraints such as <code>minimum</code>, and arbitrary <code>additionalProperties</code>. Use a decision or validation step for business constraints supported by the editor.</p>
 <p>Property names must match <code>[A-Za-z_][A-Za-z0-9_]*</code>. The current parser enforces a 64-field limit and nesting checks; model resolution also checks expanded references and cycles. Do not use recursive schemas.</p>
 <p>This page is derived from <code>srotax-core/SchemaContracts.java</code> and model resolution, not a claim of full OpenAPI conformance.</p>
+<h2 id="numeric-formats-backendapi">Numeric formats (backend/API)</h2>
+<p>The backend model and Data Contract implementation supports these mappings as of the tested 2026-12-12 snapshot:</p>
+<table>
+<thead>
+<tr>
+<th>Schema type</th>
+<th>Format</th>
+<th>Java input</th>
+<th>BSON transport</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>integer</code></td>
+<td><code>int32</code></td>
+<td><code>Integer</code></td>
+<td>Int32</td>
+</tr>
+<tr>
+<td><code>integer</code></td>
+<td><code>int64</code> (also the integer default)</td>
+<td><code>Long</code></td>
+<td>Int64</td>
+</tr>
+<tr>
+<td><code>number</code></td>
+<td><code>double</code> (also the number default)</td>
+<td><code>Double</code></td>
+<td>Double</td>
+</tr>
+<tr>
+<td><code>number</code></td>
+<td><code>float</code></td>
+<td><code>Float</code></td>
+<td>Double; BSON has no float32 type</td>
+</tr>
+<tr>
+<td><code>number</code></td>
+<td><code>decimal128</code></td>
+<td>Finite <code>BigDecimal</code>, validated for Decimal128</td>
+<td>Decimal128</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"quantity"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"integer"</span><span class="p">,</span><span class="w"> </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"int32"</span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"totalCount"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"integer"</span><span class="p">,</span><span class="w"> </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"int64"</span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"measurement"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"number"</span><span class="p">,</span><span class="w"> </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"double"</span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"price"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"number"</span><span class="p">,</span><span class="w"> </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"decimal128"</span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>decimal128</code> is a format supported by this backend; do not assume every OpenAPI tool supports it. <code>decimal64</code> and unsupported numeric formats are rejected. Integer fractions and out-of-range values are rejected. Decimal128 input must be exactly representable within its precision and range; input validation does not silently round an inexact value. Full Decimal128 special-value behavior is not yet supported.</p>
+<p>Plain JSON fractions without a decimal128 field contract become doubles. Numeric normalization applies at preview, runtime and child-flow boundaries. Operator result types depend on operator rules as well as input types.</p>
+<p><strong>Studio limitation:</strong> the current Studio schema parser still accepts <code>format</code> only for string <code>date-time</code> and does not accept <code>integer</code>. The numeric schema above documents backend/API support; it cannot yet be imported or edited through that Studio parser. Existing Studio <code>number</code> fields use the default double behavior.</p>
+<h2 id="missing-and-null">Missing and null</h2>
+<p>An absent field is distinct from a field explicitly set to null. Missing computed output fields are omitted; explicit null remains in the result. Missing array elements serialize as null. Required input fields still reject null. A schema <code>example</code> is not a runtime default and does not populate missing inputs.</p>
 
 
 

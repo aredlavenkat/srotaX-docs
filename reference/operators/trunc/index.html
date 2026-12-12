@@ -7092,37 +7092,37 @@
 <tr>
 <td>numeric string</td>
 <td>"12"</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 51081 — $trunc only supports numeric types, not string</td>
 </tr>
 <tr>
 <td>text</td>
 <td>"hello"</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 51081 — $trunc only supports numeric types, not string</td>
 </tr>
 <tr>
 <td>boolean</td>
 <td>true</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 51081 — $trunc only supports numeric types, not bool</td>
 </tr>
 <tr>
 <td>typed date</td>
 <td>{"$date":"2026-01-15T15:00:00Z"}</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 51081 — $trunc only supports numeric types, not date</td>
 </tr>
 <tr>
 <td>empty array</td>
 <td>[]</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 51081 — $trunc only supports numeric types, not array</td>
 </tr>
 <tr>
 <td>numeric array</td>
 <td>[1,2,3]</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 51081 — $trunc only supports numeric types, not array</td>
 </tr>
 <tr>
 <td>object</td>
 <td>{"x":1}</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 51081 — $trunc only supports numeric types, not object</td>
 </tr>
 </tbody>
 </table>
@@ -7137,11 +7137,11 @@
 <tbody>
 <tr>
 <td>{"$trunc":[]}</td>
-<td>Error — $trunc requires [number, place?]</td>
+<td>Error 28667 — Expression $trunc takes at least 1 arguments, and at most 2, but 0 were passed in.</td>
 </tr>
 <tr>
 <td>{"$trunc":{"unexpected":1}}</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 51081 — $trunc only supports numeric types, not object</td>
 </tr>
 </tbody>
 </table>
@@ -7200,72 +7200,72 @@
 <tr>
 <td>numeric string</td>
 <td>"12"</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 51081 — $trunc only supports numeric types, not string</td>
 </tr>
 <tr>
 <td>text</td>
 <td>"hello"</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 51081 — $trunc only supports numeric types, not string</td>
 </tr>
 <tr>
 <td>empty string</td>
 <td>""</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 51081 — $trunc only supports numeric types, not string</td>
 </tr>
 <tr>
 <td>boolean</td>
 <td>true</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 51081 — $trunc only supports numeric types, not bool</td>
 </tr>
 <tr>
 <td>false</td>
 <td>false</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 51081 — $trunc only supports numeric types, not bool</td>
 </tr>
 <tr>
 <td>typed date</td>
 <td>{"$date":"2026-01-15T15:00:00Z"}</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 51081 — $trunc only supports numeric types, not date</td>
 </tr>
 <tr>
 <td>decimal128</td>
 <td>{"$numberDecimal":"1.25"}</td>
-<td>1.2 (double)</td>
+<td>1.2 (decimal128)</td>
 </tr>
 <tr>
 <td>empty array</td>
 <td>[]</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 51081 — $trunc only supports numeric types, not array</td>
 </tr>
 <tr>
 <td>numeric array</td>
 <td>[1,2,3]</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 51081 — $trunc only supports numeric types, not array</td>
 </tr>
 <tr>
 <td>mixed array</td>
 <td>[1,null,"x",3]</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 51081 — $trunc only supports numeric types, not array</td>
 </tr>
 <tr>
 <td>nested array</td>
 <td>[[1,2],[3]]</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 51081 — $trunc only supports numeric types, not array</td>
 </tr>
 <tr>
 <td>empty object</td>
 <td>{}</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 51081 — $trunc only supports numeric types, not object</td>
 </tr>
 <tr>
 <td>object</td>
 <td>{"x":1}</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 51081 — $trunc only supports numeric types, not object</td>
 </tr>
 <tr>
 <td>ISO date string</td>
 <td>"2026-01-15T15:00:00Z"</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 51081 — $trunc only supports numeric types, not string</td>
 </tr>
 </tbody>
 </table>
@@ -7302,107 +7302,92 @@
 <tr>
 <td>decimal</td>
 <td>2.5</td>
-<td>Error — Precision must be integral</td>
+<td>Error 51082 — precision argument to  $trunc must be a integral value</td>
 </tr>
 <tr>
 <td>numeric string</td>
 <td>"12"</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 16004 — can't convert from BSON type string to long</td>
 </tr>
 <tr>
 <td>text</td>
 <td>"hello"</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 16004 — can't convert from BSON type string to long</td>
 </tr>
 <tr>
 <td>empty string</td>
 <td>""</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 16004 — can't convert from BSON type string to long</td>
 </tr>
 <tr>
 <td>boolean</td>
 <td>true</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 16004 — can't convert from BSON type bool to long</td>
 </tr>
 <tr>
 <td>false</td>
 <td>false</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 16004 — can't convert from BSON type bool to long</td>
 </tr>
 <tr>
 <td>typed date</td>
 <td>{"$date":"2026-01-15T15:00:00Z"}</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 16004 — can't convert from BSON type date to long</td>
 </tr>
 <tr>
 <td>decimal128</td>
 <td>{"$numberDecimal":"1.25"}</td>
-<td>Error — Precision must be integral</td>
+<td>Error 51082 — precision argument to  $trunc must be a integral value</td>
 </tr>
 <tr>
 <td>empty array</td>
 <td>[]</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 16004 — can't convert from BSON type array to long</td>
 </tr>
 <tr>
 <td>numeric array</td>
 <td>[1,2,3]</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 16004 — can't convert from BSON type array to long</td>
 </tr>
 <tr>
 <td>mixed array</td>
 <td>[1,null,"x",3]</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 16004 — can't convert from BSON type array to long</td>
 </tr>
 <tr>
 <td>nested array</td>
 <td>[[1,2],[3]]</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 16004 — can't convert from BSON type array to long</td>
 </tr>
 <tr>
 <td>empty object</td>
 <td>{}</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 16004 — can't convert from BSON type object to long</td>
 </tr>
 <tr>
 <td>object</td>
 <td>{"x":1}</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 16004 — can't convert from BSON type object to long</td>
 </tr>
 <tr>
 <td>ISO date string</td>
 <td>"2026-01-15T15:00:00Z"</td>
-<td>Error — Number and integer precision required</td>
+<td>Error 16004 — can't convert from BSON type string to long</td>
 </tr>
 </tbody>
 </table>
 </details>
 <h2 id="verification">Verification</h2>
+<p>Engine evidence: <strong>2026-12-12</strong>, Core <strong>0.1.7-SNAPSHOT</strong>. This is tested source behavior, not confirmation of deployment.</p>
 <p>This page records <strong>41 executed cases</strong>. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.</p>
-<p><a href="../../../downloads/operator-behavior/trunc.json">Download exact expressions, inputs and SrotaX results</a>. Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.</p>
+<p><a href="../../../downloads/operator-behavior/trunc.json">Download exact expressions, inputs and SrotaX results</a>. Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.</p>
 <!-- BEGIN MONGO PARITY -->
 <h2 id="mongodb-differences">MongoDB differences</h2>
-<p>Compared with <strong>MongoDB 9.0.4</strong>: <strong>10 exact BSON matches</strong>, <strong>30 both rejected</strong>, <strong>1 value/type/acceptance differences</strong>, <strong>0 object-field-order differences</strong>.</p>
+<p>Compared with recorded <strong>MongoDB 9.0.4</strong> results from <strong>2026-10-25</strong>: <strong>11 exact BSON matches</strong>, <strong>30 both rejected</strong>, <strong>0 value/type/acceptance differences</strong>, <strong>0 object-field-order differences</strong>.</p>
 <p>“Exact” includes numeric BSON types and object key order. A value of <code>3</code> as int32 differs from <code>3.0</code> as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.</p>
-<details>
-<summary>Show observed differences</summary>
-<table>
-<thead>
-<tr>
-<th>Tested case</th>
-<th>SrotaX</th>
-<th>MongoDB</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>number[0] / decimal128</td>
-<td>1.2 (double)</td>
-<td>1.2 (decimal128)</td>
-</tr>
-</tbody>
-</table>
-</details>
+<p><strong>0 actionable differences; 0 intentionally ignored differences.</strong> Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.</p>
+<p>30 rejected cases also match the recorded MongoDB error code and message after removing its execution-context prefix.</p>
+<p>No actionable differences were observed in the compared cases.</p>
 <p><a href="../../../downloads/operator-parity/trunc.json">Download full comparison evidence</a>.</p>
 <!-- END MONGO PARITY -->
 

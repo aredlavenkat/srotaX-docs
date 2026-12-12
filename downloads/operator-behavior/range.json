@@ -12,8 +12,8 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [{\"$numberLong\": \"0\"}, {\"$numberLong\": \"1\"}, {\"$numberLong\": \"2\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"0\"}, {\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     }
   },
   {
@@ -31,8 +31,9 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: null"
     }
   },
   {
@@ -48,8 +49,9 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: missing"
     }
   },
   {
@@ -67,8 +69,8 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberLong\": \"0\"}, {\"$numberLong\": \"1\"}, {\"$numberLong\": \"2\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"0\"}, {\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     }
   },
   {
@@ -86,8 +88,8 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberLong\": \"-2\"}, {\"$numberLong\": \"-1\"}, {\"$numberLong\": \"0\"}, {\"$numberLong\": \"1\"}, {\"$numberLong\": \"2\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"-2\"}, {\"$numberInt\": \"-1\"}, {\"$numberInt\": \"0\"}, {\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     }
   },
   {
@@ -105,8 +107,9 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberDouble\": \"2.5\"}]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 34444,
+      "message": "$range requires a starting value that can be represented as a 32-bit integer, found value: 2.5"
     }
   },
   {
@@ -124,8 +127,9 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: string"
     }
   },
   {
@@ -143,8 +147,9 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: string"
     }
   },
   {
@@ -162,8 +167,9 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: string"
     }
   },
   {
@@ -181,8 +187,9 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: bool"
     }
   },
   {
@@ -200,8 +207,9 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: bool"
     }
   },
   {
@@ -221,8 +229,9 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: date"
     }
   },
   {
@@ -242,8 +251,9 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberDouble\": \"1.25\"}, {\"$numberDouble\": \"2.25\"}]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 34444,
+      "message": "$range requires a starting value that can be represented as a 32-bit integer, found value: 1.25"
     }
   },
   {
@@ -261,8 +271,9 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: array"
     }
   },
   {
@@ -284,8 +295,9 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: array"
     }
   },
   {
@@ -308,8 +320,9 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: array"
     }
   },
   {
@@ -335,8 +348,9 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: array"
     }
   },
   {
@@ -354,8 +368,9 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: object"
     }
   },
   {
@@ -375,8 +390,9 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: object"
     }
   },
   {
@@ -394,8 +410,9 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range start argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34443,
+      "message": "$range requires a numeric starting value, found value of type: string"
     }
   },
   {
@@ -413,8 +430,9 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: null"
     }
   },
   {
@@ -430,8 +448,9 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: missing"
     }
   },
   {
@@ -449,8 +468,8 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": []}"
     }
   },
   {
@@ -468,8 +487,8 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": []}"
     }
   },
   {
@@ -487,8 +506,9 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberDouble\": \"0.0\"}, {\"$numberDouble\": \"1.0\"}, {\"$numberDouble\": \"2.0\"}]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 34446,
+      "message": "$range requires an ending value that can be represented as a 32-bit integer, found value: 2.5"
     }
   },
   {
@@ -506,8 +526,9 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: string"
     }
   },
   {
@@ -525,8 +546,9 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: string"
     }
   },
   {
@@ -544,8 +566,9 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: string"
     }
   },
   {
@@ -563,8 +586,9 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: bool"
     }
   },
   {
@@ -582,8 +606,9 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: bool"
     }
   },
   {
@@ -603,8 +628,9 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: date"
     }
   },
   {
@@ -624,8 +650,9 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberDouble\": \"0.0\"}, {\"$numberDouble\": \"1.0\"}]}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 34446,
+      "message": "$range requires an ending value that can be represented as a 32-bit integer, found value: 1.25"
     }
   },
   {
@@ -643,8 +670,9 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: array"
     }
   },
   {
@@ -666,8 +694,9 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: array"
     }
   },
   {
@@ -690,8 +719,9 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: array"
     }
   },
   {
@@ -717,8 +747,9 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: array"
     }
   },
   {
@@ -736,8 +767,9 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: object"
     }
   },
   {
@@ -757,8 +789,9 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: object"
     }
   },
   {
@@ -776,8 +809,9 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range end argument must resolve to a numeric value"
+      "error": "MongoExpressionException",
+      "code": 34445,
+      "message": "$range requires a numeric ending value, found value of type: string"
     }
   },
   {
@@ -790,8 +824,9 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range expects [start, end, step?]"
+      "error": "MongoExpressionException",
+      "code": 28667,
+      "message": "Expression $range takes at least 2 arguments, and at most 3, but 0 were passed in."
     }
   },
   {
@@ -806,8 +841,9 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$range expects [start, end, step?]"
+      "error": "MongoExpressionException",
+      "code": 28667,
+      "message": "Expression $range takes at least 2 arguments, and at most 3, but 1 were passed in."
     }
   }
 ]

@@ -1,0 +1,76 @@
+{
+  "reference": "Recorded MongoDB 9.0.4, 2026-10-25; current Core run 2026-12-12",
+  "policy": "Ignore object field order, set-result ordering, decimal scale alone, and at most four ULPs of finite double variation. Also ignore the explicitly accepted constant-division-in-unused-branch $cond case mongodb-9-boundary-cases.json:14, preserving Java short-circuit behavior. Exclude $tsSecond/$tsIncrement mismatches as OUT_OF_SCOPE: BSON timestamp operators are outside supported business-pipeline scope. Retain other numeric types, presence and acceptance differences. Both rejected is equivalent for broad counts; inspect errorParity separately.",
+  "rawBefore": 39,
+  "rawAfter": 35,
+  "actionableBefore": 5,
+  "actionableAfter": 1,
+  "newlyMatching": 4,
+  "regressions": [],
+  "changedCases": [
+    {
+      "id": "$function args: empty array",
+      "operator": "$function",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$function 'args' must be an array"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberDouble\": \"NaN\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberDouble\": \"NaN\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$function args: numeric array",
+      "operator": "$function",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$function 'args' must be an array"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberDouble\": \"2.0\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberDouble\": \"2.0\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$function args: mixed array",
+      "operator": "$function",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$function 'args' must be an array"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberDouble\": \"2.0\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberDouble\": \"2.0\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$function args: nested array",
+      "operator": "$function",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$function 'args' must be an array"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"1,21\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"1,21\"}",
+        "present": true
+      }
+    }
+  ]
+}

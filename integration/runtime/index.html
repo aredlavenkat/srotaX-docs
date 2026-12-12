@@ -789,6 +789,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#operator-failures" class="md-nav__link">
+    <span class="md-ellipsis">
+      Operator failures
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -6872,6 +6881,15 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#operator-failures" class="md-nav__link">
+    <span class="md-ellipsis">
+      Operator failures
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -6923,6 +6941,10 @@ Content-Type: application/json
 <p>These cases are verified by the documentation walkthrough. Other limits and error details are deployment-specific; do not treat this table as an exhaustive HTTP error schema.</p>
 <p>The runtime OpenAPI document currently describes a generic response object. Applications should not assume an undocumented exhaustive generated error model. The source snapshot is <code>reference/runtime-openapi.json</code> in the documentation repository.</p>
 <p><a href="../../downloads/runtime-openapi.json">Download the runtime OpenAPI snapshot</a>.</p>
+<h2 id="operator-failures">Operator failures</h2>
+<p>In the tested 2026-12-12 backend snapshot, a typed expression error fails the pipeline. Runtime returns <strong>HTTP 422</strong> with <code>success: false</code>, and execution history records a failed run. The public <code>errors</code> entries preserve the operator code as a <strong>string</strong> and its message. For example, an invalid <code>$slice</code> first operand produces an entry with code <code>"28724"</code>; the message identifies the invalid operand type.</p>
+<p>These typed errors survive worker transport. Preview reports the failure with <strong>HTTP 200 and <code>success: false</code></strong>, including the failure trace, so always inspect the success flag. Messages preserve the tested MongoDB operator text, without MongoDB's namespace/execution-context prefix. Unexpected internal exceptions remain sanitized; this is not a promise that every failure has a MongoDB code.</p>
+<p>Numeric inputs follow the <a href="../../reference/schemas/#numeric-formats-backendapi">model field formats</a>. The new numeric formats are backend/API capabilities; the current Studio schema parser does not yet expose them. See <a href="../../reference/operator-parity/">the parity evidence</a> for tested operators and remaining limitations.</p>
 
 
 

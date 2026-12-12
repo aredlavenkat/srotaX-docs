@@ -7128,6 +7128,7 @@
 <li>Only fields explicitly added by the specification appear in the output. <code>_id</code> is not included automatically.</li>
 <li>A zero entry is skipped; an exclusion-only projection returns an empty object rather than all other fields. Use <code>$unset</code> to remove fields while retaining the rest.</li>
 <li>The handler recognizes numeric 0/1 flags. Boolean values are computed values, not inclusion/exclusion flags.</li>
+<li>Missing field results are omitted; explicit null values remain present. Numeric expressions preserve their operator result types.</li>
 </ul>
 <h3 id="empty-input-and-invalid-specification">Empty input and invalid specification</h3>
 <p>These cases use the basic form above unless the specification is explicitly replaced.</p>
@@ -7180,7 +7181,7 @@
 <div class="highlight"><pre><span></span><code><span class="p">[</span>
 <span class="w">  </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Pen"</span><span class="p">,</span>
-<span class="w">    </span><span class="nt">"total"</span><span class="p">:</span><span class="w"> </span><span class="mf">10.0</span>
+<span class="w">    </span><span class="nt">"total"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">]</span>
 </code></pre></div></p>
@@ -7224,9 +7225,7 @@
 </code></pre></div></p>
 <p>Result:
 <div class="highlight"><pre><span></span><code><span class="p">[</span>
-<span class="w">  </span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"unknown"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span>
-<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="p">{}</span>
 <span class="p">]</span>
 </code></pre></div></p>
 <h2 id="verification">Verification</h2>

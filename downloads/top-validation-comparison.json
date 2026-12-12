@@ -1,0 +1,198 @@
+{
+  "reference": "Recorded MongoDB 9.0.4 results from 2026-10-25; current Core run 2026-12-12",
+  "policy": "Ignore object field order, set-result ordering, decimal scale alone, and at most four ULPs of finite double variation. Retain numeric types and presence. Both rejected is equivalent for broad counts; inspect errorParity separately.",
+  "rawBefore": 74,
+  "rawAfter": 63,
+  "actionableBefore": 49,
+  "actionableAfter": 38,
+  "newlyMatching": 11,
+  "regressions": [],
+  "changedCases": [
+    {
+      "id": "$ifNull unknown option",
+      "operator": "$ifNull",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "code": 1257300,
+        "error": "MongoExpressionException",
+        "message": "$ifNull needs at least two arguments, had: 1"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $ifNull needs at least two arguments, had: 1",
+        "code": 1257300,
+        "error": "Location1257300"
+      }
+    },
+    {
+      "id": "$reverseArray empty arguments",
+      "operator": "$reverseArray",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": []}"
+      },
+      "after": {
+        "code": 16020,
+        "error": "MongoExpressionException",
+        "message": "Expression $reverseArray takes exactly 1 arguments. 0 were passed in."
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: Expression $reverseArray takes exactly 1 arguments. 0 were passed in.",
+        "code": 16020,
+        "error": "Location16020"
+      }
+    },
+    {
+      "id": "$zip inputs: nested array",
+      "operator": "$zip",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"3\"}]]}"
+      },
+      "after": {
+        "code": 34461,
+        "error": "MongoExpressionException",
+        "message": "inputs must be an array of expressions, found string"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: inputs must be an array of expressions, found string",
+        "code": 34461,
+        "error": "Location34461"
+      }
+    },
+    {
+      "id": "$toBool empty arguments",
+      "operator": "$toBool",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": true}"
+      },
+      "after": {
+        "code": 50723,
+        "error": "MongoExpressionException",
+        "message": "$toBool requires a single argument, got 0"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $toBool requires a single argument, got 0",
+        "code": 50723,
+        "error": "Location50723"
+      }
+    },
+    {
+      "id": "$arrayToObject empty arguments",
+      "operator": "$arrayToObject",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {}}"
+      },
+      "after": {
+        "code": 16020,
+        "error": "MongoExpressionException",
+        "message": "Expression $arrayToObject takes exactly 1 arguments. 0 were passed in."
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: Expression $arrayToObject takes exactly 1 arguments. 0 were passed in.",
+        "code": 16020,
+        "error": "Location16020"
+      }
+    },
+    {
+      "id": "$topN input: null",
+      "operator": "$topN",
+      "before": {
+        "message": "$firstN input must be an array",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$topN input: missing",
+      "operator": "$topN",
+      "before": {
+        "message": "$firstN input must be an array",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$topN n: null",
+      "operator": "$topN",
+      "before": {
+        "message": "$firstN n must be a positive 64-bit integer",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$topN n: missing",
+      "operator": "$topN",
+      "before": {
+        "message": "$firstN n must be a positive 64-bit integer",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$topN n: zero",
+      "operator": "$topN",
+      "before": {
+        "message": "$firstN n must be a positive 64-bit integer",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "bson": "{\"v\": []}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": []}",
+        "present": true
+      }
+    },
+    {
+      "id": "$topN omit sortBy",
+      "operator": "$topN",
+      "before": {
+        "message": "$topN requires input, sortBy and n",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
+        "present": true
+      }
+    }
+  ]
+}

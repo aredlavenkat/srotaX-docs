@@ -1,0 +1,428 @@
+{
+  "reference": "Recorded MongoDB 9.0.4 from 2026-10-25; not a fresh server run",
+  "policy": "Ignore object field order, set-result ordering, decimal scale alone, and at most four ULPs of finite double variation. Retain numeric types and presence. Both rejected is equivalent for broad counts; inspect errorParity separately.",
+  "rawBefore": 97,
+  "rawAfter": 74,
+  "actionableBefore": 72,
+  "actionableAfter": 49,
+  "newlyMatching": [
+    "$toString input: empty array",
+    "$toString input: numeric array",
+    "$toString input: mixed array",
+    "$toString input: nested array",
+    "$toString input: empty object",
+    "$toString input: object",
+    "$toString unknown option",
+    "$toDate input: zero",
+    "$toDate input: negative",
+    "$convert to: decimal",
+    "$convert to: decimal128",
+    "$setField field: numeric string",
+    "$setField field: text",
+    "$setField field: empty string",
+    "$setField field: ISO date string",
+    "$unsetField field: numeric string",
+    "$unsetField field: text",
+    "$unsetField field: empty string",
+    "$unsetField field: ISO date string",
+    "$unsetField input: null",
+    "$unsetField input: missing",
+    "mongodb-9-boundary-cases.json:15",
+    "mongodb-9-boundary-cases.json:16"
+  ],
+  "regressions": [],
+  "changedCases": [
+    {
+      "id": "$toString input: empty array",
+      "operator": "$toString",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$convert failed for target string"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"[]\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"[]\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$toString input: numeric array",
+      "operator": "$toString",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$convert failed for target string"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"[1,2,3]\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"[1,2,3]\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$toString input: mixed array",
+      "operator": "$toString",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$convert failed for target string"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"[1,null,\\\"x\\\",3]\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"[1,null,\\\"x\\\",3]\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$toString input: nested array",
+      "operator": "$toString",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$convert failed for target string"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"[[1,2],[3]]\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"[[1,2],[3]]\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$toString input: empty object",
+      "operator": "$toString",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$convert failed for target string"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"{}\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"{}\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$toString input: object",
+      "operator": "$toString",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$convert failed for target string"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"{\\\"x\\\":1}\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"{\\\"x\\\":1}\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$toString unknown option",
+      "operator": "$toString",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$convert failed for target string"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": \"{\\\"unexpected\\\":1}\"}"
+      },
+      "mongo": {
+        "bson": "{\"v\": \"{\\\"unexpected\\\":1}\"}",
+        "present": true
+      }
+    },
+    {
+      "id": "$toDate input: zero",
+      "operator": "$toDate",
+      "before": {
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"0\"}}}",
+        "present": true
+      },
+      "after": {
+        "message": "Unsupported conversion from int to date in $convert with no onError value",
+        "error": "MongoExpressionException",
+        "code": 241
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from int to date in $convert with no onError value",
+        "code": 241,
+        "error": "ConversionFailure"
+      }
+    },
+    {
+      "id": "$toDate input: negative",
+      "operator": "$toDate",
+      "before": {
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"-2\"}}}",
+        "present": true
+      },
+      "after": {
+        "message": "Unsupported conversion from int to date in $convert with no onError value",
+        "error": "MongoExpressionException",
+        "code": 241
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from int to date in $convert with no onError value",
+        "code": 241,
+        "error": "ConversionFailure"
+      }
+    },
+    {
+      "id": "$convert to: decimal",
+      "operator": "$convert",
+      "before": {
+        "bson": "{\"v\": \"12\"}",
+        "present": true
+      },
+      "after": {
+        "message": "In $convert, numeric 'to' argument is not an integer",
+        "error": "MongoExpressionException",
+        "code": 9
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: In $convert, numeric 'to' argument is not an integer",
+        "code": 9,
+        "error": "FailedToParse"
+      }
+    },
+    {
+      "id": "$convert to: decimal128",
+      "operator": "$convert",
+      "before": {
+        "bson": "{\"v\": {\"$numberDouble\": \"12.0\"}}",
+        "present": true
+      },
+      "after": {
+        "message": "In $convert, numeric 'to' argument is not an integer",
+        "error": "MongoExpressionException",
+        "code": 9
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: In $convert, numeric 'to' argument is not an integer",
+        "code": 9,
+        "error": "FailedToParse"
+      }
+    },
+    {
+      "id": "$setField field: numeric string",
+      "operator": "$setField",
+      "before": {
+        "bson": "{\"v\": {\"12\": {\"$numberInt\": \"1\"}}}",
+        "present": true
+      },
+      "after": {
+        "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
+        "error": "MongoExpressionException",
+        "code": 4161108
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
+        "code": 4161108,
+        "error": "Location4161108"
+      }
+    },
+    {
+      "id": "$setField field: text",
+      "operator": "$setField",
+      "before": {
+        "bson": "{\"v\": {\"hello\": {\"$numberInt\": \"1\"}}}",
+        "present": true
+      },
+      "after": {
+        "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
+        "error": "MongoExpressionException",
+        "code": 4161108
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
+        "code": 4161108,
+        "error": "Location4161108"
+      }
+    },
+    {
+      "id": "$setField field: empty string",
+      "operator": "$setField",
+      "before": {
+        "bson": "{\"v\": {\"\": {\"$numberInt\": \"1\"}}}",
+        "present": true
+      },
+      "after": {
+        "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
+        "error": "MongoExpressionException",
+        "code": 4161108
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
+        "code": 4161108,
+        "error": "Location4161108"
+      }
+    },
+    {
+      "id": "$setField field: ISO date string",
+      "operator": "$setField",
+      "before": {
+        "bson": "{\"v\": {\"2026-01-15T15:00:00Z\": {\"$numberInt\": \"1\"}}}",
+        "present": true
+      },
+      "after": {
+        "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
+        "error": "MongoExpressionException",
+        "code": 4161108
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
+        "code": 4161108,
+        "error": "Location4161108"
+      }
+    },
+    {
+      "id": "$unsetField field: numeric string",
+      "operator": "$unsetField",
+      "before": {
+        "bson": "{\"v\": {\"a\": {\"$numberInt\": \"1\"}, \"b\": {\"$numberInt\": \"2\"}}}",
+        "present": true
+      },
+      "after": {
+        "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
+        "error": "MongoExpressionException",
+        "code": 4161108
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
+        "code": 4161108,
+        "error": "Location4161108"
+      }
+    },
+    {
+      "id": "$unsetField field: text",
+      "operator": "$unsetField",
+      "before": {
+        "bson": "{\"v\": {\"a\": {\"$numberInt\": \"1\"}, \"b\": {\"$numberInt\": \"2\"}}}",
+        "present": true
+      },
+      "after": {
+        "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
+        "error": "MongoExpressionException",
+        "code": 4161108
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
+        "code": 4161108,
+        "error": "Location4161108"
+      }
+    },
+    {
+      "id": "$unsetField field: empty string",
+      "operator": "$unsetField",
+      "before": {
+        "bson": "{\"v\": {\"a\": {\"$numberInt\": \"1\"}, \"b\": {\"$numberInt\": \"2\"}}}",
+        "present": true
+      },
+      "after": {
+        "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
+        "error": "MongoExpressionException",
+        "code": 4161108
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
+        "code": 4161108,
+        "error": "Location4161108"
+      }
+    },
+    {
+      "id": "$unsetField field: ISO date string",
+      "operator": "$unsetField",
+      "before": {
+        "bson": "{\"v\": {\"a\": {\"$numberInt\": \"1\"}, \"b\": {\"$numberInt\": \"2\"}}}",
+        "present": true
+      },
+      "after": {
+        "message": "'$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
+        "error": "MongoExpressionException",
+        "code": 4161108
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: '$CURRENT.probe' is a field path reference which is not allowed in this context. Did you mean {$literal: '$CURRENT.probe'}?",
+        "code": 4161108,
+        "error": "Location4161108"
+      }
+    },
+    {
+      "id": "$unsetField input: null",
+      "operator": "$unsetField",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$unsetField requires document input and string field."
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$unsetField input: missing",
+      "operator": "$unsetField",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$unsetField requires document input and string field."
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "mongodb-9-boundary-cases.json:15",
+      "operator": "$convert",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$convert failed for target {type=binData, subtype=0}"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$binary\": {\"base64\": \"DAAAABBhAAEAAAAA\", \"subType\": \"00\"}}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$binary\": {\"base64\": \"DAAAABBhAAEAAAAA\", \"subType\": \"00\"}}}",
+        "present": true
+      }
+    },
+    {
+      "id": "mongodb-9-boundary-cases.json:16",
+      "operator": "$convert",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$convert failed for target int"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"255\"}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"255\"}}",
+        "present": true
+      }
+    }
+  ]
+}

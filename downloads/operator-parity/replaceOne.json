@@ -13,14 +13,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": \"xba\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"xba\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"xba\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$replaceOne input: null",
@@ -38,14 +39,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$replaceOne input: missing",
@@ -61,14 +63,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$replaceOne input: zero",
@@ -86,15 +89,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'input' be a string, found: 0",
       "code": 10503904,
       "error": "Location10503904"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne input: negative",
@@ -112,15 +117,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'input' be a string, found: -2",
       "code": 10503904,
       "error": "Location10503904"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne input: decimal",
@@ -138,15 +145,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Double cannot be cast to class java.lang.String (java.lang.Double and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.lang.Double cannot be cast to class java.lang.String (java.lang.Double and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'input' be a string, found: 2.5",
       "code": 10503904,
       "error": "Location10503904"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne input: numeric string",
@@ -164,14 +173,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": \"12\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"12\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"12\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$replaceOne input: text",
@@ -189,14 +199,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": \"hello\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"hello\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"hello\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$replaceOne input: empty string",
@@ -214,14 +225,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": \"\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$replaceOne input: boolean",
@@ -239,15 +251,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'input' be a string, found: true",
       "code": 10503904,
       "error": "Location10503904"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne input: false",
@@ -265,15 +279,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'input' be a string, found: false",
       "code": 10503904,
       "error": "Location10503904"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne input: typed date",
@@ -293,15 +309,17 @@
       }
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.Date cannot be cast to class java.lang.String (java.util.Date and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.util.Date cannot be cast to class java.lang.String (java.util.Date and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'input' be a string, found: 2026-01-15T15:00:00.000Z",
       "code": 10503904,
       "error": "Location10503904"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne input: decimal128",
@@ -321,15 +339,17 @@
       }
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class org.bson.types.Decimal128 cannot be cast to class java.lang.String (org.bson.types.Decimal128 is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')"
+      "message": "class org.bson.types.Decimal128 cannot be cast to class java.lang.String (org.bson.types.Decimal128 is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'input' be a string, found: 1.25",
       "code": 10503904,
       "error": "Location10503904"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne input: empty array",
@@ -347,15 +367,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'input' be a string, found: []",
       "code": 10503904,
       "error": "Location10503904"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne input: numeric array",
@@ -377,15 +399,17 @@
       ]
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'input' be a string, found: [1, 2, 3]",
       "code": 10503904,
       "error": "Location10503904"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne input: mixed array",
@@ -408,15 +432,17 @@
       ]
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'input' be a string, found: [1, null, \"x\", 3]",
       "code": 10503904,
       "error": "Location10503904"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne input: nested array",
@@ -442,15 +468,17 @@
       ]
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'input' be a string, found: [[1, 2], [3]]",
       "code": 10503904,
       "error": "Location10503904"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne input: empty object",
@@ -468,15 +496,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')"
+      "message": "class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'input' be a string, found: {}",
       "code": 10503904,
       "error": "Location10503904"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne input: object",
@@ -496,15 +526,17 @@
       }
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')"
+      "message": "class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'input' be a string, found: {x: 1}",
       "code": 10503904,
       "error": "Location10503904"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne input: ISO date string",
@@ -522,14 +554,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": \"2026-01-15T15:00:00Z\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2026-01-15T15:00:00Z\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2026-01-15T15:00:00Z\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$replaceOne find: null",
@@ -547,14 +580,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$replaceOne find: missing",
@@ -570,14 +604,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$replaceOne find: zero",
@@ -595,15 +630,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'find' be a string or regular expression, found: 0",
       "code": 10503903,
       "error": "Location10503903"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne find: negative",
@@ -621,15 +658,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'find' be a string or regular expression, found: -2",
       "code": 10503903,
       "error": "Location10503903"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne find: decimal",
@@ -647,15 +686,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Double cannot be cast to class java.lang.String (java.lang.Double and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.lang.Double cannot be cast to class java.lang.String (java.lang.Double and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'find' be a string or regular expression, found: 2.5",
       "code": 10503903,
       "error": "Location10503903"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne find: numeric string",
@@ -673,14 +714,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": \"aba\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"aba\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"aba\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$replaceOne find: text",
@@ -698,14 +740,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": \"aba\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"aba\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"aba\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$replaceOne find: empty string",
@@ -723,14 +766,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": \"xaba\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"xaba\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"xaba\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$replaceOne find: boolean",
@@ -748,15 +792,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'find' be a string or regular expression, found: true",
       "code": 10503903,
       "error": "Location10503903"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne find: false",
@@ -774,15 +820,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'find' be a string or regular expression, found: false",
       "code": 10503903,
       "error": "Location10503903"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne find: typed date",
@@ -802,15 +850,17 @@
       }
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.Date cannot be cast to class java.lang.String (java.util.Date and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.util.Date cannot be cast to class java.lang.String (java.util.Date and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'find' be a string or regular expression, found: 2026-01-15T15:00:00.000Z",
       "code": 10503903,
       "error": "Location10503903"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne find: decimal128",
@@ -830,15 +880,17 @@
       }
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class org.bson.types.Decimal128 cannot be cast to class java.lang.String (org.bson.types.Decimal128 is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')"
+      "message": "class org.bson.types.Decimal128 cannot be cast to class java.lang.String (org.bson.types.Decimal128 is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'find' be a string or regular expression, found: 1.25",
       "code": 10503903,
       "error": "Location10503903"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne find: empty array",
@@ -856,15 +908,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'find' be a string or regular expression, found: []",
       "code": 10503903,
       "error": "Location10503903"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne find: numeric array",
@@ -886,15 +940,17 @@
       ]
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'find' be a string or regular expression, found: [1, 2, 3]",
       "code": 10503903,
       "error": "Location10503903"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne find: mixed array",
@@ -917,15 +973,17 @@
       ]
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'find' be a string or regular expression, found: [1, null, \"x\", 3]",
       "code": 10503903,
       "error": "Location10503903"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne find: nested array",
@@ -951,15 +1009,17 @@
       ]
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'find' be a string or regular expression, found: [[1, 2], [3]]",
       "code": 10503903,
       "error": "Location10503903"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne find: empty object",
@@ -977,15 +1037,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')"
+      "message": "class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'find' be a string or regular expression, found: {}",
       "code": 10503903,
       "error": "Location10503903"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne find: object",
@@ -1005,15 +1067,17 @@
       }
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')"
+      "message": "class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'find' be a string or regular expression, found: {x: 1}",
       "code": 10503903,
       "error": "Location10503903"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne find: ISO date string",
@@ -1031,14 +1095,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": \"aba\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"aba\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"aba\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$replaceOne replacement: null",
@@ -1056,14 +1121,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$replaceOne replacement: missing",
@@ -1079,14 +1145,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$replaceOne replacement: zero",
@@ -1104,15 +1171,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'replacement' be a string, found: 0",
       "code": 10503902,
       "error": "Location10503902"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne replacement: negative",
@@ -1130,15 +1199,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'replacement' be a string, found: -2",
       "code": 10503902,
       "error": "Location10503902"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne replacement: decimal",
@@ -1156,15 +1227,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Double cannot be cast to class java.lang.String (java.lang.Double and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.lang.Double cannot be cast to class java.lang.String (java.lang.Double and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'replacement' be a string, found: 2.5",
       "code": 10503902,
       "error": "Location10503902"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne replacement: numeric string",
@@ -1182,14 +1255,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": \"12ba\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"12ba\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"12ba\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$replaceOne replacement: text",
@@ -1207,14 +1281,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": \"helloba\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"helloba\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"helloba\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$replaceOne replacement: empty string",
@@ -1232,14 +1307,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": \"ba\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"ba\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"ba\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$replaceOne replacement: boolean",
@@ -1257,15 +1333,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'replacement' be a string, found: true",
       "code": 10503902,
       "error": "Location10503902"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne replacement: false",
@@ -1283,15 +1361,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'replacement' be a string, found: false",
       "code": 10503902,
       "error": "Location10503902"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne replacement: typed date",
@@ -1311,15 +1391,17 @@
       }
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.Date cannot be cast to class java.lang.String (java.util.Date and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.util.Date cannot be cast to class java.lang.String (java.util.Date and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'replacement' be a string, found: 2026-01-15T15:00:00.000Z",
       "code": 10503902,
       "error": "Location10503902"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne replacement: decimal128",
@@ -1339,15 +1421,17 @@
       }
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class org.bson.types.Decimal128 cannot be cast to class java.lang.String (org.bson.types.Decimal128 is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')"
+      "message": "class org.bson.types.Decimal128 cannot be cast to class java.lang.String (org.bson.types.Decimal128 is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'replacement' be a string, found: 1.25",
       "code": 10503902,
       "error": "Location10503902"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne replacement: empty array",
@@ -1365,15 +1449,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'replacement' be a string, found: []",
       "code": 10503902,
       "error": "Location10503902"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne replacement: numeric array",
@@ -1395,15 +1481,17 @@
       ]
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'replacement' be a string, found: [1, 2, 3]",
       "code": 10503902,
       "error": "Location10503902"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne replacement: mixed array",
@@ -1426,15 +1514,17 @@
       ]
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'replacement' be a string, found: [1, null, \"x\", 3]",
       "code": 10503902,
       "error": "Location10503902"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne replacement: nested array",
@@ -1460,15 +1550,17 @@
       ]
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'replacement' be a string, found: [[1, 2], [3]]",
       "code": 10503902,
       "error": "Location10503902"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne replacement: empty object",
@@ -1486,15 +1578,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')"
+      "message": "class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'replacement' be a string, found: {}",
       "code": 10503902,
       "error": "Location10503902"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne replacement: object",
@@ -1514,15 +1608,17 @@
       }
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')"
+      "message": "class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')",
+      "error": "ClassCastException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $replaceOne requires that 'replacement' be a string, found: {x: 1}",
       "code": 10503902,
       "error": "Location10503902"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne replacement: ISO date string",
@@ -1540,14 +1636,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": \"2026-01-15T15:00:00Zba\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2026-01-15T15:00:00Zba\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2026-01-15T15:00:00Zba\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$replaceOne omit input",
@@ -1562,15 +1659,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 51749,
+      "message": "$replaceOne requires 'input' to be specified"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $replaceOne requires 'input' to be specified",
       "code": 51749,
       "error": "Location51749"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$replaceOne omit find",
@@ -1585,15 +1685,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 51748,
+      "message": "$replaceOne requires 'find' to be specified"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $replaceOne requires 'find' to be specified",
       "code": 51748,
       "error": "Location51748"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$replaceOne omit replacement",
@@ -1608,15 +1711,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 51747,
+      "message": "$replaceOne requires 'replacement' to be specified"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $replaceOne requires 'replacement' to be specified",
       "code": 51747,
       "error": "Location51747"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$replaceOne empty arguments",
@@ -1628,15 +1734,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.util.Map (java.util.ArrayList and java.util.Map are in module java.base of loader 'bootstrap')"
+      "message": "$replaceOne requires an object argument",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $replaceOne requires an object as an argument, found: array",
       "code": 51751,
       "error": "Location51751"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$replaceOne unknown option",
@@ -1650,14 +1758,17 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 51750,
+      "message": "$replaceOne found an unknown argument: unexpected"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $replaceOne found an unknown argument: unexpected",
       "code": 51750,
       "error": "Location51750"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   }
 ]

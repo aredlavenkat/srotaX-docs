@@ -9,14 +9,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"2.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"2\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"2\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$abs input: null",
@@ -30,14 +31,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$abs input: missing",
@@ -49,14 +51,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$abs input: zero",
@@ -70,14 +73,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"0.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"0\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$abs input: negative",
@@ -91,14 +95,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"2.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"2\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"2\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$abs input: decimal",
@@ -112,14 +117,15 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"2.5\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"2.5\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"2.5\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$abs input: numeric string",
@@ -133,15 +139,18 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$abs requires a numeric argument."
+      "error": "MongoExpressionException",
+      "code": 28765,
+      "message": "$abs only supports numeric types, not string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $abs only supports numeric types, not string",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$abs input: text",
@@ -155,15 +164,18 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$abs requires a numeric argument."
+      "error": "MongoExpressionException",
+      "code": 28765,
+      "message": "$abs only supports numeric types, not string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $abs only supports numeric types, not string",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$abs input: empty string",
@@ -177,15 +189,18 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$abs requires a numeric argument."
+      "error": "MongoExpressionException",
+      "code": 28765,
+      "message": "$abs only supports numeric types, not string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $abs only supports numeric types, not string",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$abs input: boolean",
@@ -199,15 +214,18 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$abs requires a numeric argument."
+      "error": "MongoExpressionException",
+      "code": 28765,
+      "message": "$abs only supports numeric types, not bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $abs only supports numeric types, not bool",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$abs input: false",
@@ -221,15 +239,18 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$abs requires a numeric argument."
+      "error": "MongoExpressionException",
+      "code": 28765,
+      "message": "$abs only supports numeric types, not bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $abs only supports numeric types, not bool",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$abs input: typed date",
@@ -245,15 +266,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$abs requires a numeric argument."
+      "error": "MongoExpressionException",
+      "code": 28765,
+      "message": "$abs only supports numeric types, not date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $abs only supports numeric types, not date",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$abs input: decimal128",
@@ -269,14 +293,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"1.25\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDecimal\": \"1.25\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDecimal\": \"1.25\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$abs input: empty array",
@@ -290,15 +315,18 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$abs requires a numeric argument."
+      "error": "MongoExpressionException",
+      "code": 28765,
+      "message": "$abs only supports numeric types, not array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $abs only supports numeric types, not array",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$abs input: numeric array",
@@ -316,15 +344,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$abs requires a numeric argument."
+      "error": "MongoExpressionException",
+      "code": 28765,
+      "message": "$abs only supports numeric types, not array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $abs only supports numeric types, not array",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$abs input: mixed array",
@@ -343,15 +374,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$abs requires a numeric argument."
+      "error": "MongoExpressionException",
+      "code": 28765,
+      "message": "$abs only supports numeric types, not array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $abs only supports numeric types, not array",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$abs input: nested array",
@@ -373,15 +407,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$abs requires a numeric argument."
+      "error": "MongoExpressionException",
+      "code": 28765,
+      "message": "$abs only supports numeric types, not array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $abs only supports numeric types, not array",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$abs input: empty object",
@@ -395,15 +432,18 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$abs requires a numeric argument."
+      "error": "MongoExpressionException",
+      "code": 28765,
+      "message": "$abs only supports numeric types, not object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $abs only supports numeric types, not object",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$abs input: object",
@@ -419,15 +459,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$abs requires a numeric argument."
+      "error": "MongoExpressionException",
+      "code": 28765,
+      "message": "$abs only supports numeric types, not object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $abs only supports numeric types, not object",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$abs input: ISO date string",
@@ -441,15 +484,18 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$abs requires a numeric argument."
+      "error": "MongoExpressionException",
+      "code": 28765,
+      "message": "$abs only supports numeric types, not string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $abs only supports numeric types, not string",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$abs empty arguments",
@@ -461,15 +507,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$abs requires a numeric argument."
+      "error": "MongoExpressionException",
+      "code": 16020,
+      "message": "Expression $abs takes exactly 1 arguments. 0 were passed in."
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $abs takes exactly 1 arguments. 0 were passed in.",
       "code": 16020,
       "error": "Location16020"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$abs unknown option",
@@ -483,14 +532,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$abs requires a numeric argument."
+      "error": "MongoExpressionException",
+      "code": 28765,
+      "message": "$abs only supports numeric types, not object"
     },
     "mongo": {
       "message": "Failed to optimize pipeline :: caused by :: $abs only supports numeric types, not object",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   }
 ]
