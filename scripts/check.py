@@ -31,9 +31,10 @@ if report_path.exists():
  if len(report['cases'])!=report['caseCount']:errors.append('Behavior report case count differs')
  for name in names:
   page=(root/'docs/reference/operators'/f'{name[1:]}.md').read_text()
-  for heading in ['## Definition','## Syntax','## Behavior','## Examples','## Verification']:
+  for heading in ['## Definition','## Syntax','## Behavior','## Examples']:
    if heading not in page:errors.append(f'{name}: missing {heading}')
-  if page.count('<!-- BEGIN MONGO PARITY -->')!=page.count('<!-- END MONGO PARITY -->'):errors.append(f'{name}: unbalanced parity block')
+  for heading in ['## Verification','## MongoDB differences']:
+   if heading in page:errors.append(f'{name}: obsolete public evidence section {heading}')
   download=json.loads((root/'docs/downloads/operator-behavior'/f'{name[1:]}.json').read_text())
   if len(download)!=sum(c['operator']==name for c in report['cases']):errors.append(f'{name}: stale behavior download')
 stage_catalog_path=root/'reference/stage-catalog.json'

@@ -1,4 +1,4 @@
-"""Generate engineer-facing operator pages from executed cases. Mongo sections are removable."""
+"""Generate operator pages and separate machine-readable execution evidence."""
 import argparse,json,collections
 from operator_prose import parameter_description, syntax as operator_syntax
 from pathlib import Path
@@ -147,38 +147,12 @@ for d in catalog['engineOperators']:
   lines+=['','## Additional boundary examples','','<details markdown="1">','<summary>Show '+str(len(extra))+' tested examples</summary>','']
   for c in extra:lines+=['Expression:',*code(c['expression']),'','Input:',*code(c['input']),'','**SrotaX:** '+result(c['srotax'])+'.','']
   lines+=['</details>']
- lines+=['','## Verification','',f"Engine evidence: **{report['executionDate']}**, Core **{report.get('engineVersion', 'recorded snapshot')}**. This is tested source behavior, not confirmation of deployment.",'',f'This page records **{len(cases)} executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.','',f'[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/{slug}.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.']
  downloads=root/'docs/downloads/operator-behavior';downloads.mkdir(parents=True,exist_ok=True)
  (downloads/(slug+'.json')).write_text(json.dumps([{k:v for k,v in c.items() if k not in ['mongo','status','actionableStatus','errorParity']} for c in cases],indent=2)+'\n')
- if not a.without_mongo:
-  lines+=['','<!-- BEGIN MONGO PARITY -->','## MongoDB differences','']
-  if cases[0]['status']=='NOT_COMPARABLE_EXPRESSION':lines+=['This name is a SrotaX extension or belongs to another MongoDB context. It is **not compared as a MongoDB aggregation expression**. This is not a missing implementation failure.']
-  elif report['mongoVersion']=='not run':lines+=['Live MongoDB comparison has not run for these cases.']
-  else:
-   counts=collections.Counter(c['status'] for c in cases)
-   lines += [f"Compared with recorded **MongoDB {report['mongoVersion']}** results from **{report.get('mongoExecutionDate', report['executionDate'])}**: **{counts['EXACT_MATCH']} exact BSON matches**, **{counts['BOTH_REJECTED']} both rejected**, **{counts['DIFFERENCE']} value/type/acceptance differences**, **{counts['FIELD_ORDER_DIFFERENCE']} object-field-order differences**.",'','“Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.']
-   diff=[c for c in cases if c.get('actionableStatus')=='ACTIONABLE_DIFFERENCE']
-   ignored=[c for c in cases if c.get('actionableStatus')=='IGNORED_DIFFERENCE']
-   lines+=['',f'**{len(diff)} actionable differences; {len(ignored)} intentionally ignored differences.** Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.']
-   outside=[c for c in cases if c.get('actionableStatus')=='OUT_OF_SCOPE']
-   if outside:
-    lines+=['',f'**{len(outside)} out-of-scope timestamp differences:** excluded by scope decision, not matching results.','','| Tested case | SrotaX | MongoDB |','| --- | --- | --- |']
-    for c in outside:lines.append('| '+cell(c['operand']+' / '+c['kind'])+' | '+result(c['srotax'])+' | '+result(c['mongo'])+' |')
-   matched_errors=sum(c.get('errorParity')=='CODE_MESSAGE_MATCH' for c in cases)
-   if matched_errors:lines+=['',f'{matched_errors} rejected cases also match the recorded MongoDB error code and message after removing its execution-context prefix.']
-   if diff:
-    lines+=['','<details markdown="1">','<summary>Show observed differences</summary>','','| Tested case | SrotaX | MongoDB |','| --- | --- | --- |']
-    for c in diff:lines.append('| '+cell(c['operand']+' / '+c['kind'])+' | '+result(c['srotax'])+' | '+result(c['mongo'])+' |')
-    lines+=['','</details>']
-   else:lines+=['','No actionable differences were observed in the compared cases.']
-   if ignored:
-    lines+=['','<details markdown="1">','<summary>Show intentionally ignored differences</summary>','','| Tested case | SrotaX | MongoDB |','| --- | --- | --- |']
-    for c in ignored:lines.append('| '+cell(c['operand']+' / '+c['kind'])+' | '+result(c['srotax'])+' | '+result(c['mongo'])+' |')
-    lines+=['','</details>']
-   parity=root/'docs/downloads/operator-parity';parity.mkdir(parents=True,exist_ok=True)
-   (parity/(slug+'.json')).write_text(json.dumps(cases,indent=2)+'\n')
-   lines+=['',f'[Download full comparison evidence](../../downloads/operator-parity/{slug}.json).']
-  lines+=['','<!-- END MONGO PARITY -->']
+ # Keep comparison evidence available to coding agents without rendering it on operator pages.
+ if not a.without_mongo and cases[0]['status']!='NOT_COMPARABLE_EXPRESSION' and report['mongoVersion']!='not run':
+  parity=root/'docs/downloads/operator-parity';parity.mkdir(parents=True,exist_ok=True)
+  (parity/(slug+'.json')).write_text(json.dumps(cases,indent=2)+'\n')
  (root/'docs/reference/operators'/f'{slug}.md').write_text('\n'.join(lines)+'\n')
 (root/'docs/reference/operators.md').write_text('\n'.join(index)+'\n')
-print('Generated',len(by),'pages; Mongo section', 'omitted' if a.without_mongo else 'included')
+print('Generated',len(by),'operator pages; evidence retained in JSON downloads')

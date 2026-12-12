@@ -137,18 +137,3 @@ Each table changes **only the indicated argument** from the example above. Other
 
 
 </details>
-
-## Verification
-
-Engine evidence: **2026-12-12**, Core **0.1.7-SNAPSHOT**. This is tested source behavior, not confirmation of deployment.
-
-This page records **41 executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.
-
-[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/coalesce.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
-
-<!-- BEGIN MONGO PARITY -->
-## MongoDB differences
-
-This name is a SrotaX extension or belongs to another MongoDB context. It is **not compared as a MongoDB aggregation expression**. This is not a missing implementation failure.
-
-<!-- END MONGO PARITY -->
