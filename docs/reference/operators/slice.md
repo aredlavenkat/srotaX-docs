@@ -2,7 +2,7 @@
 
 ## Definition
 
-Extracts an array segment; negative indexes are not Mongo-compatible.
+Extracts an array segment, including negative positions and two-argument negative counts.
 
 **Expression operator** · Arrays · Studio Visual: available. Studio validates the complete expression separately.
 
@@ -34,23 +34,23 @@ For the `array` argument:
 
 | Input case | Supplied value | Result |
 | --- | --- | --- |
-| null | null | Error — $slice expects first argument to be an array |
-| missing | Field absent | Error — $slice expects first argument to be an array |
-| decimal | 2.5 | Error — $slice expects first argument to be an array |
-| numeric string | "12" | Error — $slice expects first argument to be an array |
-| text | "hello" | Error — $slice expects first argument to be an array |
-| boolean | true | Error — $slice expects first argument to be an array |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $slice expects first argument to be an array |
-| empty array | [] | Error — fromIndex(1) &gt; toIndex(0) |
+| null | null | null |
+| missing | Field absent | null |
+| decimal | 2.5 | Error 28724 — First argument to $slice must be an array, but is of type: double |
+| numeric string | "12" | Error 28724 — First argument to $slice must be an array, but is of type: string |
+| text | "hello" | Error 28724 — First argument to $slice must be an array, but is of type: string |
+| boolean | true | Error 28724 — First argument to $slice must be an array, but is of type: bool |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error 28724 — First argument to $slice must be an array, but is of type: date |
+| empty array | [] | [] |
 | numeric array | [1,2,3] | [2] |
-| object | {"x":1} | Error — $slice expects first argument to be an array |
+| object | {"x":1} | Error 28724 — First argument to $slice must be an array, but is of type: object |
 
 ### Argument handling
 
 | Invocation | Result |
 | --- | --- |
-| {"$slice":[]} | Error — $slice expects [array, limit] or [array, skip, limit] |
-| {"$slice":{"unexpected":1}} | Error — $slice expects [array, limit] or [array, skip, limit] |
+| {"$slice":[]} | Error 28667 — Expression $slice takes at least 2 arguments, and at most 3, but 0 were passed in. |
+| {"$slice":{"unexpected":1}} | Error 28667 — Expression $slice takes at least 2 arguments, and at most 3, but 1 were passed in. |
 
 ## Examples
 
@@ -88,111 +88,97 @@ Each table changes **only the indicated argument** from the example above. Other
 
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
-| null | null | Error — $slice expects first argument to be an array |
-| missing | Field absent | Error — $slice expects first argument to be an array |
-| zero | 0 | Error — $slice expects first argument to be an array |
-| negative | -2 | Error — $slice expects first argument to be an array |
-| decimal | 2.5 | Error — $slice expects first argument to be an array |
-| numeric string | "12" | Error — $slice expects first argument to be an array |
-| text | "hello" | Error — $slice expects first argument to be an array |
-| empty string | "" | Error — $slice expects first argument to be an array |
-| boolean | true | Error — $slice expects first argument to be an array |
-| false | false | Error — $slice expects first argument to be an array |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $slice expects first argument to be an array |
-| decimal128 | {"$numberDecimal":"1.25"} | Error — $slice expects first argument to be an array |
-| empty array | [] | Error — fromIndex(1) &gt; toIndex(0) |
+| null | null | null |
+| missing | Field absent | null |
+| zero | 0 | Error 28724 — First argument to $slice must be an array, but is of type: int |
+| negative | -2 | Error 28724 — First argument to $slice must be an array, but is of type: int |
+| decimal | 2.5 | Error 28724 — First argument to $slice must be an array, but is of type: double |
+| numeric string | "12" | Error 28724 — First argument to $slice must be an array, but is of type: string |
+| text | "hello" | Error 28724 — First argument to $slice must be an array, but is of type: string |
+| empty string | "" | Error 28724 — First argument to $slice must be an array, but is of type: string |
+| boolean | true | Error 28724 — First argument to $slice must be an array, but is of type: bool |
+| false | false | Error 28724 — First argument to $slice must be an array, but is of type: bool |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error 28724 — First argument to $slice must be an array, but is of type: date |
+| decimal128 | {"$numberDecimal":"1.25"} | Error 28724 — First argument to $slice must be an array, but is of type: decimal |
+| empty array | [] | [] |
 | numeric array | [1,2,3] | [2] |
 | mixed array | [1,null,"x",3] | [null] |
 | nested array | [[1,2],[3]] | [[3]] |
-| empty object | {} | Error — $slice expects first argument to be an array |
-| object | {"x":1} | Error — $slice expects first argument to be an array |
-| ISO date string | "2026-01-15T15:00:00Z" | Error — $slice expects first argument to be an array |
+| empty object | {} | Error 28724 — First argument to $slice must be an array, but is of type: object |
+| object | {"x":1} | Error 28724 — First argument to $slice must be an array, but is of type: object |
+| ISO date string | "2026-01-15T15:00:00Z" | Error 28724 — First argument to $slice must be an array, but is of type: string |
 
 **Argument: `positionOrCount[1]`**
 
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
-| null | null | Error — $slice requires numeric skip/limit values |
-| missing | Field absent | Error — $slice requires numeric skip/limit values |
+| null | null | null |
+| missing | Field absent | null |
 | zero | 0 | [1] |
-| negative | -2 | [] |
-| decimal | 2.5 | [3] |
-| numeric string | "12" | Error — $slice requires numeric skip/limit values |
-| text | "hello" | Error — $slice requires numeric skip/limit values |
-| empty string | "" | Error — $slice requires numeric skip/limit values |
-| boolean | true | Error — $slice requires numeric skip/limit values |
-| false | false | Error — $slice requires numeric skip/limit values |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $slice requires numeric skip/limit values |
-| decimal128 | {"$numberDecimal":"1.25"} | [2] |
-| empty array | [] | Error — $slice requires numeric skip/limit values |
-| numeric array | [1,2,3] | Error — $slice requires numeric skip/limit values |
-| mixed array | [1,null,"x",3] | Error — $slice requires numeric skip/limit values |
-| nested array | [[1,2],[3]] | Error — $slice requires numeric skip/limit values |
-| empty object | {} | Error — $slice requires numeric skip/limit values |
-| object | {"x":1} | Error — $slice requires numeric skip/limit values |
-| ISO date string | "2026-01-15T15:00:00Z" | Error — $slice requires numeric skip/limit values |
+| negative | -2 | [2] |
+| decimal | 2.5 | Error 28726 — Second argument to $slice can't be represented as a 32-bit integer: 2.5 |
+| numeric string | "12" | Error 28725 — Second argument to $slice must be a numeric value, but is of type: string |
+| text | "hello" | Error 28725 — Second argument to $slice must be a numeric value, but is of type: string |
+| empty string | "" | Error 28725 — Second argument to $slice must be a numeric value, but is of type: string |
+| boolean | true | Error 28725 — Second argument to $slice must be a numeric value, but is of type: bool |
+| false | false | Error 28725 — Second argument to $slice must be a numeric value, but is of type: bool |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error 28725 — Second argument to $slice must be a numeric value, but is of type: date |
+| decimal128 | {"$numberDecimal":"1.25"} | Error 28726 — Second argument to $slice can't be represented as a 32-bit integer: 1.25 |
+| empty array | [] | Error 28725 — Second argument to $slice must be a numeric value, but is of type: array |
+| numeric array | [1,2,3] | Error 28725 — Second argument to $slice must be a numeric value, but is of type: array |
+| mixed array | [1,null,"x",3] | Error 28725 — Second argument to $slice must be a numeric value, but is of type: array |
+| nested array | [[1,2],[3]] | Error 28725 — Second argument to $slice must be a numeric value, but is of type: array |
+| empty object | {} | Error 28725 — Second argument to $slice must be a numeric value, but is of type: object |
+| object | {"x":1} | Error 28725 — Second argument to $slice must be a numeric value, but is of type: object |
+| ISO date string | "2026-01-15T15:00:00Z" | Error 28725 — Second argument to $slice must be a numeric value, but is of type: string |
 
 **Argument: `count[2]`**
 
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
-| null | null | Error — $slice requires numeric skip/limit values |
-| missing | Field absent | Error — $slice requires numeric skip/limit values |
-| zero | 0 | [] |
-| negative | -2 | [] |
-| decimal | 2.5 | [2,3] |
-| numeric string | "12" | Error — $slice requires numeric skip/limit values |
-| text | "hello" | Error — $slice requires numeric skip/limit values |
-| empty string | "" | Error — $slice requires numeric skip/limit values |
-| boolean | true | Error — $slice requires numeric skip/limit values |
-| false | false | Error — $slice requires numeric skip/limit values |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $slice requires numeric skip/limit values |
-| decimal128 | {"$numberDecimal":"1.25"} | [2] |
-| empty array | [] | Error — $slice requires numeric skip/limit values |
-| numeric array | [1,2,3] | Error — $slice requires numeric skip/limit values |
-| mixed array | [1,null,"x",3] | Error — $slice requires numeric skip/limit values |
-| nested array | [[1,2],[3]] | Error — $slice requires numeric skip/limit values |
-| empty object | {} | Error — $slice requires numeric skip/limit values |
-| object | {"x":1} | Error — $slice requires numeric skip/limit values |
-| ISO date string | "2026-01-15T15:00:00Z" | Error — $slice requires numeric skip/limit values |
+| null | null | null |
+| missing | Field absent | null |
+| zero | 0 | Error 28729 — Third argument to $slice must be positive: 0 |
+| negative | -2 | Error 28729 — Third argument to $slice must be positive: -2 |
+| decimal | 2.5 | Error 28728 — Third argument to $slice can't be represented as a 32-bit integer: 2.5 |
+| numeric string | "12" | Error 28727 — Third argument to $slice must be numeric, but is of type: string |
+| text | "hello" | Error 28727 — Third argument to $slice must be numeric, but is of type: string |
+| empty string | "" | Error 28727 — Third argument to $slice must be numeric, but is of type: string |
+| boolean | true | Error 28727 — Third argument to $slice must be numeric, but is of type: bool |
+| false | false | Error 28727 — Third argument to $slice must be numeric, but is of type: bool |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error 28727 — Third argument to $slice must be numeric, but is of type: date |
+| decimal128 | {"$numberDecimal":"1.25"} | Error 28728 — Third argument to $slice can't be represented as a 32-bit integer: 1.25 |
+| empty array | [] | Error 28727 — Third argument to $slice must be numeric, but is of type: array |
+| numeric array | [1,2,3] | Error 28727 — Third argument to $slice must be numeric, but is of type: array |
+| mixed array | [1,null,"x",3] | Error 28727 — Third argument to $slice must be numeric, but is of type: array |
+| nested array | [[1,2],[3]] | Error 28727 — Third argument to $slice must be numeric, but is of type: array |
+| empty object | {} | Error 28727 — Third argument to $slice must be numeric, but is of type: object |
+| object | {"x":1} | Error 28727 — Third argument to $slice must be numeric, but is of type: object |
+| ISO date string | "2026-01-15T15:00:00Z" | Error 28727 — Third argument to $slice must be numeric, but is of type: string |
 
 
 </details>
 
 ## Verification
 
+Engine evidence: **2026-12-12**, Core **0.1.7-SNAPSHOT**. This is tested source behavior, not confirmation of deployment.
+
 This page records **60 executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.
 
-[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/slice.json). Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
+[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/slice.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
 
 <!-- BEGIN MONGO PARITY -->
 ## MongoDB differences
 
-Compared with **MongoDB 9.0.4**: **5 exact BSON matches**, **41 both rejected**, **14 value/type/acceptance differences**, **0 object-field-order differences**.
+Compared with recorded **MongoDB 9.0.4** results from **2026-10-25**: **13 exact BSON matches**, **47 both rejected**, **0 value/type/acceptance differences**, **0 object-field-order differences**.
 
 “Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.
 
-<details markdown="1">
-<summary>Show observed differences</summary>
+**0 actionable differences; 0 intentionally ignored differences.** Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.
 
-| Tested case | SrotaX | MongoDB |
-| --- | --- | --- |
-| array[0] / null | Error — $slice expects first argument to be an array | null |
-| array[0] / missing | Error — $slice expects first argument to be an array | null |
-| array[0] / empty array | Error — fromIndex(1) &gt; toIndex(0) | [] |
-| positionOrCount[1] / null | Error — $slice requires numeric skip/limit values | null |
-| positionOrCount[1] / missing | Error — $slice requires numeric skip/limit values | null |
-| positionOrCount[1] / negative | [] | [2] |
-| positionOrCount[1] / decimal | [3] | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Second argument to $slice can't be represented as a 32-bit i |
-| positionOrCount[1] / decimal128 | [2] | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Second argument to $slice can't be represented as a 32-bit i |
-| count[2] / null | Error — $slice requires numeric skip/limit values | null |
-| count[2] / missing | Error — $slice requires numeric skip/limit values | null |
-| count[2] / zero | [] | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Third argument to $slice must be positive: 0 |
-| count[2] / negative | [] | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Third argument to $slice must be positive: -2 |
-| count[2] / decimal | [2,3] | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Third argument to $slice can't be represented as a 32-bit in |
-| count[2] / decimal128 | [2] | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Third argument to $slice can't be represented as a 32-bit in |
+47 rejected cases also match the recorded MongoDB error code and message after removing its execution-context prefix.
 
-</details>
+No actionable differences were observed in the compared cases.
 
 [Download full comparison evidence](../../downloads/operator-parity/slice.json).
 

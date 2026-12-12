@@ -28,21 +28,21 @@ For the `input` argument:
 | --- | --- | --- |
 | null | null | null |
 | missing | Field absent | null |
-| decimal | 2.5 | null |
-| numeric string | "12" | null |
-| text | "hello" | null |
-| boolean | true | null |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | null |
-| empty array | [] | null |
+| decimal | 2.5 | Error 28689 — $last's argument must be an array, but is double |
+| numeric string | "12" | Error 28689 — $last's argument must be an array, but is string |
+| text | "hello" | Error 28689 — $last's argument must be an array, but is string |
+| boolean | true | Error 28689 — $last's argument must be an array, but is bool |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error 28689 — $last's argument must be an array, but is date |
+| empty array | [] | Missing (field omitted) |
 | numeric array | [1,2,3] | 3 (int32) |
-| object | {"x":1} | null |
+| object | {"x":1} | Error 28689 — $last's argument must be an array, but is object |
 
 ### Argument handling
 
 | Invocation | Result |
 | --- | --- |
-| {"$last":[]} | null |
-| {"$last":{"unexpected":1}} | null |
+| {"$last":[]} | Error 16020 — Expression $last takes exactly 1 arguments. 0 were passed in. |
+| {"$last":{"unexpected":1}} | Error 28689 — $last's argument must be an array, but is object |
 
 ## Examples
 
@@ -79,63 +79,47 @@ Each table changes **only the indicated argument** from the example above. Other
 | --- | --- | --- |
 | null | null | null |
 | missing | Field absent | null |
-| zero | 0 | null |
-| negative | -2 | null |
-| decimal | 2.5 | null |
-| numeric string | "12" | null |
-| text | "hello" | null |
-| empty string | "" | null |
-| boolean | true | null |
-| false | false | null |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | null |
-| decimal128 | {"$numberDecimal":"1.25"} | null |
-| empty array | [] | null |
+| zero | 0 | Error 28689 — $last's argument must be an array, but is int |
+| negative | -2 | Error 28689 — $last's argument must be an array, but is int |
+| decimal | 2.5 | Error 28689 — $last's argument must be an array, but is double |
+| numeric string | "12" | Error 28689 — $last's argument must be an array, but is string |
+| text | "hello" | Error 28689 — $last's argument must be an array, but is string |
+| empty string | "" | Error 28689 — $last's argument must be an array, but is string |
+| boolean | true | Error 28689 — $last's argument must be an array, but is bool |
+| false | false | Error 28689 — $last's argument must be an array, but is bool |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error 28689 — $last's argument must be an array, but is date |
+| decimal128 | {"$numberDecimal":"1.25"} | Error 28689 — $last's argument must be an array, but is decimal |
+| empty array | [] | Missing (field omitted) |
 | numeric array | [1,2,3] | 3 (int32) |
 | mixed array | [1,null,"x",3] | 3 (int32) |
 | nested array | [[1,2],[3]] | [3] |
-| empty object | {} | null |
-| object | {"x":1} | null |
-| ISO date string | "2026-01-15T15:00:00Z" | null |
+| empty object | {} | Error 28689 — $last's argument must be an array, but is object |
+| object | {"x":1} | Error 28689 — $last's argument must be an array, but is object |
+| ISO date string | "2026-01-15T15:00:00Z" | Error 28689 — $last's argument must be an array, but is string |
 
 
 </details>
 
 ## Verification
 
+Engine evidence: **2026-12-12**, Core **0.1.7-SNAPSHOT**. This is tested source behavior, not confirmation of deployment.
+
 This page records **22 executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.
 
-[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/last.json). Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
+[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/last.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
 
 <!-- BEGIN MONGO PARITY -->
 ## MongoDB differences
 
-Compared with **MongoDB 9.0.4**: **6 exact BSON matches**, **0 both rejected**, **16 value/type/acceptance differences**, **0 object-field-order differences**.
+Compared with recorded **MongoDB 9.0.4** results from **2026-10-25**: **7 exact BSON matches**, **15 both rejected**, **0 value/type/acceptance differences**, **0 object-field-order differences**.
 
 “Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.
 
-<details markdown="1">
-<summary>Show observed differences</summary>
+**0 actionable differences; 0 intentionally ignored differences.** Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.
 
-| Tested case | SrotaX | MongoDB |
-| --- | --- | --- |
-| input / zero | null | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $last's argument must be an array, but is int |
-| input / negative | null | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $last's argument must be an array, but is int |
-| input / decimal | null | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $last's argument must be an array, but is double |
-| input / numeric string | null | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $last's argument must be an array, but is string |
-| input / text | null | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $last's argument must be an array, but is string |
-| input / empty string | null | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $last's argument must be an array, but is string |
-| input / boolean | null | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $last's argument must be an array, but is bool |
-| input / false | null | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $last's argument must be an array, but is bool |
-| input / typed date | null | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $last's argument must be an array, but is date |
-| input / decimal128 | null | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $last's argument must be an array, but is decimal |
-| input / empty array | null | Missing (field omitted) |
-| input / empty object | null | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $last's argument must be an array, but is object |
-| input / object | null | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $last's argument must be an array, but is object |
-| input / ISO date string | null | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $last's argument must be an array, but is string |
-| all / empty arguments | null | Error — Invalid $project :: caused by :: Expression $last takes exactly 1 arguments. 0 were passed in. |
-| all / unknown option | null | Error — Failed to optimize pipeline :: caused by :: $last's argument must be an array, but is object |
+15 rejected cases also match the recorded MongoDB error code and message after removing its execution-context prefix.
 
-</details>
+No actionable differences were observed in the compared cases.
 
 [Download full comparison evidence](../../downloads/operator-parity/last.json).
 

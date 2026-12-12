@@ -55,3 +55,7 @@ Consumers resolve the current model in their selected change set, falling back t
 Merging validates and recompiles affected consumers. Removing a field or changing its type can block merge until those consumers are fixed. Existing executable versions and releases retain their resolved definitions. There is no Update from model button or user-facing model version selector.
 
 Import translates component names to stable model-ID `$ref` values; export translates IDs back to component names. A rename does not break a consumer's stored reference. Import is atomic: invalid schemas reject the operation.
+
+## Backend numeric formats
+
+The backend supports explicit int32, int64, double, float and decimal128 model formats. The current Studio schema parser does not yet accept numeric formats or `integer`; use the [schema reference](../reference/schemas.md#numeric-formats-backendapi) to distinguish backend/API support from Studio authoring. Schema examples do not supply runtime defaults, and missing fields differ from explicit null.

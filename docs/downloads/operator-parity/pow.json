@@ -12,14 +12,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"8.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"8\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"8\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$pow left[0]: null",
@@ -36,14 +37,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$pow left[0]: missing",
@@ -58,14 +60,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$pow left[0]: zero",
@@ -82,14 +85,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"0.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"0\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$pow left[0]: negative",
@@ -106,14 +110,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"-8.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"-8\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"-8\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$pow left[0]: decimal",
@@ -130,14 +135,15 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"15.625\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"15.625\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"15.625\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$pow left[0]: numeric string",
@@ -154,15 +160,18 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's base must be numeric, not string",
       "code": 28762,
       "error": "Location28762"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow left[0]: text",
@@ -179,15 +188,18 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's base must be numeric, not string",
       "code": 28762,
       "error": "Location28762"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow left[0]: empty string",
@@ -204,15 +216,18 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's base must be numeric, not string",
       "code": 28762,
       "error": "Location28762"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow left[0]: boolean",
@@ -229,15 +244,18 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's base must be numeric, not bool",
       "code": 28762,
       "error": "Location28762"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow left[0]: false",
@@ -254,15 +272,18 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's base must be numeric, not bool",
       "code": 28762,
       "error": "Location28762"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow left[0]: typed date",
@@ -281,15 +302,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's base must be numeric, not date",
       "code": 28762,
       "error": "Location28762"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow left[0]: decimal128",
@@ -308,14 +332,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"1.953125\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDecimal\": \"1.953125\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDecimal\": \"1.953125000000000000000000000000000\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "DIFFERENCE",
+    "actionableStatus": "IGNORED_DIFFERENCE"
   },
   {
     "id": "$pow left[0]: empty array",
@@ -332,15 +357,18 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's base must be numeric, not array",
       "code": 28762,
       "error": "Location28762"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow left[0]: numeric array",
@@ -361,15 +389,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's base must be numeric, not array",
       "code": 28762,
       "error": "Location28762"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow left[0]: mixed array",
@@ -391,15 +422,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's base must be numeric, not array",
       "code": 28762,
       "error": "Location28762"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow left[0]: nested array",
@@ -424,15 +458,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's base must be numeric, not array",
       "code": 28762,
       "error": "Location28762"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow left[0]: empty object",
@@ -449,15 +486,18 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's base must be numeric, not object",
       "code": 28762,
       "error": "Location28762"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow left[0]: object",
@@ -476,15 +516,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's base must be numeric, not object",
       "code": 28762,
       "error": "Location28762"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow left[0]: ISO date string",
@@ -501,15 +544,18 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's base must be numeric, not string",
       "code": 28762,
       "error": "Location28762"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow right[1]: null",
@@ -526,14 +572,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$pow right[1]: missing",
@@ -548,14 +595,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$pow right[1]: zero",
@@ -572,14 +620,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"1.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$pow right[1]: negative",
@@ -596,14 +645,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"0.25\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"0.25\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"0.25\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$pow right[1]: decimal",
@@ -620,14 +670,15 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"5.65685424949238\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"5.65685424949238\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"5.656854249492381\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "DIFFERENCE",
+    "actionableStatus": "IGNORED_DIFFERENCE"
   },
   {
     "id": "$pow right[1]: numeric string",
@@ -644,15 +695,18 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's exponent must be numeric, not string",
       "code": 28763,
       "error": "Location28763"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow right[1]: text",
@@ -669,15 +723,18 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's exponent must be numeric, not string",
       "code": 28763,
       "error": "Location28763"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow right[1]: empty string",
@@ -694,15 +751,18 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's exponent must be numeric, not string",
       "code": 28763,
       "error": "Location28763"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow right[1]: boolean",
@@ -719,15 +779,18 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's exponent must be numeric, not bool",
       "code": 28763,
       "error": "Location28763"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow right[1]: false",
@@ -744,15 +807,18 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's exponent must be numeric, not bool",
       "code": 28763,
       "error": "Location28763"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow right[1]: typed date",
@@ -771,15 +837,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's exponent must be numeric, not date",
       "code": 28763,
       "error": "Location28763"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow right[1]: decimal128",
@@ -798,14 +867,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"2.378414230005442\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDecimal\": \"2.378414230005442133434999941120952\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDecimal\": \"2.378414230005442133434999941120952\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$pow right[1]: empty array",
@@ -822,15 +892,18 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's exponent must be numeric, not array",
       "code": 28763,
       "error": "Location28763"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow right[1]: numeric array",
@@ -851,15 +924,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's exponent must be numeric, not array",
       "code": 28763,
       "error": "Location28763"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow right[1]: mixed array",
@@ -881,15 +957,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's exponent must be numeric, not array",
       "code": 28763,
       "error": "Location28763"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow right[1]: nested array",
@@ -914,15 +993,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's exponent must be numeric, not array",
       "code": 28763,
       "error": "Location28763"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow right[1]: empty object",
@@ -939,15 +1021,18 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's exponent must be numeric, not object",
       "code": 28763,
       "error": "Location28763"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow right[1]: object",
@@ -966,15 +1051,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's exponent must be numeric, not object",
       "code": 28763,
       "error": "Location28763"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow right[1]: ISO date string",
@@ -991,15 +1079,18 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $pow's exponent must be numeric, not string",
       "code": 28763,
       "error": "Location28763"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow empty arguments",
@@ -1011,15 +1102,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow requires two numeric arguments."
+      "error": "MongoExpressionException",
+      "code": 16020,
+      "message": "Expression $pow takes exactly 2 arguments. 0 were passed in."
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $pow takes exactly 2 arguments. 0 were passed in.",
       "code": 16020,
       "error": "Location16020"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$pow unknown option",
@@ -1033,14 +1127,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow requires two numeric arguments."
+      "error": "MongoExpressionException",
+      "code": 16020,
+      "message": "Expression $pow takes exactly 2 arguments. 1 were passed in."
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $pow takes exactly 2 arguments. 1 were passed in.",
       "code": 16020,
       "error": "Location16020"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   }
 ]

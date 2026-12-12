@@ -33,6 +33,7 @@ Basic form, with concrete values:
 - One output document is returned for each input document.
 - Direct field expressions read the incoming document. Use a later stage when one assignment depends on a previous assignment.
 - Nested writes use shallow document copies in this handler. Do not rely on direct Core stage calls to provide SrotaX’s immutable-input authoring guarantees.
+- Missing field results are omitted; explicit null values remain present. Numeric expressions preserve their operator result types.
 
 ### Empty input and invalid specification
 
@@ -81,7 +82,7 @@ Result:
     "quantity": 2,
     "price": 5,
     "orderId": "A",
-    "total": 10.0
+    "total": 10
   }
 ]
 ```
@@ -112,9 +113,7 @@ Pipeline:
 Result:
 ```json
 [
-  {
-    "copy": null
-  },
+  {},
   {
     "value": null,
     "copy": null

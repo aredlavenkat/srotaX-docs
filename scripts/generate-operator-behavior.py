@@ -22,7 +22,7 @@ def plain(v):
   return {k:plain(x) for k,x in v.items()}
  return v
 def describe(v):
- if 'error' in v:return 'Error — '+v.get('message',v['error'])[:180]
+ if 'error' in v:return 'Error'+(' '+str(v['code']) if 'code' in v else '')+' — '+v.get('message',v['error'])[:180]
  if not v.get('present'):return 'Missing (field omitted)'
  raw=json.loads(v['bson'])['v']
  if isinstance(raw,dict) and len(raw)==1:
@@ -48,9 +48,19 @@ for d in catalog['engineOperators']:
    lines.append(f"| `{arg['name']}` | {requirement} | {parameter_description(op,arg)} |")
   if syntax=='POSITIONAL':
    lines+=['',f"Arguments are positional: keep the order shown. Supply {d['minArguments']} or more arguments." if d['maxArguments']<0 else f"Arguments are positional: keep the order shown. The authoring signature accepts {d['minArguments']}–{d['maxArguments']} arguments."]
- if op=='$zip':lines+=['','`defaults` is also accepted by Core as a literal array of padding values, one per input array. It is used only with `useLongestLength: true`; missing padding entries use null. This option is not listed by the current Visual catalog.']
+ if op=='$zip':lines+=['','The `inputs` option must be a literal array of input expressions; a field-path string in its place is rejected with code 34461. Full computed-input and custom `defaults` behavior is not verified for the registered implementation.']
+ if op=='$topN':lines+=['','Null/missing input or count returns null. Zero count returns an empty array. Omitted `sortBy` defaults to ascending order. These rules describe the tested Core expression form.']
+ if op in {'$reverseArray','$arrayToObject'}:lines+=['','An argument list must contain exactly one expression (code 16020 otherwise). Use `[[]]` or `{ "$literal": [] }` to supply an empty array value; bare `[]` supplies no arguments.']
+ if op=='$ifNull':lines+=['','At least two positional arguments are required (code 1257300 otherwise). Evaluation stops at the first non-null/non-missing value; the final argument is the fallback.']
+ if op=='$toBool':lines+=['','A positional argument list must contain exactly one expression (code 50723 otherwise). An empty array value supplied through `$literal` is truthy; a bare empty argument list is invalid.']
  if op in ['$sum','$avg','$min','$max']:
   lines+=['','A single array-valued expression is also supported, for example `{"'+op+'": "$items"}`. With multiple operands, array arguments are not recursively flattened.']
+ if op=='$split':lines+=['','Null/missing input or delimiter returns null in the recorded cases. Non-null operands must be strings, and the delimiter is literal, not a regular expression.']
+ if op in {'$indexOfBytes','$objectToArray'}:lines+=['','Null/missing input returns null in the recorded cases. This does not certify all optional arguments or error behavior.']
+ if op in {'$replaceOne','$replaceAll'}:lines+=['','Required options `input`, `find`, and `replacement` must be present, even when an operand evaluates to null. Omitted options fail with codes 51749, 51748, and 51747 respectively; unknown options fail with 51750. Validation precedes operand evaluation. A present null/missing field value still returns null for the tested inputs.']
+ if op in {'$tsSecond','$tsIncrement'}:lines+=['','**Out of scope for supported business pipelines.** These operators remain registered, but BSON timestamp semantics are not a supported compatibility contract. Their eight recorded mismatches are excluded from actionable totals, not fixed. Ordinary business dates use Java Date/Instant. Runtime and Studio availability are unchanged.']
+ if op=='$cond':lines+=['','**Accepted optimizer difference:** for `{"$cond":[1,"yes",{"$divide":[1,0]}]}`, Core returns `"yes"` by short-circuiting. Recorded MongoDB 9.0.4 fails during optimization with code 2. This specific case is intentionally excluded from actionable counts; runtime behavior is unchanged. Other conditional differences remain actionable.']
+ if op=='$range':lines+=['','Start, end and step must be numeric values exactly representable as int32; fractional and out-of-range operands are rejected. Integral numeric values of other widths are accepted. Results contain int32 elements, with an exclusive end. Step defaults to 1 and must be nonzero. Iteration avoids int32 wraparound.']
  if op=='$range':
   lines+=['','**Resource limit:** very large ranges can exhaust engine memory. Bound range sizes before execution; an extreme-endpoint probe exhausted the test JVM and is excluded from the bounded tables below.']
  if op=='$convert':
@@ -64,14 +74,47 @@ for d in catalog['engineOperators']:
  if op in ['$median','$percentile']:
   lines+=['','## Supported values','','`method` must be the literal `"approximate"`. See the results below for the engine’s numeric behavior.']
  if op=='$function':
-  lines+=['','## Supported values','','`lang` must be `"js"` (case-insensitive). `body` is a JavaScript function string, for example `"function(x) { return x + 1; }"`. Arguments are evaluated before invocation. The engine applies a two-second execution timeout.']
+  lines+=['','Ordinary JavaScript Number results become Java Double/BSON double, including whole numbers, NaN, infinities and negative zero. Conversion applies recursively inside arrays and plain objects while preserving strings, booleans and null. Results are copied before the JavaScript context closes. BigInt, callable results and special objects are explicitly unsupported; cyclic or more than 100-level nested results fail. The recorded scalar numeric case matches MongoDB; nested/special-value coverage is Java regression evidence, not a fresh Mongo certification. The recorded numeric-body case now matches: `body: "12"` returns double 12.0.']
+  lines+=['','## Supported values','','`lang` must be `"js"` (case-insensitive). `body` is a literal JavaScript function definition (including named functions and arrows) or a single expression, such as `"12"` or `"1 + 2"`. Syntax is parsed without execution; a function is invoked directly and an expression is wrapped in a function returning its value. Bare statement bodies such as `"return 12;"` and multiple statements are unsupported. Runtime failures are not retried under another interpretation. `args` is evaluated once and must resolve to an array: literal arrays, field references and computed arrays are accepted. Nested lists/maps are copied into JavaScript arrays/objects without enabling host access or mutating the input document. Null, missing and non-array argument results are rejected. The engine applies a two-second execution timeout.']
  if op in ['$dateToString','$dateFromString']:
   tokens=['%Y','%m','%d','%H','%M','%S','%L','%j','%G','%V','%u','%z','%%']
   if op=='$dateToString':tokens+=['%w','%U','%Z']
   lines+=['','## Supported values','','Supported `format` tokens: '+', '.join('`'+t+'`' for t in tokens)+'. Unsupported tokens raise an error. For example, `%Y-%m-%d` represents year-month-day.']
  lines+=['','## Behavior','','The following observations use the example expression below. Each row substitutes one argument while retaining the other example arguments. A missing field differs from an explicit null; the result shown is what Core actually returned.']
+ if op in '$log $atan2 $exp $ln $log10 $sqrt $sin $cos $tan $asin $acos $atan $sinh $cosh $tanh $asinh $acosh $atanh $degreesToRadians $radiansToDegrees'.split():
+  lines+=['','Null/missing numeric operands return null. Finite decimal operands use decimal arithmetic and retain Decimal128-compatible results; nondecimal operands use the double calculation path. For binary operators, either decimal operand selects decimal calculation. Special values and all extreme exponents remain outside full parity certification. See [the mathematical fix batch](../operator-parity.md#further-mathematical-operators-61-fixes).']
+ if op in ['$regexFind', '$regexFindAll']:
+  lines+=['','Null/missing input or pattern returns '+('null' if op=='$regexFind' else 'an empty array')+'. Null/missing options act as omitted options. Required arguments and invalid types, flags and patterns remain validated. Java regex is not full MongoDB PCRE compatibility.']
+  if op=='$regexFindAll':lines+=['','Empty matches advance by a Unicode code point. The search stops once the previous match exhausts the input, but empty input is searched once. For `"abc"` with an empty pattern, the returned indexes are 0, 1 and 2.']
+ if op in ['$setUnion', '$setDifference']:
+  lines+=['','Tested null/missing operands return null; valid arrays retain set equality behavior. Set-result ordering remains excluded from actionable parity counts.']
+ if op in ['$bitAnd', '$bitOr', '$bitXor']:
+  lines+=['','Accepts int32/int64 operands only; decimal/double inputs fail with code 14. Null/missing operands return null. Results stay int32 unless an operand is int64. Empty arguments return '+('int32 -1' if op=='$bitAnd' else 'int32 0')+'.']
+ if op in ['$strcasecmp', '$toLower', '$toUpper', '$substr', '$substrBytes', '$substrCP']:
+  lines+=['','Tested numeric and date inputs are converted to strings. Null/missing becomes an empty string; boolean and container inputs remain rejected. Full locale/collation and numeric-format edge parity is not certified.']
+  if op=='$strcasecmp':lines+=['','The comparison result is exactly -1, 0 or 1.']
+  if op in ['$substr', '$substrBytes']:lines+=['','Uses UTF-8 byte positions. Negative start fails; negative length selects the remaining bytes. A range that splits a UTF-8 character fails. `$substr` is the byte-based alias.']
+  if op=='$substrCP':lines+=['','Uses Unicode code-point positions. Start and length must be nonnegative, exactly representable int32 values; fractional or out-of-range values fail.']
+ if op=='$dateFromParts':
+  lines+=['','Mixing calendar year/month/day names with ISO week-year/week/day names fails with code 40489 before evaluating argument values. Null/missing mixed arguments do not bypass this validation.']
+ if op in '$year $month $dayOfMonth $hour $minute $second $millisecond $dayOfWeek $dayOfYear $week $isoDayOfWeek $isoWeek $isoWeekYear'.split():
+  lines+=['','Defaults to UTC independently of the host timezone/locale. Core also accepts `{date: <expression>, timezone: <expression>}`. A null/missing date, or a timezone expression that resolves to null/missing, returns null. Strings and numbers are not implicitly converted to dates; use `$toDate` explicitly.']
+  if op=='$week':lines+=['','Sunday starts a week; days before the first Sunday are week zero.']
+  if op=='$isoWeekYear':lines+=['','Returns the ISO week-based year as int64 in the recorded reference cases.']
+ if op in ['$dateAdd', '$dateSubtract', '$dateDiff', '$dateTrunc', '$dateToParts']:
+  lines+=['','Omitted required argument names and unknown options fail before value evaluation. Supplied null/missing values follow the results below. Date operands must already be supported date values; use `$toDate` for strings.']
+  if op=='$dateTrunc':lines+=['','`startOfWeek` affects week truncation only; null/missing `startOfWeek` does not nullify a non-week truncation.']
+  if op=='$dateToParts':lines+=['','An explicitly null/missing `iso8601` expression returns null. Omitting the option selects calendar parts.']
+ if op in ['$setField', '$unsetField']:
+  lines+=['','The field name must be a constant string expression. A document field-path reference such as `"$probe"` is rejected with code 4161108 before input evaluation. Use `{"$literal":"$price"}` to name a field literally `$price`. Null/missing input returns null.']
+ if op=='$toString':
+  lines+=['','Tested arrays and objects convert to compact JSON strings. An empty argument list is invalid; to supply an empty array value, use a field reference or `$literal`.']
+ if op=='$toDate':
+  lines+=['','The recorded MongoDB 9.0.4 contract rejects int32 input with code 241; int64 millisecond input remains supported. Numeric widths are preserved during BSON unwrapping.']
+ if op=='$convert':
+  lines+=['','Fractional numeric target codes fail with code 9 before `onError`. For string-to-int/long conversion, optional `base` selects radix 2–36; `"ff"` with base 16 becomes 255. Tested array/object-to-string conversion produces compact JSON. Document-to-binary conversion supports the target object `{"type":"binData","subtype":0}` and preserves BSON numeric types; other binary modes remain outside the verified subset. Int32-to-date fails under the recorded 9.0.4 contract, while int64 milliseconds remain supported.']
  if d['category'].lower().find('date')>=0:
-  lines+=['','Date cases use JVM timezone `America/Toronto` and locale `en-IN`. Named date operators with timezone support generally default to UTC; older single-date extraction operators can use the JVM timezone.']
+  lines+=['','Date cases use JVM timezone `America/Toronto` and locale `en-IN`. Updated date extraction and named date operators default to UTC unless an explicit timezone is supplied.']
  primary=d['operands'][0]['name']
  summary=[c for c in cases if c['kind'] in ['null','missing','decimal','numeric string','text','boolean','typed date','empty array','numeric array','object'] and c['operand'].split('[')[0]==primary]
  if summary:
@@ -104,22 +147,34 @@ for d in catalog['engineOperators']:
   lines+=['','## Additional boundary examples','','<details markdown="1">','<summary>Show '+str(len(extra))+' tested examples</summary>','']
   for c in extra:lines+=['Expression:',*code(c['expression']),'','Input:',*code(c['input']),'','**SrotaX:** '+result(c['srotax'])+'.','']
   lines+=['</details>']
- lines+=['','## Verification','',f'This page records **{len(cases)} executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.','',f'[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/{slug}.json). Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.']
+ lines+=['','## Verification','',f"Engine evidence: **{report['executionDate']}**, Core **{report.get('engineVersion', 'recorded snapshot')}**. This is tested source behavior, not confirmation of deployment.",'',f'This page records **{len(cases)} executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.','',f'[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/{slug}.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.']
  downloads=root/'docs/downloads/operator-behavior';downloads.mkdir(parents=True,exist_ok=True)
- (downloads/(slug+'.json')).write_text(json.dumps([{k:v for k,v in c.items() if k not in ['mongo','status']} for c in cases],indent=2)+'\n')
+ (downloads/(slug+'.json')).write_text(json.dumps([{k:v for k,v in c.items() if k not in ['mongo','status','actionableStatus','errorParity']} for c in cases],indent=2)+'\n')
  if not a.without_mongo:
   lines+=['','<!-- BEGIN MONGO PARITY -->','## MongoDB differences','']
   if cases[0]['status']=='NOT_COMPARABLE_EXPRESSION':lines+=['This name is a SrotaX extension or belongs to another MongoDB context. It is **not compared as a MongoDB aggregation expression**. This is not a missing implementation failure.']
   elif report['mongoVersion']=='not run':lines+=['Live MongoDB comparison has not run for these cases.']
   else:
    counts=collections.Counter(c['status'] for c in cases)
-   lines += [f"Compared with **MongoDB {report['mongoVersion']}**: **{counts['EXACT_MATCH']} exact BSON matches**, **{counts['BOTH_REJECTED']} both rejected**, **{counts['DIFFERENCE']} value/type/acceptance differences**, **{counts['FIELD_ORDER_DIFFERENCE']} object-field-order differences**.",'','“Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.']
-   diff=[c for c in cases if c['status'].endswith('DIFFERENCE')]
+   lines += [f"Compared with recorded **MongoDB {report['mongoVersion']}** results from **{report.get('mongoExecutionDate', report['executionDate'])}**: **{counts['EXACT_MATCH']} exact BSON matches**, **{counts['BOTH_REJECTED']} both rejected**, **{counts['DIFFERENCE']} value/type/acceptance differences**, **{counts['FIELD_ORDER_DIFFERENCE']} object-field-order differences**.",'','“Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.']
+   diff=[c for c in cases if c.get('actionableStatus')=='ACTIONABLE_DIFFERENCE']
+   ignored=[c for c in cases if c.get('actionableStatus')=='IGNORED_DIFFERENCE']
+   lines+=['',f'**{len(diff)} actionable differences; {len(ignored)} intentionally ignored differences.** Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.']
+   outside=[c for c in cases if c.get('actionableStatus')=='OUT_OF_SCOPE']
+   if outside:
+    lines+=['',f'**{len(outside)} out-of-scope timestamp differences:** excluded by scope decision, not matching results.','','| Tested case | SrotaX | MongoDB |','| --- | --- | --- |']
+    for c in outside:lines.append('| '+cell(c['operand']+' / '+c['kind'])+' | '+result(c['srotax'])+' | '+result(c['mongo'])+' |')
+   matched_errors=sum(c.get('errorParity')=='CODE_MESSAGE_MATCH' for c in cases)
+   if matched_errors:lines+=['',f'{matched_errors} rejected cases also match the recorded MongoDB error code and message after removing its execution-context prefix.']
    if diff:
     lines+=['','<details markdown="1">','<summary>Show observed differences</summary>','','| Tested case | SrotaX | MongoDB |','| --- | --- | --- |']
     for c in diff:lines.append('| '+cell(c['operand']+' / '+c['kind'])+' | '+result(c['srotax'])+' | '+result(c['mongo'])+' |')
     lines+=['','</details>']
-   else:lines+=['','No differences were observed in the compared cases.']
+   else:lines+=['','No actionable differences were observed in the compared cases.']
+   if ignored:
+    lines+=['','<details markdown="1">','<summary>Show intentionally ignored differences</summary>','','| Tested case | SrotaX | MongoDB |','| --- | --- | --- |']
+    for c in ignored:lines.append('| '+cell(c['operand']+' / '+c['kind'])+' | '+result(c['srotax'])+' | '+result(c['mongo'])+' |')
+    lines+=['','</details>']
    parity=root/'docs/downloads/operator-parity';parity.mkdir(parents=True,exist_ok=True)
    (parity/(slug+'.json')).write_text(json.dumps(cases,indent=2)+'\n')
    lines+=['',f'[Download full comparison evidence](../../downloads/operator-parity/{slug}.json).']

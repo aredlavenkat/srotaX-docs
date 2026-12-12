@@ -13,14 +13,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts year: null",
@@ -38,14 +39,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts year: missing",
@@ -61,14 +63,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts year: zero",
@@ -86,15 +89,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Year must be 1..9999"
+      "message": "Year must be 1..9999",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'year' must evaluate to an integer in the range 1 to 9999, found 0",
       "code": 40523,
       "error": "Location40523"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts year: negative",
@@ -112,15 +117,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Year must be 1..9999"
+      "message": "Year must be 1..9999",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'year' must evaluate to an integer in the range 1 to 9999, found -2",
       "code": 40523,
       "error": "Location40523"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts year: decimal",
@@ -138,15 +145,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "year must be an int64"
+      "message": "year must be an int64",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'year' must evaluate to an integer, found double with value 2.5",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts year: numeric string",
@@ -164,15 +173,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "year must be an integer"
+      "message": "year must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'year' must evaluate to an integer, found string with value \"12\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts year: text",
@@ -190,15 +201,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "year must be an integer"
+      "message": "year must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'year' must evaluate to an integer, found string with value \"hello\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts year: empty string",
@@ -216,15 +229,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "year must be an integer"
+      "message": "year must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'year' must evaluate to an integer, found string with value \"\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts year: boolean",
@@ -242,15 +257,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "year must be an integer"
+      "message": "year must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'year' must evaluate to an integer, found bool with value true",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts year: false",
@@ -268,15 +285,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "year must be an integer"
+      "message": "year must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'year' must evaluate to an integer, found bool with value false",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts year: typed date",
@@ -296,15 +315,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "year must be an integer"
+      "message": "year must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'year' must evaluate to an integer, found date with value 2026-01-15T15:00:00.000Z",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts year: decimal128",
@@ -324,15 +345,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "year must be an int64"
+      "message": "year must be an int64",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'year' must evaluate to an integer, found decimal with value 1.25",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts year: empty array",
@@ -350,15 +373,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "year must be an integer"
+      "message": "year must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'year' must evaluate to an integer, found array with value []",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts year: numeric array",
@@ -380,15 +405,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "year must be an integer"
+      "message": "year must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'year' must evaluate to an integer, found array with value [1, 2, 3]",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts year: mixed array",
@@ -411,15 +438,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "year must be an integer"
+      "message": "year must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'year' must evaluate to an integer, found array with value [1, null, \"x\", 3]",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts year: nested array",
@@ -445,15 +474,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "year must be an integer"
+      "message": "year must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'year' must evaluate to an integer, found array with value [[1, 2], [3]]",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts year: empty object",
@@ -471,15 +502,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "year must be an integer"
+      "message": "year must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'year' must evaluate to an integer, found object with value {}",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts year: object",
@@ -499,15 +532,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "year must be an integer"
+      "message": "year must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'year' must evaluate to an integer, found object with value {x: 1}",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts year: ISO date string",
@@ -525,15 +560,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "year must be an integer"
+      "message": "year must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'year' must evaluate to an integer, found string with value \"2026-01-15T15:00:00Z\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts month: null",
@@ -551,14 +588,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts month: missing",
@@ -574,14 +612,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts month: zero",
@@ -599,14 +638,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1701475200000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1701475200000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1701475200000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts month: negative",
@@ -624,14 +664,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1696204800000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1696204800000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1696204800000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts month: decimal",
@@ -649,15 +690,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "month must be an int64"
+      "message": "month must be an int64",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'month' must evaluate to an integer, found double with value 2.5",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts month: numeric string",
@@ -675,15 +718,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "month must be an integer"
+      "message": "month must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'month' must evaluate to an integer, found string with value \"12\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts month: text",
@@ -701,15 +746,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "month must be an integer"
+      "message": "month must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'month' must evaluate to an integer, found string with value \"hello\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts month: empty string",
@@ -727,15 +774,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "month must be an integer"
+      "message": "month must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'month' must evaluate to an integer, found string with value \"\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts month: boolean",
@@ -753,15 +802,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "month must be an integer"
+      "message": "month must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'month' must evaluate to an integer, found bool with value true",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts month: false",
@@ -779,15 +830,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "month must be an integer"
+      "message": "month must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'month' must evaluate to an integer, found bool with value false",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts month: typed date",
@@ -807,15 +860,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "month must be an integer"
+      "message": "month must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'month' must evaluate to an integer, found date with value 2026-01-15T15:00:00.000Z",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts month: decimal128",
@@ -835,15 +890,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "month must be an int64"
+      "message": "month must be an int64",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'month' must evaluate to an integer, found decimal with value 1.25",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts month: empty array",
@@ -861,15 +918,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "month must be an integer"
+      "message": "month must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'month' must evaluate to an integer, found array with value []",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts month: numeric array",
@@ -891,15 +950,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "month must be an integer"
+      "message": "month must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'month' must evaluate to an integer, found array with value [1, 2, 3]",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts month: mixed array",
@@ -922,15 +983,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "month must be an integer"
+      "message": "month must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'month' must evaluate to an integer, found array with value [1, null, \"x\", 3]",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts month: nested array",
@@ -956,15 +1019,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "month must be an integer"
+      "message": "month must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'month' must evaluate to an integer, found array with value [[1, 2], [3]]",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts month: empty object",
@@ -982,15 +1047,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "month must be an integer"
+      "message": "month must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'month' must evaluate to an integer, found object with value {}",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts month: object",
@@ -1010,15 +1077,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "month must be an integer"
+      "message": "month must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'month' must evaluate to an integer, found object with value {x: 1}",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts month: ISO date string",
@@ -1036,15 +1105,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "month must be an integer"
+      "message": "month must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'month' must evaluate to an integer, found string with value \"2026-01-15T15:00:00Z\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts day: null",
@@ -1062,14 +1133,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts day: missing",
@@ -1085,14 +1157,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts day: zero",
@@ -1110,14 +1183,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1703980800000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1703980800000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1703980800000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts day: negative",
@@ -1135,14 +1209,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1703808000000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1703808000000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1703808000000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts day: decimal",
@@ -1160,15 +1235,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "day must be an int64"
+      "message": "day must be an int64",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'day' must evaluate to an integer, found double with value 2.5",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts day: numeric string",
@@ -1186,15 +1263,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "day must be an integer"
+      "message": "day must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'day' must evaluate to an integer, found string with value \"12\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts day: text",
@@ -1212,15 +1291,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "day must be an integer"
+      "message": "day must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'day' must evaluate to an integer, found string with value \"hello\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts day: empty string",
@@ -1238,15 +1319,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "day must be an integer"
+      "message": "day must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'day' must evaluate to an integer, found string with value \"\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts day: boolean",
@@ -1264,15 +1347,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "day must be an integer"
+      "message": "day must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'day' must evaluate to an integer, found bool with value true",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts day: false",
@@ -1290,15 +1375,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "day must be an integer"
+      "message": "day must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'day' must evaluate to an integer, found bool with value false",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts day: typed date",
@@ -1318,15 +1405,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "day must be an integer"
+      "message": "day must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'day' must evaluate to an integer, found date with value 2026-01-15T15:00:00.000Z",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts day: decimal128",
@@ -1346,15 +1435,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "day must be an int64"
+      "message": "day must be an int64",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'day' must evaluate to an integer, found decimal with value 1.25",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts day: empty array",
@@ -1372,15 +1463,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "day must be an integer"
+      "message": "day must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'day' must evaluate to an integer, found array with value []",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts day: numeric array",
@@ -1402,15 +1495,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "day must be an integer"
+      "message": "day must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'day' must evaluate to an integer, found array with value [1, 2, 3]",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts day: mixed array",
@@ -1433,15 +1528,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "day must be an integer"
+      "message": "day must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'day' must evaluate to an integer, found array with value [1, null, \"x\", 3]",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts day: nested array",
@@ -1467,15 +1564,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "day must be an integer"
+      "message": "day must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'day' must evaluate to an integer, found array with value [[1, 2], [3]]",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts day: empty object",
@@ -1493,15 +1592,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "day must be an integer"
+      "message": "day must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'day' must evaluate to an integer, found object with value {}",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts day: object",
@@ -1521,15 +1622,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "day must be an integer"
+      "message": "day must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'day' must evaluate to an integer, found object with value {x: 1}",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts day: ISO date string",
@@ -1547,15 +1650,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "day must be an integer"
+      "message": "day must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'day' must evaluate to an integer, found string with value \"2026-01-15T15:00:00Z\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts hour: null",
@@ -1574,14 +1679,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts hour: missing",
@@ -1598,14 +1704,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts hour: zero",
@@ -1624,14 +1731,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts hour: negative",
@@ -1650,14 +1758,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704146400000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704146400000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704146400000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts hour: decimal",
@@ -1676,15 +1785,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "hour must be an int64"
+      "message": "hour must be an int64",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'hour' must evaluate to an integer, found double with value 2.5",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts hour: numeric string",
@@ -1703,15 +1814,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "hour must be an integer"
+      "message": "hour must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'hour' must evaluate to an integer, found string with value \"12\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts hour: text",
@@ -1730,15 +1843,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "hour must be an integer"
+      "message": "hour must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'hour' must evaluate to an integer, found string with value \"hello\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts hour: empty string",
@@ -1757,15 +1872,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "hour must be an integer"
+      "message": "hour must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'hour' must evaluate to an integer, found string with value \"\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts hour: boolean",
@@ -1784,15 +1901,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "hour must be an integer"
+      "message": "hour must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'hour' must evaluate to an integer, found bool with value true",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts hour: false",
@@ -1811,15 +1930,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "hour must be an integer"
+      "message": "hour must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'hour' must evaluate to an integer, found bool with value false",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts hour: typed date",
@@ -1840,15 +1961,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "hour must be an integer"
+      "message": "hour must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'hour' must evaluate to an integer, found date with value 2026-01-15T15:00:00.000Z",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts hour: decimal128",
@@ -1869,15 +1992,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "hour must be an int64"
+      "message": "hour must be an int64",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'hour' must evaluate to an integer, found decimal with value 1.25",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts hour: empty array",
@@ -1896,15 +2021,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "hour must be an integer"
+      "message": "hour must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'hour' must evaluate to an integer, found array with value []",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts hour: numeric array",
@@ -1927,15 +2054,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "hour must be an integer"
+      "message": "hour must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'hour' must evaluate to an integer, found array with value [1, 2, 3]",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts hour: mixed array",
@@ -1959,15 +2088,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "hour must be an integer"
+      "message": "hour must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'hour' must evaluate to an integer, found array with value [1, null, \"x\", 3]",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts hour: nested array",
@@ -1994,15 +2125,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "hour must be an integer"
+      "message": "hour must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'hour' must evaluate to an integer, found array with value [[1, 2], [3]]",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts hour: empty object",
@@ -2021,15 +2154,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "hour must be an integer"
+      "message": "hour must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'hour' must evaluate to an integer, found object with value {}",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts hour: object",
@@ -2050,15 +2185,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "hour must be an integer"
+      "message": "hour must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'hour' must evaluate to an integer, found object with value {x: 1}",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts hour: ISO date string",
@@ -2077,15 +2214,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "hour must be an integer"
+      "message": "hour must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'hour' must evaluate to an integer, found string with value \"2026-01-15T15:00:00Z\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts minute: null",
@@ -2104,14 +2243,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts minute: missing",
@@ -2128,14 +2268,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts minute: zero",
@@ -2154,14 +2295,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts minute: negative",
@@ -2180,14 +2322,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153480000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153480000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153480000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts minute: decimal",
@@ -2206,15 +2349,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "minute must be an int64"
+      "message": "minute must be an int64",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'minute' must evaluate to an integer, found double with value 2.5",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts minute: numeric string",
@@ -2233,15 +2378,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "minute must be an integer"
+      "message": "minute must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'minute' must evaluate to an integer, found string with value \"12\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts minute: text",
@@ -2260,15 +2407,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "minute must be an integer"
+      "message": "minute must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'minute' must evaluate to an integer, found string with value \"hello\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts minute: empty string",
@@ -2287,15 +2436,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "minute must be an integer"
+      "message": "minute must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'minute' must evaluate to an integer, found string with value \"\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts minute: boolean",
@@ -2314,15 +2465,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "minute must be an integer"
+      "message": "minute must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'minute' must evaluate to an integer, found bool with value true",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts minute: false",
@@ -2341,15 +2494,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "minute must be an integer"
+      "message": "minute must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'minute' must evaluate to an integer, found bool with value false",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts minute: typed date",
@@ -2370,15 +2525,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "minute must be an integer"
+      "message": "minute must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'minute' must evaluate to an integer, found date with value 2026-01-15T15:00:00.000Z",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts minute: decimal128",
@@ -2399,15 +2556,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "minute must be an int64"
+      "message": "minute must be an int64",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'minute' must evaluate to an integer, found decimal with value 1.25",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts minute: empty array",
@@ -2426,15 +2585,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "minute must be an integer"
+      "message": "minute must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'minute' must evaluate to an integer, found array with value []",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts minute: numeric array",
@@ -2457,15 +2618,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "minute must be an integer"
+      "message": "minute must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'minute' must evaluate to an integer, found array with value [1, 2, 3]",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts minute: mixed array",
@@ -2489,15 +2652,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "minute must be an integer"
+      "message": "minute must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'minute' must evaluate to an integer, found array with value [1, null, \"x\", 3]",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts minute: nested array",
@@ -2524,15 +2689,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "minute must be an integer"
+      "message": "minute must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'minute' must evaluate to an integer, found array with value [[1, 2], [3]]",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts minute: empty object",
@@ -2551,15 +2718,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "minute must be an integer"
+      "message": "minute must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'minute' must evaluate to an integer, found object with value {}",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts minute: object",
@@ -2580,15 +2749,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "minute must be an integer"
+      "message": "minute must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'minute' must evaluate to an integer, found object with value {x: 1}",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts minute: ISO date string",
@@ -2607,15 +2778,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "minute must be an integer"
+      "message": "minute must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'minute' must evaluate to an integer, found string with value \"2026-01-15T15:00:00Z\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts second: null",
@@ -2634,14 +2807,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts second: missing",
@@ -2658,14 +2832,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts second: zero",
@@ -2684,14 +2859,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts second: negative",
@@ -2710,14 +2886,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153598000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153598000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153598000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts second: decimal",
@@ -2736,15 +2913,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "second must be an int64"
+      "message": "second must be an int64",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'second' must evaluate to an integer, found double with value 2.5",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts second: numeric string",
@@ -2763,15 +2942,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "second must be an integer"
+      "message": "second must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'second' must evaluate to an integer, found string with value \"12\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts second: text",
@@ -2790,15 +2971,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "second must be an integer"
+      "message": "second must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'second' must evaluate to an integer, found string with value \"hello\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts second: empty string",
@@ -2817,15 +3000,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "second must be an integer"
+      "message": "second must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'second' must evaluate to an integer, found string with value \"\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts second: boolean",
@@ -2844,15 +3029,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "second must be an integer"
+      "message": "second must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'second' must evaluate to an integer, found bool with value true",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts second: false",
@@ -2871,15 +3058,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "second must be an integer"
+      "message": "second must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'second' must evaluate to an integer, found bool with value false",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts second: typed date",
@@ -2900,15 +3089,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "second must be an integer"
+      "message": "second must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'second' must evaluate to an integer, found date with value 2026-01-15T15:00:00.000Z",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts second: decimal128",
@@ -2929,15 +3120,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "second must be an int64"
+      "message": "second must be an int64",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'second' must evaluate to an integer, found decimal with value 1.25",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts second: empty array",
@@ -2956,15 +3149,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "second must be an integer"
+      "message": "second must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'second' must evaluate to an integer, found array with value []",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts second: numeric array",
@@ -2987,15 +3182,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "second must be an integer"
+      "message": "second must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'second' must evaluate to an integer, found array with value [1, 2, 3]",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts second: mixed array",
@@ -3019,15 +3216,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "second must be an integer"
+      "message": "second must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'second' must evaluate to an integer, found array with value [1, null, \"x\", 3]",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts second: nested array",
@@ -3054,15 +3253,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "second must be an integer"
+      "message": "second must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'second' must evaluate to an integer, found array with value [[1, 2], [3]]",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts second: empty object",
@@ -3081,15 +3282,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "second must be an integer"
+      "message": "second must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'second' must evaluate to an integer, found object with value {}",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts second: object",
@@ -3110,15 +3313,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "second must be an integer"
+      "message": "second must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'second' must evaluate to an integer, found object with value {x: 1}",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts second: ISO date string",
@@ -3137,15 +3342,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "second must be an integer"
+      "message": "second must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'second' must evaluate to an integer, found string with value \"2026-01-15T15:00:00Z\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts millisecond: null",
@@ -3164,14 +3371,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts millisecond: missing",
@@ -3188,14 +3396,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts millisecond: zero",
@@ -3214,14 +3423,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts millisecond: negative",
@@ -3240,14 +3450,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153599998\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153599998\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153599998\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts millisecond: decimal",
@@ -3266,15 +3477,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "millisecond must be an int64"
+      "message": "millisecond must be an int64",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'millisecond' must evaluate to an integer, found double with value 2.5",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts millisecond: numeric string",
@@ -3293,15 +3506,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "millisecond must be an integer"
+      "message": "millisecond must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'millisecond' must evaluate to an integer, found string with value \"12\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts millisecond: text",
@@ -3320,15 +3535,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "millisecond must be an integer"
+      "message": "millisecond must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'millisecond' must evaluate to an integer, found string with value \"hello\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts millisecond: empty string",
@@ -3347,15 +3564,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "millisecond must be an integer"
+      "message": "millisecond must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'millisecond' must evaluate to an integer, found string with value \"\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts millisecond: boolean",
@@ -3374,15 +3593,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "millisecond must be an integer"
+      "message": "millisecond must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'millisecond' must evaluate to an integer, found bool with value true",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts millisecond: false",
@@ -3401,15 +3622,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "millisecond must be an integer"
+      "message": "millisecond must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'millisecond' must evaluate to an integer, found bool with value false",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts millisecond: typed date",
@@ -3430,15 +3653,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "millisecond must be an integer"
+      "message": "millisecond must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'millisecond' must evaluate to an integer, found date with value 2026-01-15T15:00:00.000Z",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts millisecond: decimal128",
@@ -3459,15 +3684,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "millisecond must be an int64"
+      "message": "millisecond must be an int64",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'millisecond' must evaluate to an integer, found decimal with value 1.25",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts millisecond: empty array",
@@ -3486,15 +3713,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "millisecond must be an integer"
+      "message": "millisecond must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'millisecond' must evaluate to an integer, found array with value []",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts millisecond: numeric array",
@@ -3517,15 +3746,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "millisecond must be an integer"
+      "message": "millisecond must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'millisecond' must evaluate to an integer, found array with value [1, 2, 3]",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts millisecond: mixed array",
@@ -3549,15 +3780,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "millisecond must be an integer"
+      "message": "millisecond must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'millisecond' must evaluate to an integer, found array with value [1, null, \"x\", 3]",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts millisecond: nested array",
@@ -3584,15 +3817,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "millisecond must be an integer"
+      "message": "millisecond must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'millisecond' must evaluate to an integer, found array with value [[1, 2], [3]]",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts millisecond: empty object",
@@ -3611,15 +3846,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "millisecond must be an integer"
+      "message": "millisecond must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'millisecond' must evaluate to an integer, found object with value {}",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts millisecond: object",
@@ -3640,15 +3877,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "millisecond must be an integer"
+      "message": "millisecond must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'millisecond' must evaluate to an integer, found object with value {x: 1}",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts millisecond: ISO date string",
@@ -3667,15 +3906,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "millisecond must be an integer"
+      "message": "millisecond must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: 'millisecond' must evaluate to an integer, found string with value \"2026-01-15T15:00:00Z\"",
       "code": 40515,
       "error": "Location40515"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts isoWeekYear: null",
@@ -3694,15 +3935,18 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeekYear: missing",
@@ -3719,15 +3963,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeekYear: zero",
@@ -3746,15 +3993,18 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Cannot mix ISO week and calendar fields"
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeekYear: negative",
@@ -3773,15 +4023,18 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Cannot mix ISO week and calendar fields"
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeekYear: decimal",
@@ -3800,15 +4053,18 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Cannot mix ISO week and calendar fields"
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeekYear: numeric string",
@@ -3827,15 +4083,18 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Cannot mix ISO week and calendar fields"
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeekYear: text",
@@ -3854,15 +4113,18 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Cannot mix ISO week and calendar fields"
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeekYear: empty string",
@@ -3881,15 +4143,18 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Cannot mix ISO week and calendar fields"
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeekYear: boolean",
@@ -3908,15 +4173,18 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Cannot mix ISO week and calendar fields"
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeekYear: false",
@@ -3935,15 +4203,18 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Cannot mix ISO week and calendar fields"
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeekYear: typed date",
@@ -3964,15 +4235,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Cannot mix ISO week and calendar fields"
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeekYear: decimal128",
@@ -3993,15 +4267,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Cannot mix ISO week and calendar fields"
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeekYear: empty array",
@@ -4020,15 +4297,18 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Cannot mix ISO week and calendar fields"
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeekYear: numeric array",
@@ -4051,15 +4331,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Cannot mix ISO week and calendar fields"
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeekYear: mixed array",
@@ -4083,15 +4366,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Cannot mix ISO week and calendar fields"
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeekYear: nested array",
@@ -4118,15 +4404,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Cannot mix ISO week and calendar fields"
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeekYear: empty object",
@@ -4145,15 +4434,18 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Cannot mix ISO week and calendar fields"
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeekYear: object",
@@ -4174,15 +4466,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Cannot mix ISO week and calendar fields"
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeekYear: ISO date string",
@@ -4201,15 +4496,18 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Cannot mix ISO week and calendar fields"
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeek: null",
@@ -4228,15 +4526,18 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeek: missing",
@@ -4253,15 +4554,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeek: zero",
@@ -4280,15 +4584,18 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeek: negative",
@@ -4307,15 +4614,18 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeek: decimal",
@@ -4334,15 +4644,18 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeek: numeric string",
@@ -4361,15 +4674,18 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeek: text",
@@ -4388,15 +4704,18 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeek: empty string",
@@ -4415,15 +4734,18 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeek: boolean",
@@ -4442,15 +4764,18 @@
       "probe": true
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeek: false",
@@ -4469,15 +4794,18 @@
       "probe": false
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeek: typed date",
@@ -4498,15 +4826,18 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeek: decimal128",
@@ -4527,15 +4858,18 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeek: empty array",
@@ -4554,15 +4888,18 @@
       "probe": []
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeek: numeric array",
@@ -4585,15 +4922,18 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeek: mixed array",
@@ -4617,15 +4957,18 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeek: nested array",
@@ -4652,15 +4995,18 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeek: empty object",
@@ -4679,15 +5025,18 @@
       "probe": {}
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeek: object",
@@ -4708,15 +5057,18 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoWeek: ISO date string",
@@ -4735,15 +5087,18 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoDayOfWeek: null",
@@ -4762,15 +5117,18 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoDayOfWeek: missing",
@@ -4787,15 +5145,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoDayOfWeek: zero",
@@ -4814,15 +5175,18 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoDayOfWeek: negative",
@@ -4841,15 +5205,18 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoDayOfWeek: decimal",
@@ -4868,15 +5235,18 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoDayOfWeek: numeric string",
@@ -4895,15 +5265,18 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoDayOfWeek: text",
@@ -4922,15 +5295,18 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoDayOfWeek: empty string",
@@ -4949,15 +5325,18 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoDayOfWeek: boolean",
@@ -4976,15 +5355,18 @@
       "probe": true
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoDayOfWeek: false",
@@ -5003,15 +5385,18 @@
       "probe": false
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoDayOfWeek: typed date",
@@ -5032,15 +5417,18 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoDayOfWeek: decimal128",
@@ -5061,15 +5449,18 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoDayOfWeek: empty array",
@@ -5088,15 +5479,18 @@
       "probe": []
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoDayOfWeek: numeric array",
@@ -5119,15 +5513,18 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoDayOfWeek: mixed array",
@@ -5151,15 +5548,18 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoDayOfWeek: nested array",
@@ -5186,15 +5586,18 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoDayOfWeek: empty object",
@@ -5213,15 +5616,18 @@
       "probe": {}
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoDayOfWeek: object",
@@ -5242,15 +5648,18 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts isoDayOfWeek: ISO date string",
@@ -5269,15 +5678,18 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 40489,
+      "message": "$dateFromParts does not allow mixing natural dates with ISO dates"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates",
       "code": 40489,
       "error": "Location40489"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateFromParts timezone: null",
@@ -5296,14 +5708,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts timezone: missing",
@@ -5320,14 +5733,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts timezone: zero",
@@ -5346,15 +5760,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found int",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts timezone: negative",
@@ -5373,15 +5789,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found int",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts timezone: decimal",
@@ -5400,15 +5818,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found double",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts timezone: numeric string",
@@ -5427,15 +5847,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "DateTimeException",
-      "message": "Invalid ID for region-based ZoneId, invalid format: 12"
+      "message": "Invalid ID for region-based ZoneId, invalid format: 12",
+      "error": "DateTimeException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: unrecognized time zone identifier: \"12\"",
       "code": 40485,
       "error": "Location40485"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts timezone: text",
@@ -5454,15 +5876,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "ZoneRulesException",
-      "message": "Unknown time-zone ID: hello"
+      "message": "Unknown time-zone ID: hello",
+      "error": "ZoneRulesException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: unrecognized time zone identifier: \"hello\"",
       "code": 40485,
       "error": "Location40485"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts timezone: empty string",
@@ -5481,15 +5905,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "DateTimeException",
-      "message": "Invalid ID for ZoneOffset, invalid format: "
+      "message": "Invalid ID for ZoneOffset, invalid format: ",
+      "error": "DateTimeException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: unrecognized time zone identifier: \"\"",
       "code": 40485,
       "error": "Location40485"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts timezone: boolean",
@@ -5508,15 +5934,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found bool",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts timezone: false",
@@ -5535,15 +5963,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found bool",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts timezone: typed date",
@@ -5564,15 +5994,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found date",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts timezone: decimal128",
@@ -5593,15 +6025,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found decimal",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts timezone: empty array",
@@ -5620,15 +6054,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found array",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts timezone: numeric array",
@@ -5651,15 +6087,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found array",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts timezone: mixed array",
@@ -5683,15 +6121,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found array",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts timezone: nested array",
@@ -5718,15 +6158,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found array",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts timezone: empty object",
@@ -5745,15 +6187,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found object",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts timezone: object",
@@ -5774,15 +6218,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found object",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts timezone: ISO date string",
@@ -5801,15 +6247,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "DateTimeException",
-      "message": "Invalid ID for region-based ZoneId, invalid format: 2026-01-15T15:00:00Z"
+      "message": "Invalid ID for region-based ZoneId, invalid format: 2026-01-15T15:00:00Z",
+      "error": "DateTimeException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: unrecognized time zone identifier: \"2026-01-15T15:00:00Z\"",
       "code": 40485,
       "error": "Location40485"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts omit year",
@@ -5824,15 +6272,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "year or isoWeekYear is required"
+      "message": "year or isoWeekYear is required",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts requires either 'year' or 'isoWeekYear' to be present",
       "code": 40516,
       "error": "Location40516"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts omit month",
@@ -5847,14 +6297,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts omit day",
@@ -5869,14 +6320,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704067200000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704067200000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704067200000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts omit hour",
@@ -5892,14 +6344,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts omit minute",
@@ -5915,14 +6368,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts omit second",
@@ -5938,14 +6392,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts omit millisecond",
@@ -5961,14 +6416,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts omit isoWeekYear",
@@ -5984,14 +6440,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts omit isoWeek",
@@ -6007,14 +6464,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts omit isoDayOfWeek",
@@ -6030,14 +6488,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts omit timezone",
@@ -6053,14 +6512,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateFromParts empty arguments",
@@ -6072,15 +6532,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Date operator requires named arguments"
+      "message": "Date operator requires named arguments",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateFromParts only supports an object as its argument",
       "code": 40519,
       "error": "Location40519"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateFromParts unknown option",
@@ -6094,14 +6556,16 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "year or isoWeekYear is required"
+      "message": "year or isoWeekYear is required",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Unrecognized argument to $dateFromParts: unexpected",
       "code": 40518,
       "error": "Location40518"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   }
 ]

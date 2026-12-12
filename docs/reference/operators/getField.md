@@ -36,16 +36,16 @@ For the `field` argument:
 
 | Input case | Supplied value | Result |
 | --- | --- | --- |
-| null | null | Error — $getField requires a document input and string field. |
-| missing | Field absent | Error — $getField requires a document input and string field. |
-| decimal | 2.5 | Error — $getField requires a document input and string field. |
-| numeric string | "12" | null |
-| text | "hello" | null |
-| boolean | true | Error — $getField requires a document input and string field. |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $getField requires a document input and string field. |
-| empty array | [] | Error — $getField requires a document input and string field. |
-| numeric array | [1,2,3] | Error — $getField requires a document input and string field. |
-| object | {"x":1} | Error — $getField requires a document input and string field. |
+| null | null | Error — $getField requires a string field |
+| missing | Field absent | Error — $getField requires a string field |
+| decimal | 2.5 | Error — $getField requires a string field |
+| numeric string | "12" | Missing (field omitted) |
+| text | "hello" | Missing (field omitted) |
+| boolean | true | Error — $getField requires a string field |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $getField requires a string field |
+| empty array | [] | Error — $getField requires a string field |
+| numeric array | [1,2,3] | Error — $getField requires a string field |
+| object | {"x":1} | Error — $getField requires a string field |
 
 ### Argument handling
 
@@ -87,50 +87,50 @@ Each table changes **only the indicated argument** from the example above. Other
 
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
-| null | null | Error — $getField requires a document input and string field. |
-| missing | Field absent | Error — $getField requires a document input and string field. |
-| zero | 0 | Error — $getField requires a document input and string field. |
-| negative | -2 | Error — $getField requires a document input and string field. |
-| decimal | 2.5 | Error — $getField requires a document input and string field. |
-| numeric string | "12" | null |
-| text | "hello" | null |
-| empty string | "" | null |
-| boolean | true | Error — $getField requires a document input and string field. |
-| false | false | Error — $getField requires a document input and string field. |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $getField requires a document input and string field. |
-| decimal128 | {"$numberDecimal":"1.25"} | Error — $getField requires a document input and string field. |
-| empty array | [] | Error — $getField requires a document input and string field. |
-| numeric array | [1,2,3] | Error — $getField requires a document input and string field. |
-| mixed array | [1,null,"x",3] | Error — $getField requires a document input and string field. |
-| nested array | [[1,2],[3]] | Error — $getField requires a document input and string field. |
-| empty object | {} | Error — $getField requires a document input and string field. |
-| object | {"x":1} | Error — $getField requires a document input and string field. |
-| ISO date string | "2026-01-15T15:00:00Z" | null |
+| null | null | Error — $getField requires a string field |
+| missing | Field absent | Error — $getField requires a string field |
+| zero | 0 | Error — $getField requires a string field |
+| negative | -2 | Error — $getField requires a string field |
+| decimal | 2.5 | Error — $getField requires a string field |
+| numeric string | "12" | Missing (field omitted) |
+| text | "hello" | Missing (field omitted) |
+| empty string | "" | Missing (field omitted) |
+| boolean | true | Error — $getField requires a string field |
+| false | false | Error — $getField requires a string field |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $getField requires a string field |
+| decimal128 | {"$numberDecimal":"1.25"} | Error — $getField requires a string field |
+| empty array | [] | Error — $getField requires a string field |
+| numeric array | [1,2,3] | Error — $getField requires a string field |
+| mixed array | [1,null,"x",3] | Error — $getField requires a string field |
+| nested array | [[1,2],[3]] | Error — $getField requires a string field |
+| empty object | {} | Error — $getField requires a string field |
+| object | {"x":1} | Error — $getField requires a string field |
+| ISO date string | "2026-01-15T15:00:00Z" | Missing (field omitted) |
 | omitted named argument | Argument removed | Error — $getField requires 'field' and 'input' keys. |
 
 **Argument: `input`**
 
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
-| null | null | Error — $getField requires a document input and string field. |
-| missing | Field absent | Error — $getField requires a document input and string field. |
-| zero | 0 | Error — $getField requires a document input and string field. |
-| negative | -2 | Error — $getField requires a document input and string field. |
-| decimal | 2.5 | Error — $getField requires a document input and string field. |
-| numeric string | "12" | Error — $getField requires a document input and string field. |
-| text | "hello" | Error — $getField requires a document input and string field. |
-| empty string | "" | Error — $getField requires a document input and string field. |
-| boolean | true | Error — $getField requires a document input and string field. |
-| false | false | Error — $getField requires a document input and string field. |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $getField requires a document input and string field. |
-| decimal128 | {"$numberDecimal":"1.25"} | Error — $getField requires a document input and string field. |
-| empty array | [] | Error — $getField requires a document input and string field. |
-| numeric array | [1,2,3] | Error — $getField requires a document input and string field. |
-| mixed array | [1,null,"x",3] | Error — $getField requires a document input and string field. |
-| nested array | [[1,2],[3]] | Error — $getField requires a document input and string field. |
-| empty object | {} | null |
-| object | {"x":1} | null |
-| ISO date string | "2026-01-15T15:00:00Z" | Error — $getField requires a document input and string field. |
+| null | null | null |
+| missing | Field absent | Missing (field omitted) |
+| zero | 0 | Missing (field omitted) |
+| negative | -2 | Missing (field omitted) |
+| decimal | 2.5 | Missing (field omitted) |
+| numeric string | "12" | Missing (field omitted) |
+| text | "hello" | Missing (field omitted) |
+| empty string | "" | Missing (field omitted) |
+| boolean | true | Missing (field omitted) |
+| false | false | Missing (field omitted) |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Missing (field omitted) |
+| decimal128 | {"$numberDecimal":"1.25"} | Missing (field omitted) |
+| empty array | [] | Missing (field omitted) |
+| numeric array | [1,2,3] | Missing (field omitted) |
+| mixed array | [1,null,"x",3] | Missing (field omitted) |
+| nested array | [[1,2],[3]] | Missing (field omitted) |
+| empty object | {} | Missing (field omitted) |
+| object | {"x":1} | Missing (field omitted) |
+| ISO date string | "2026-01-15T15:00:00Z" | Missing (field omitted) |
 | omitted named argument | Argument removed | Error — $getField requires 'field' and 'input' keys. |
 
 
@@ -158,54 +158,28 @@ Input:
 {}
 ```
 
-**SrotaX:** null.
+**SrotaX:** Missing (field omitted).
 
 </details>
 
 ## Verification
 
+Engine evidence: **2026-12-12**, Core **0.1.7-SNAPSHOT**. This is tested source behavior, not confirmation of deployment.
+
 This page records **44 executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.
 
-[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/getField.json). Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
+[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/getField.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
 
 <!-- BEGIN MONGO PARITY -->
 ## MongoDB differences
 
-Compared with **MongoDB 9.0.4**: **1 exact BSON matches**, **19 both rejected**, **24 value/type/acceptance differences**, **0 object-field-order differences**.
+Compared with recorded **MongoDB 9.0.4** results from **2026-10-25**: **25 exact BSON matches**, **19 both rejected**, **0 value/type/acceptance differences**, **0 object-field-order differences**.
 
 “Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.
 
-<details markdown="1">
-<summary>Show observed differences</summary>
+**0 actionable differences; 0 intentionally ignored differences.** Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.
 
-| Tested case | SrotaX | MongoDB |
-| --- | --- | --- |
-| field / numeric string | null | Missing (field omitted) |
-| field / text | null | Missing (field omitted) |
-| field / empty string | null | Missing (field omitted) |
-| field / ISO date string | null | Missing (field omitted) |
-| input / null | Error — $getField requires a document input and string field. | null |
-| input / missing | Error — $getField requires a document input and string field. | Missing (field omitted) |
-| input / zero | Error — $getField requires a document input and string field. | Missing (field omitted) |
-| input / negative | Error — $getField requires a document input and string field. | Missing (field omitted) |
-| input / decimal | Error — $getField requires a document input and string field. | Missing (field omitted) |
-| input / numeric string | Error — $getField requires a document input and string field. | Missing (field omitted) |
-| input / text | Error — $getField requires a document input and string field. | Missing (field omitted) |
-| input / empty string | Error — $getField requires a document input and string field. | Missing (field omitted) |
-| input / boolean | Error — $getField requires a document input and string field. | Missing (field omitted) |
-| input / false | Error — $getField requires a document input and string field. | Missing (field omitted) |
-| input / typed date | Error — $getField requires a document input and string field. | Missing (field omitted) |
-| input / decimal128 | Error — $getField requires a document input and string field. | Missing (field omitted) |
-| input / empty array | Error — $getField requires a document input and string field. | Missing (field omitted) |
-| input / numeric array | Error — $getField requires a document input and string field. | Missing (field omitted) |
-| input / mixed array | Error — $getField requires a document input and string field. | Missing (field omitted) |
-| input / nested array | Error — $getField requires a document input and string field. | Missing (field omitted) |
-| input / empty object | null | Missing (field omitted) |
-| input / object | null | Missing (field omitted) |
-| input / ISO date string | Error — $getField requires a document input and string field. | Missing (field omitted) |
-| all / boundary example | null | Missing (field omitted) |
-
-</details>
+No actionable differences were observed in the compared cases.
 
 [Download full comparison evidence](../../downloads/operator-parity/getField.json).
 

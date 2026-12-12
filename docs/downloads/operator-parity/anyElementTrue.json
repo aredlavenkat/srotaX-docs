@@ -14,14 +14,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": true}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": true}"
     },
     "mongo": {
       "bson": "{\"v\": true}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$anyElementTrue array[0]: null",
@@ -37,15 +38,18 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": false}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17041,
+      "message": "$anyElementTrue's argument must be an array, but is null"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is null",
       "code": 17041,
       "error": "Location17041"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$anyElementTrue array[0]: missing",
@@ -59,15 +63,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": false}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17041,
+      "message": "$anyElementTrue's argument must be an array, but is missing"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is missing",
       "code": 17041,
       "error": "Location17041"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$anyElementTrue array[0]: zero",
@@ -83,15 +90,18 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": false}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17041,
+      "message": "$anyElementTrue's argument must be an array, but is int"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is int",
       "code": 17041,
       "error": "Location17041"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$anyElementTrue array[0]: negative",
@@ -107,15 +117,18 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": true}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17041,
+      "message": "$anyElementTrue's argument must be an array, but is int"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is int",
       "code": 17041,
       "error": "Location17041"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$anyElementTrue array[0]: decimal",
@@ -131,15 +144,18 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": true}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17041,
+      "message": "$anyElementTrue's argument must be an array, but is double"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is double",
       "code": 17041,
       "error": "Location17041"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$anyElementTrue array[0]: numeric string",
@@ -155,15 +171,18 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": true}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17041,
+      "message": "$anyElementTrue's argument must be an array, but is string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is string",
       "code": 17041,
       "error": "Location17041"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$anyElementTrue array[0]: text",
@@ -179,15 +198,18 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": true}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17041,
+      "message": "$anyElementTrue's argument must be an array, but is string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is string",
       "code": 17041,
       "error": "Location17041"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$anyElementTrue array[0]: empty string",
@@ -203,15 +225,18 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": false}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17041,
+      "message": "$anyElementTrue's argument must be an array, but is string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is string",
       "code": 17041,
       "error": "Location17041"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$anyElementTrue array[0]: boolean",
@@ -227,15 +252,18 @@
       "probe": true
     },
     "srotax": {
-      "bson": "{\"v\": true}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17041,
+      "message": "$anyElementTrue's argument must be an array, but is bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is bool",
       "code": 17041,
       "error": "Location17041"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$anyElementTrue array[0]: false",
@@ -251,15 +279,18 @@
       "probe": false
     },
     "srotax": {
-      "bson": "{\"v\": false}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17041,
+      "message": "$anyElementTrue's argument must be an array, but is bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is bool",
       "code": 17041,
       "error": "Location17041"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$anyElementTrue array[0]: typed date",
@@ -277,15 +308,18 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": true}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17041,
+      "message": "$anyElementTrue's argument must be an array, but is date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is date",
       "code": 17041,
       "error": "Location17041"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$anyElementTrue array[0]: decimal128",
@@ -303,15 +337,18 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": true}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17041,
+      "message": "$anyElementTrue's argument must be an array, but is decimal"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is decimal",
       "code": 17041,
       "error": "Location17041"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$anyElementTrue array[0]: empty array",
@@ -327,14 +364,15 @@
       "probe": []
     },
     "srotax": {
-      "bson": "{\"v\": false}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": false}"
     },
     "mongo": {
       "bson": "{\"v\": false}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$anyElementTrue array[0]: numeric array",
@@ -354,14 +392,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": true}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": true}"
     },
     "mongo": {
       "bson": "{\"v\": true}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$anyElementTrue array[0]: mixed array",
@@ -382,14 +421,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": true}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": true}"
     },
     "mongo": {
       "bson": "{\"v\": true}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$anyElementTrue array[0]: nested array",
@@ -413,14 +453,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": true}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": true}"
     },
     "mongo": {
       "bson": "{\"v\": true}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$anyElementTrue array[0]: empty object",
@@ -436,15 +477,18 @@
       "probe": {}
     },
     "srotax": {
-      "bson": "{\"v\": true}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17041,
+      "message": "$anyElementTrue's argument must be an array, but is object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is object",
       "code": 17041,
       "error": "Location17041"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$anyElementTrue array[0]: object",
@@ -462,15 +506,18 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": true}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17041,
+      "message": "$anyElementTrue's argument must be an array, but is object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is object",
       "code": 17041,
       "error": "Location17041"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$anyElementTrue array[0]: ISO date string",
@@ -486,15 +533,18 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": true}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 17041,
+      "message": "$anyElementTrue's argument must be an array, but is string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $anyElementTrue's argument must be an array, but is string",
       "code": 17041,
       "error": "Location17041"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$anyElementTrue empty arguments",
@@ -506,15 +556,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": false}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 16020,
+      "message": "Expression $anyElementTrue takes exactly 1 arguments. 0 were passed in."
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $anyElementTrue takes exactly 1 arguments. 0 were passed in.",
       "code": 16020,
       "error": "Location16020"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$anyElementTrue unknown option",
@@ -528,14 +581,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$anyElementTrue expects an array."
+      "error": "MongoExpressionException",
+      "code": 17041,
+      "message": "$anyElementTrue's argument must be an array, but is object"
     },
     "mongo": {
       "message": "Failed to optimize pipeline :: caused by :: $anyElementTrue's argument must be an array, but is object",
       "code": 17041,
       "error": "Location17041"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   }
 ]

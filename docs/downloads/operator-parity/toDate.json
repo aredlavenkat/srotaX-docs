@@ -9,14 +9,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toDate input: null",
@@ -30,14 +31,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toDate input: missing",
@@ -49,14 +51,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toDate input: zero",
@@ -70,15 +73,18 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"0\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 241,
+      "message": "Unsupported conversion from int to date in $convert with no onError value"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from int to date in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$toDate input: negative",
@@ -92,15 +98,18 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"-2\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 241,
+      "message": "Unsupported conversion from int to date in $convert with no onError value"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from int to date in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$toDate input: decimal",
@@ -114,14 +123,15 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"2\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"2\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"2\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toDate input: numeric string",
@@ -135,15 +145,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target date"
+      "message": "$convert failed for target date",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Error parsing date string '12'; 0: Unexpected character '1'; 1: Unexpected character '2'",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toDate input: text",
@@ -157,15 +169,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target date"
+      "message": "$convert failed for target date",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Error parsing date string 'hello'; 0: passing a time zone identifier as part of the string is not allowed 'h'",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toDate input: empty string",
@@ -179,15 +193,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target date"
+      "message": "$convert failed for target date",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Error parsing date string ''; 0: Empty string '\u0000'",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toDate input: boolean",
@@ -201,15 +217,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target date"
+      "message": "$convert failed for target date",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from bool to date in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toDate input: false",
@@ -223,15 +241,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target date"
+      "message": "$convert failed for target date",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from bool to date in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toDate input: typed date",
@@ -247,14 +267,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1768489200000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1768489200000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1768489200000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toDate input: decimal128",
@@ -270,14 +291,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toDate input: empty array",
@@ -291,15 +313,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target date"
+      "message": "$convert failed for target date",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from array to date in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toDate input: numeric array",
@@ -317,15 +341,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target date"
+      "message": "$convert failed for target date",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from array to date in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toDate input: mixed array",
@@ -344,15 +370,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target date"
+      "message": "$convert failed for target date",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from array to date in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toDate input: nested array",
@@ -374,15 +402,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target date"
+      "message": "$convert failed for target date",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from array to date in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toDate input: empty object",
@@ -396,15 +426,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target date"
+      "message": "$convert failed for target date",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from object to date in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toDate input: object",
@@ -420,15 +452,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target date"
+      "message": "$convert failed for target date",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from object to date in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toDate input: ISO date string",
@@ -442,14 +476,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1768489200000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1768489200000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1768489200000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toDate empty arguments",
@@ -461,15 +496,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$toDate requires one argument"
+      "message": "$toDate requires one argument",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $toDate requires a single argument, got 0",
       "code": 50723,
       "error": "Location50723"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toDate unknown option",
@@ -483,14 +520,16 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target date"
+      "message": "$convert failed for target date",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Failed to optimize pipeline :: caused by :: Unsupported conversion from object to date in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   }
 ]

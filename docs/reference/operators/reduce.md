@@ -38,15 +38,15 @@ For the `input` argument:
 
 | Input case | Supplied value | Result |
 | --- | --- | --- |
-| null | null | Error — $reduce 'input' must resolve to an array |
-| missing | Field absent | Error — $reduce 'input' must resolve to an array |
+| null | null | null |
+| missing | Field absent | null |
 | decimal | 2.5 | Error — $reduce 'input' must resolve to an array |
 | numeric string | "12" | Error — $reduce 'input' must resolve to an array |
 | text | "hello" | Error — $reduce 'input' must resolve to an array |
 | boolean | true | Error — $reduce 'input' must resolve to an array |
 | typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $reduce 'input' must resolve to an array |
 | empty array | [] | 0 (int32) |
-| numeric array | [1,2,3] | 6.0 (double) |
+| numeric array | [1,2,3] | 6 (int32) |
 | object | {"x":1} | Error — $reduce 'input' must resolve to an array |
 
 ### Argument handling
@@ -82,7 +82,7 @@ Input document:
 {}
 ```
 
-**Observed SrotaX result:** 3.0 (double).
+**Observed SrotaX result:** 3 (int32).
 
 ## Detailed input cases
 
@@ -96,8 +96,8 @@ Each table changes **only the indicated argument** from the example above. Other
 
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
-| null | null | Error — $reduce 'input' must resolve to an array |
-| missing | Field absent | Error — $reduce 'input' must resolve to an array |
+| null | null | null |
+| missing | Field absent | null |
 | zero | 0 | Error — $reduce 'input' must resolve to an array |
 | negative | -2 | Error — $reduce 'input' must resolve to an array |
 | decimal | 2.5 | Error — $reduce 'input' must resolve to an array |
@@ -109,7 +109,7 @@ Each table changes **only the indicated argument** from the example above. Other
 | typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $reduce 'input' must resolve to an array |
 | decimal128 | {"$numberDecimal":"1.25"} | Error — $reduce 'input' must resolve to an array |
 | empty array | [] | 0 (int32) |
-| numeric array | [1,2,3] | 6.0 (double) |
+| numeric array | [1,2,3] | 6 (int32) |
 | mixed array | [1,null,"x",3] | null |
 | nested array | [[1,2],[3]] | Error — $add only supports numeric types. |
 | empty object | {} | Error — $reduce 'input' must resolve to an array |
@@ -123,8 +123,8 @@ Each table changes **only the indicated argument** from the example above. Other
 | --- | --- | --- |
 | null | null | null |
 | missing | Field absent | null |
-| zero | 0 | 3.0 (double) |
-| negative | -2 | 1.0 (double) |
+| zero | 0 | 3 (int32) |
+| negative | -2 | 1 (int32) |
 | decimal | 2.5 | 5.5 (double) |
 | numeric string | "12" | Error — $add only supports numeric types. |
 | text | "hello" | Error — $add only supports numeric types. |
@@ -132,7 +132,7 @@ Each table changes **only the indicated argument** from the example above. Other
 | boolean | true | Error — $add only supports numeric types. |
 | false | false | Error — $add only supports numeric types. |
 | typed date | {"$date":"2026-01-15T15:00:00Z"} | {'$numberLong': '1768489200003'} (date) |
-| decimal128 | {"$numberDecimal":"1.25"} | 4.25 (double) |
+| decimal128 | {"$numberDecimal":"1.25"} | 4.25 (decimal128) |
 | empty array | [] | Error — $add only supports numeric types. |
 | numeric array | [1,2,3] | Error — $add only supports numeric types. |
 | mixed array | [1,null,"x",3] | Error — $add only supports numeric types. |
@@ -147,7 +147,7 @@ Each table changes **only the indicated argument** from the example above. Other
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
 | null | null | null |
-| missing | Field absent | null |
+| missing | Field absent | Missing (field omitted) |
 | zero | 0 | 0 (int32) |
 | negative | -2 | -2 (int32) |
 | decimal | 2.5 | 2.5 (double) |
@@ -200,39 +200,28 @@ Input:
 {}
 ```
 
-**SrotaX:** 6.0 (double).
+**SrotaX:** 6 (int32).
 
 </details>
 
 ## Verification
 
+Engine evidence: **2026-12-12**, Core **0.1.7-SNAPSHOT**. This is tested source behavior, not confirmation of deployment.
+
 This page records **64 executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.
 
-[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/reduce.json). Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
+[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/reduce.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
 
 <!-- BEGIN MONGO PARITY -->
 ## MongoDB differences
 
-Compared with **MongoDB 9.0.4**: **24 exact BSON matches**, **31 both rejected**, **9 value/type/acceptance differences**, **0 object-field-order differences**.
+Compared with recorded **MongoDB 9.0.4** results from **2026-10-25**: **33 exact BSON matches**, **31 both rejected**, **0 value/type/acceptance differences**, **0 object-field-order differences**.
 
 “Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.
 
-<details markdown="1">
-<summary>Show observed differences</summary>
+**0 actionable differences; 0 intentionally ignored differences.** Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.
 
-| Tested case | SrotaX | MongoDB |
-| --- | --- | --- |
-| all / baseline | 3.0 (double) | 3 (int32) |
-| input / null | Error — $reduce 'input' must resolve to an array | null |
-| input / missing | Error — $reduce 'input' must resolve to an array | null |
-| input / numeric array | 6.0 (double) | 6 (int32) |
-| initialValue / zero | 3.0 (double) | 3 (int32) |
-| initialValue / negative | 1.0 (double) | 1 (int32) |
-| initialValue / decimal128 | 4.25 (double) | 4.25 (decimal128) |
-| in / missing | null | Missing (field omitted) |
-| all / boundary example | 6.0 (double) | 6 (int32) |
-
-</details>
+No actionable differences were observed in the compared cases.
 
 [Download full comparison evidence](../../downloads/operator-parity/reduce.json).
 

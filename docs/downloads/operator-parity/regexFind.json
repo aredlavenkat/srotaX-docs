@@ -12,14 +12,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"idx\": {\"$numberInt\": \"0\"}, \"captures\": [], \"match\": \"ab\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"match\": \"ab\", \"captures\": [], \"idx\": {\"$numberInt\": \"0\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"match\": \"ab\", \"idx\": {\"$numberInt\": \"0\"}, \"captures\": []}}",
       "present": true
     },
-    "status": "FIELD_ORDER_DIFFERENCE"
+    "status": "FIELD_ORDER_DIFFERENCE",
+    "actionableStatus": "IGNORED_DIFFERENCE"
   },
   {
     "id": "$regexFind input: null",
@@ -36,14 +37,15 @@
       "probe": null
     },
     "srotax": {
-      "error": "NullPointerException",
-      "message": "Cannot invoke \"java.lang.CharSequence.length()\" because \"this.text\" is null"
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexFind input: missing",
@@ -58,14 +60,15 @@
     },
     "input": {},
     "srotax": {
-      "error": "NullPointerException",
-      "message": "Cannot invoke \"java.lang.CharSequence.length()\" because \"this.text\" is null"
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexFind input: zero",
@@ -82,15 +85,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind input: negative",
@@ -107,15 +112,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind input: decimal",
@@ -132,15 +139,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Double cannot be cast to class java.lang.String (java.lang.Double and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind input: numeric string",
@@ -157,14 +166,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexFind input: text",
@@ -181,14 +191,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexFind input: empty string",
@@ -205,14 +216,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexFind input: boolean",
@@ -229,15 +241,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind input: false",
@@ -254,15 +268,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind input: typed date",
@@ -281,15 +297,17 @@
       }
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.Date cannot be cast to class java.lang.String (java.util.Date and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind input: decimal128",
@@ -308,15 +326,17 @@
       }
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class org.bson.types.Decimal128 cannot be cast to class java.lang.String (org.bson.types.Decimal128 is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')"
+      "message": "$regexFind input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind input: empty array",
@@ -333,15 +353,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind input: numeric array",
@@ -362,15 +384,17 @@
       ]
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind input: mixed array",
@@ -392,15 +416,17 @@
       ]
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind input: nested array",
@@ -425,15 +451,17 @@
       ]
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind input: empty object",
@@ -450,15 +478,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')"
+      "message": "$regexFind input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind input: object",
@@ -477,15 +507,17 @@
       }
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')"
+      "message": "$regexFind input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind input: ISO date string",
@@ -502,14 +534,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexFind regex: null",
@@ -526,14 +559,15 @@
       "probe": null
     },
     "srotax": {
-      "error": "NullPointerException",
-      "message": "Cannot invoke \"String.isEmpty()\" because \"this.pattern\" is null"
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexFind regex: missing",
@@ -548,14 +582,15 @@
     },
     "input": {},
     "srotax": {
-      "error": "NullPointerException",
-      "message": "Cannot invoke \"String.isEmpty()\" because \"this.pattern\" is null"
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexFind regex: zero",
@@ -572,15 +607,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind regex must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind regex: negative",
@@ -597,15 +634,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind regex must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind regex: decimal",
@@ -622,15 +661,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Double cannot be cast to class java.lang.String (java.lang.Double and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind regex must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind regex: numeric string",
@@ -647,14 +688,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexFind regex: text",
@@ -671,14 +713,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexFind regex: empty string",
@@ -695,14 +738,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": {\"idx\": {\"$numberInt\": \"0\"}, \"captures\": [], \"match\": \"\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"match\": \"\", \"captures\": [], \"idx\": {\"$numberInt\": \"0\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"match\": \"\", \"idx\": {\"$numberInt\": \"0\"}, \"captures\": []}}",
       "present": true
     },
-    "status": "FIELD_ORDER_DIFFERENCE"
+    "status": "FIELD_ORDER_DIFFERENCE",
+    "actionableStatus": "IGNORED_DIFFERENCE"
   },
   {
     "id": "$regexFind regex: boolean",
@@ -719,15 +763,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind regex must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind regex: false",
@@ -744,15 +790,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind regex must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind regex: typed date",
@@ -771,15 +819,17 @@
       }
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.Date cannot be cast to class java.lang.String (java.util.Date and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind regex must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind regex: decimal128",
@@ -798,15 +848,17 @@
       }
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class org.bson.types.Decimal128 cannot be cast to class java.lang.String (org.bson.types.Decimal128 is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')"
+      "message": "$regexFind regex must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind regex: empty array",
@@ -823,15 +875,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind regex must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind regex: numeric array",
@@ -852,15 +906,17 @@
       ]
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind regex must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind regex: mixed array",
@@ -882,15 +938,17 @@
       ]
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind regex must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind regex: nested array",
@@ -915,15 +973,17 @@
       ]
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind regex must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind regex: empty object",
@@ -940,15 +1000,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')"
+      "message": "$regexFind regex must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind regex: object",
@@ -967,15 +1029,17 @@
       }
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')"
+      "message": "$regexFind regex must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind regex: ISO date string",
@@ -992,14 +1056,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexFind options: null",
@@ -1017,14 +1082,15 @@
       "probe": null
     },
     "srotax": {
-      "error": "NullPointerException",
-      "message": "Cannot invoke \"String.matches(String)\" because \"options\" is null"
+      "present": true,
+      "bson": "{\"v\": {\"match\": \"ab\", \"captures\": [], \"idx\": {\"$numberInt\": \"0\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"match\": \"ab\", \"idx\": {\"$numberInt\": \"0\"}, \"captures\": []}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "FIELD_ORDER_DIFFERENCE",
+    "actionableStatus": "IGNORED_DIFFERENCE"
   },
   {
     "id": "$regexFind options: missing",
@@ -1040,14 +1106,15 @@
     },
     "input": {},
     "srotax": {
-      "error": "NullPointerException",
-      "message": "Cannot invoke \"String.matches(String)\" because \"options\" is null"
+      "present": true,
+      "bson": "{\"v\": {\"match\": \"ab\", \"captures\": [], \"idx\": {\"$numberInt\": \"0\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"match\": \"ab\", \"idx\": {\"$numberInt\": \"0\"}, \"captures\": []}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "FIELD_ORDER_DIFFERENCE",
+    "actionableStatus": "IGNORED_DIFFERENCE"
   },
   {
     "id": "$regexFind options: zero",
@@ -1065,15 +1132,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind options: negative",
@@ -1091,15 +1160,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind options: decimal",
@@ -1117,15 +1188,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Double cannot be cast to class java.lang.String (java.lang.Double and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind options: numeric string",
@@ -1143,15 +1216,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Unsupported regex option"
+      "message": "Unsupported regex option",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind invalid flag in regex options: 1",
       "code": 51108,
       "error": "Location51108"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind options: text",
@@ -1169,15 +1244,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Unsupported regex option"
+      "message": "Unsupported regex option",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind invalid flag in regex options: h",
       "code": 51108,
       "error": "Location51108"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind options: empty string",
@@ -1195,14 +1272,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": {\"idx\": {\"$numberInt\": \"0\"}, \"captures\": [], \"match\": \"ab\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"match\": \"ab\", \"captures\": [], \"idx\": {\"$numberInt\": \"0\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"match\": \"ab\", \"idx\": {\"$numberInt\": \"0\"}, \"captures\": []}}",
       "present": true
     },
-    "status": "FIELD_ORDER_DIFFERENCE"
+    "status": "FIELD_ORDER_DIFFERENCE",
+    "actionableStatus": "IGNORED_DIFFERENCE"
   },
   {
     "id": "$regexFind options: boolean",
@@ -1220,15 +1298,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind options: false",
@@ -1246,15 +1326,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind options: typed date",
@@ -1274,15 +1356,17 @@
       }
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.Date cannot be cast to class java.lang.String (java.util.Date and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind options: decimal128",
@@ -1302,15 +1386,17 @@
       }
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class org.bson.types.Decimal128 cannot be cast to class java.lang.String (org.bson.types.Decimal128 is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')"
+      "message": "$regexFind options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind options: empty array",
@@ -1328,15 +1414,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind options: numeric array",
@@ -1358,15 +1446,17 @@
       ]
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind options: mixed array",
@@ -1389,15 +1479,17 @@
       ]
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind options: nested array",
@@ -1423,15 +1515,17 @@
       ]
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind options: empty object",
@@ -1449,15 +1543,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')"
+      "message": "$regexFind options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind options: object",
@@ -1477,15 +1573,17 @@
       }
     },
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstrap')"
+      "message": "$regexFind options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind options: ISO date string",
@@ -1503,15 +1601,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Unsupported regex option"
+      "message": "Unsupported regex option",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexFind invalid flag in regex options: 2",
       "code": 51108,
       "error": "Location51108"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind omit input",
@@ -1525,15 +1625,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "NullPointerException",
-      "message": "Cannot invoke \"java.lang.CharSequence.length()\" because \"this.text\" is null"
+      "message": "$regexFind requires input and regex",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $regexFind requires 'input' parameter",
       "code": 31022,
       "error": "Location31022"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind omit regex",
@@ -1547,15 +1649,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "NullPointerException",
-      "message": "Cannot invoke \"String.isEmpty()\" because \"this.pattern\" is null"
+      "message": "$regexFind requires input and regex",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $regexFind requires 'regex' parameter",
       "code": 31023,
       "error": "Location31023"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind omit options",
@@ -1570,14 +1674,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"idx\": {\"$numberInt\": \"0\"}, \"captures\": [], \"match\": \"ab\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"match\": \"ab\", \"captures\": [], \"idx\": {\"$numberInt\": \"0\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"match\": \"ab\", \"idx\": {\"$numberInt\": \"0\"}, \"captures\": []}}",
       "present": true
     },
-    "status": "FIELD_ORDER_DIFFERENCE"
+    "status": "FIELD_ORDER_DIFFERENCE",
+    "actionableStatus": "IGNORED_DIFFERENCE"
   },
   {
     "id": "$regexFind empty arguments",
@@ -1589,15 +1694,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "ClassCastException",
-      "message": "class java.util.ArrayList cannot be cast to class java.util.Map (java.util.ArrayList and java.util.Map are in module java.base of loader 'bootstrap')"
+      "message": "$regexFind requires input and regex",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $regexFind expects an object of named arguments but found: array",
       "code": 51103,
       "error": "Location51103"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexFind unknown option",
@@ -1611,14 +1718,16 @@
     },
     "input": {},
     "srotax": {
-      "error": "NullPointerException",
-      "message": "Cannot invoke \"String.isEmpty()\" because \"this.pattern\" is null"
+      "message": "$regexFind requires input and regex",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $regexFind found an unknown argument: unexpected",
       "code": 31024,
       "error": "Location31024"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   }
 ]

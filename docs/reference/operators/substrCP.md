@@ -30,20 +30,24 @@ Arguments are positional: keep the order shown. The authoring signature accepts 
 
 The following observations use the example expression below. Each row substitutes one argument while retaining the other example arguments. A missing field differs from an explicit null; the result shown is what Core actually returned.
 
+Tested numeric and date inputs are converted to strings. Null/missing becomes an empty string; boolean and container inputs remain rejected. Full locale/collation and numeric-format edge parity is not certified.
+
+Uses Unicode code-point positions. Start and length must be nonnegative, exactly representable int32 values; fractional or out-of-range values fail.
+
 For the `input` argument:
 
 | Input case | Supplied value | Result |
 | --- | --- | --- |
-| null | null | Error — $substrCP expects (string, int, int) |
-| missing | Field absent | Error — $substrCP expects (string, int, int) |
-| decimal | 2.5 | Error — $substrCP expects (string, int, int) |
+| null | null | "" |
+| missing | Field absent | "" |
+| decimal | 2.5 | ".5" |
 | numeric string | "12" | "2" |
 | text | "hello" | "ell" |
-| boolean | true | Error — $substrCP expects (string, int, int) |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $substrCP expects (string, int, int) |
-| empty array | [] | Error — $substrCP expects (string, int, int) |
-| numeric array | [1,2,3] | Error — $substrCP expects (string, int, int) |
-| object | {"x":1} | Error — $substrCP expects (string, int, int) |
+| boolean | true | Error — Cannot coerce value to string |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | "026" |
+| empty array | [] | Error — Cannot coerce value to string |
+| numeric array | [1,2,3] | Error — Cannot coerce value to string |
+| object | {"x":1} | Error — Cannot coerce value to string |
 
 ### Argument handling
 
@@ -84,110 +88,97 @@ Each table changes **only the indicated argument** from the example above. Other
 
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
-| null | null | Error — $substrCP expects (string, int, int) |
-| missing | Field absent | Error — $substrCP expects (string, int, int) |
-| zero | 0 | Error — $substrCP expects (string, int, int) |
-| negative | -2 | Error — $substrCP expects (string, int, int) |
-| decimal | 2.5 | Error — $substrCP expects (string, int, int) |
+| null | null | "" |
+| missing | Field absent | "" |
+| zero | 0 | "" |
+| negative | -2 | "2" |
+| decimal | 2.5 | ".5" |
 | numeric string | "12" | "2" |
 | text | "hello" | "ell" |
 | empty string | "" | "" |
-| boolean | true | Error — $substrCP expects (string, int, int) |
-| false | false | Error — $substrCP expects (string, int, int) |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $substrCP expects (string, int, int) |
-| decimal128 | {"$numberDecimal":"1.25"} | Error — $substrCP expects (string, int, int) |
-| empty array | [] | Error — $substrCP expects (string, int, int) |
-| numeric array | [1,2,3] | Error — $substrCP expects (string, int, int) |
-| mixed array | [1,null,"x",3] | Error — $substrCP expects (string, int, int) |
-| nested array | [[1,2],[3]] | Error — $substrCP expects (string, int, int) |
-| empty object | {} | Error — $substrCP expects (string, int, int) |
-| object | {"x":1} | Error — $substrCP expects (string, int, int) |
+| boolean | true | Error — Cannot coerce value to string |
+| false | false | Error — Cannot coerce value to string |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | "026" |
+| decimal128 | {"$numberDecimal":"1.25"} | ".25" |
+| empty array | [] | Error — Cannot coerce value to string |
+| numeric array | [1,2,3] | Error — Cannot coerce value to string |
+| mixed array | [1,null,"x",3] | Error — Cannot coerce value to string |
+| nested array | [[1,2],[3]] | Error — Cannot coerce value to string |
+| empty object | {} | Error — Cannot coerce value to string |
+| object | {"x":1} | Error — Cannot coerce value to string |
 | ISO date string | "2026-01-15T15:00:00Z" | "026" |
 
 **Argument: `start[1]`**
 
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
-| null | null | Error — $substrCP expects (string, int, int) |
-| missing | Field absent | Error — $substrCP expects (string, int, int) |
+| null | null | Error — Substring index and length must be numeric |
+| missing | Field absent | Error — Substring index and length must be numeric |
 | zero | 0 | "hel" |
-| negative | -2 | "" |
-| decimal | 2.5 | "llo" |
-| numeric string | "12" | Error — $substrCP expects (string, int, int) |
-| text | "hello" | Error — $substrCP expects (string, int, int) |
-| empty string | "" | Error — $substrCP expects (string, int, int) |
-| boolean | true | Error — $substrCP expects (string, int, int) |
-| false | false | Error — $substrCP expects (string, int, int) |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $substrCP expects (string, int, int) |
-| decimal128 | {"$numberDecimal":"1.25"} | "ell" |
-| empty array | [] | Error — $substrCP expects (string, int, int) |
-| numeric array | [1,2,3] | Error — $substrCP expects (string, int, int) |
-| mixed array | [1,null,"x",3] | Error — $substrCP expects (string, int, int) |
-| nested array | [[1,2],[3]] | Error — $substrCP expects (string, int, int) |
-| empty object | {} | Error — $substrCP expects (string, int, int) |
-| object | {"x":1} | Error — $substrCP expects (string, int, int) |
-| ISO date string | "2026-01-15T15:00:00Z" | Error — $substrCP expects (string, int, int) |
+| negative | -2 | Error 34455 — $substrCP: the starting index must be nonnegative integer. |
+| decimal | 2.5 | Error 34451 — $substrCP: starting index cannot be represented as a 32-bit integral value: 2.5 |
+| numeric string | "12" | Error — Substring index and length must be numeric |
+| text | "hello" | Error — Substring index and length must be numeric |
+| empty string | "" | Error — Substring index and length must be numeric |
+| boolean | true | Error — Substring index and length must be numeric |
+| false | false | Error — Substring index and length must be numeric |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — Substring index and length must be numeric |
+| decimal128 | {"$numberDecimal":"1.25"} | Error 34451 — $substrCP: starting index cannot be represented as a 32-bit integral value: 1.25 |
+| empty array | [] | Error — Substring index and length must be numeric |
+| numeric array | [1,2,3] | Error — Substring index and length must be numeric |
+| mixed array | [1,null,"x",3] | Error — Substring index and length must be numeric |
+| nested array | [[1,2],[3]] | Error — Substring index and length must be numeric |
+| empty object | {} | Error — Substring index and length must be numeric |
+| object | {"x":1} | Error — Substring index and length must be numeric |
+| ISO date string | "2026-01-15T15:00:00Z" | Error — Substring index and length must be numeric |
 
 **Argument: `length[2]`**
 
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
-| null | null | Error — $substrCP expects (string, int, int) |
-| missing | Field absent | Error — $substrCP expects (string, int, int) |
+| null | null | Error — Substring index and length must be numeric |
+| missing | Field absent | Error — Substring index and length must be numeric |
 | zero | 0 | "" |
-| negative | -2 | "" |
-| decimal | 2.5 | "el" |
-| numeric string | "12" | Error — $substrCP expects (string, int, int) |
-| text | "hello" | Error — $substrCP expects (string, int, int) |
-| empty string | "" | Error — $substrCP expects (string, int, int) |
-| boolean | true | Error — $substrCP expects (string, int, int) |
-| false | false | Error — $substrCP expects (string, int, int) |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $substrCP expects (string, int, int) |
-| decimal128 | {"$numberDecimal":"1.25"} | "e" |
-| empty array | [] | Error — $substrCP expects (string, int, int) |
-| numeric array | [1,2,3] | Error — $substrCP expects (string, int, int) |
-| mixed array | [1,null,"x",3] | Error — $substrCP expects (string, int, int) |
-| nested array | [[1,2],[3]] | Error — $substrCP expects (string, int, int) |
-| empty object | {} | Error — $substrCP expects (string, int, int) |
-| object | {"x":1} | Error — $substrCP expects (string, int, int) |
-| ISO date string | "2026-01-15T15:00:00Z" | Error — $substrCP expects (string, int, int) |
+| negative | -2 | Error 34454 — $substrCP: length must be a nonnegative integer. |
+| decimal | 2.5 | Error 34453 — $substrCP: length cannot be represented as a 32-bit integral value: 2.5 |
+| numeric string | "12" | Error — Substring index and length must be numeric |
+| text | "hello" | Error — Substring index and length must be numeric |
+| empty string | "" | Error — Substring index and length must be numeric |
+| boolean | true | Error — Substring index and length must be numeric |
+| false | false | Error — Substring index and length must be numeric |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — Substring index and length must be numeric |
+| decimal128 | {"$numberDecimal":"1.25"} | Error 34453 — $substrCP: length cannot be represented as a 32-bit integral value: 1.25 |
+| empty array | [] | Error — Substring index and length must be numeric |
+| numeric array | [1,2,3] | Error — Substring index and length must be numeric |
+| mixed array | [1,null,"x",3] | Error — Substring index and length must be numeric |
+| nested array | [[1,2],[3]] | Error — Substring index and length must be numeric |
+| empty object | {} | Error — Substring index and length must be numeric |
+| object | {"x":1} | Error — Substring index and length must be numeric |
+| ISO date string | "2026-01-15T15:00:00Z" | Error — Substring index and length must be numeric |
 
 
 </details>
 
 ## Verification
 
+Engine evidence: **2026-12-12**, Core **0.1.7-SNAPSHOT**. This is tested source behavior, not confirmation of deployment.
+
 This page records **60 executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.
 
-[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/substrCP.json). Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
+[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/substrCP.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
 
 <!-- BEGIN MONGO PARITY -->
 ## MongoDB differences
 
-Compared with **MongoDB 9.0.4**: **7 exact BSON matches**, **40 both rejected**, **13 value/type/acceptance differences**, **0 object-field-order differences**.
+Compared with recorded **MongoDB 9.0.4** results from **2026-10-25**: **14 exact BSON matches**, **46 both rejected**, **0 value/type/acceptance differences**, **0 object-field-order differences**.
 
 “Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.
 
-<details markdown="1">
-<summary>Show observed differences</summary>
+**0 actionable differences; 0 intentionally ignored differences.** Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.
 
-| Tested case | SrotaX | MongoDB |
-| --- | --- | --- |
-| input[0] / null | Error — $substrCP expects (string, int, int) | "" |
-| input[0] / missing | Error — $substrCP expects (string, int, int) | "" |
-| input[0] / zero | Error — $substrCP expects (string, int, int) | "" |
-| input[0] / negative | Error — $substrCP expects (string, int, int) | "2" |
-| input[0] / decimal | Error — $substrCP expects (string, int, int) | ".5" |
-| input[0] / typed date | Error — $substrCP expects (string, int, int) | "026" |
-| input[0] / decimal128 | Error — $substrCP expects (string, int, int) | ".25" |
-| start[1] / negative | "" | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrCP: the starting index must be nonnegative integer. |
-| start[1] / decimal | "llo" | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrCP: starting index cannot be represented as a 32-bit  |
-| start[1] / decimal128 | "ell" | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrCP: starting index cannot be represented as a 32-bit  |
-| length[2] / negative | "" | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrCP: length must be a nonnegative integer. |
-| length[2] / decimal | "el" | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrCP: length cannot be represented as a 32-bit integral |
-| length[2] / decimal128 | "e" | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $substrCP: length cannot be represented as a 32-bit integral |
+6 rejected cases also match the recorded MongoDB error code and message after removing its execution-context prefix.
 
-</details>
+No actionable differences were observed in the compared cases.
 
 [Download full comparison evidence](../../downloads/operator-parity/substrCP.json).
 

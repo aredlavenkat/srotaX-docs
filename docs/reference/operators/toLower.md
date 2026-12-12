@@ -22,27 +22,29 @@ The value goes directly after the operator name; do not add an `input` wrapper.
 
 The following observations use the example expression below. Each row substitutes one argument while retaining the other example arguments. A missing field differs from an explicit null; the result shown is what Core actually returned.
 
+Tested numeric and date inputs are converted to strings. Null/missing becomes an empty string; boolean and container inputs remain rejected. Full locale/collation and numeric-format edge parity is not certified.
+
 For the `input` argument:
 
 | Input case | Supplied value | Result |
 | --- | --- | --- |
 | null | null | "" |
 | missing | Field absent | "" |
-| decimal | 2.5 | Error — $toLower requires a string. |
+| decimal | 2.5 | "2.5" |
 | numeric string | "12" | "12" |
 | text | "hello" | "hello" |
-| boolean | true | Error — $toLower requires a string. |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $toLower requires a string. |
-| empty array | [] | Error — $toLower requires a string. |
-| numeric array | [1,2,3] | Error — $toLower requires a string. |
-| object | {"x":1} | Error — $toLower requires a string. |
+| boolean | true | Error — Cannot coerce value to string |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | "2026-01-15t15:00:00.000z" |
+| empty array | [] | Error — Cannot coerce value to string |
+| numeric array | [1,2,3] | Error — Cannot coerce value to string |
+| object | {"x":1} | Error — Cannot coerce value to string |
 
 ### Argument handling
 
 | Invocation | Result |
 | --- | --- |
 | {"$toLower":[]} | Error — $toLower requires one argument |
-| {"$toLower":{"unexpected":1}} | Error — $toLower requires a string. |
+| {"$toLower":{"unexpected":1}} | Error — Cannot coerce value to string |
 
 ## Examples
 
@@ -74,22 +76,22 @@ Each table changes **only the indicated argument** from the example above. Other
 | --- | --- | --- |
 | null | null | "" |
 | missing | Field absent | "" |
-| zero | 0 | Error — $toLower requires a string. |
-| negative | -2 | Error — $toLower requires a string. |
-| decimal | 2.5 | Error — $toLower requires a string. |
+| zero | 0 | "0" |
+| negative | -2 | "-2" |
+| decimal | 2.5 | "2.5" |
 | numeric string | "12" | "12" |
 | text | "hello" | "hello" |
 | empty string | "" | "" |
-| boolean | true | Error — $toLower requires a string. |
-| false | false | Error — $toLower requires a string. |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $toLower requires a string. |
-| decimal128 | {"$numberDecimal":"1.25"} | Error — $toLower requires a string. |
-| empty array | [] | Error — $toLower requires a string. |
-| numeric array | [1,2,3] | Error — $toLower requires a string. |
-| mixed array | [1,null,"x",3] | Error — $toLower requires a string. |
-| nested array | [[1,2],[3]] | Error — $toLower requires a string. |
-| empty object | {} | Error — $toLower requires a string. |
-| object | {"x":1} | Error — $toLower requires a string. |
+| boolean | true | Error — Cannot coerce value to string |
+| false | false | Error — Cannot coerce value to string |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | "2026-01-15t15:00:00.000z" |
+| decimal128 | {"$numberDecimal":"1.25"} | "1.25" |
+| empty array | [] | Error — Cannot coerce value to string |
+| numeric array | [1,2,3] | Error — Cannot coerce value to string |
+| mixed array | [1,null,"x",3] | Error — Cannot coerce value to string |
+| nested array | [[1,2],[3]] | Error — Cannot coerce value to string |
+| empty object | {} | Error — Cannot coerce value to string |
+| object | {"x":1} | Error — Cannot coerce value to string |
 | ISO date string | "2026-01-15T15:00:00Z" | "2026-01-15t15:00:00z" |
 
 
@@ -97,29 +99,22 @@ Each table changes **only the indicated argument** from the example above. Other
 
 ## Verification
 
+Engine evidence: **2026-12-12**, Core **0.1.7-SNAPSHOT**. This is tested source behavior, not confirmation of deployment.
+
 This page records **22 executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.
 
-[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/toLower.json). Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
+[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/toLower.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
 
 <!-- BEGIN MONGO PARITY -->
 ## MongoDB differences
 
-Compared with **MongoDB 9.0.4**: **7 exact BSON matches**, **10 both rejected**, **5 value/type/acceptance differences**, **0 object-field-order differences**.
+Compared with recorded **MongoDB 9.0.4** results from **2026-10-25**: **12 exact BSON matches**, **10 both rejected**, **0 value/type/acceptance differences**, **0 object-field-order differences**.
 
 “Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.
 
-<details markdown="1">
-<summary>Show observed differences</summary>
+**0 actionable differences; 0 intentionally ignored differences.** Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.
 
-| Tested case | SrotaX | MongoDB |
-| --- | --- | --- |
-| input / zero | Error — $toLower requires a string. | "0" |
-| input / negative | Error — $toLower requires a string. | "-2" |
-| input / decimal | Error — $toLower requires a string. | "2.5" |
-| input / typed date | Error — $toLower requires a string. | "2026-01-15t15:00:00.000z" |
-| input / decimal128 | Error — $toLower requires a string. | "1.25" |
-
-</details>
+No actionable differences were observed in the compared cases.
 
 [Download full comparison evidence](../../downloads/operator-parity/toLower.json).
 

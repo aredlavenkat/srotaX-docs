@@ -18,11 +18,13 @@ Expression supplying the value to process. A field reference such as `"$price"` 
 
 The value goes directly after the operator name; do not add an `input` wrapper.
 
+**Out of scope for supported business pipelines.** These operators remain registered, but BSON timestamp semantics are not a supported compatibility contract. Their eight recorded mismatches are excluded from actionable totals, not fixed. Ordinary business dates use Java Date/Instant. Runtime and Studio availability are unchanged.
+
 ## Behavior
 
 The following observations use the example expression below. Each row substitutes one argument while retaining the other example arguments. A missing field differs from an explicit null; the result shown is what Core actually returned.
 
-Date cases use JVM timezone `America/Toronto` and locale `en-IN`. Named date operators with timezone support generally default to UTC; older single-date extraction operators can use the JVM timezone.
+Date cases use JVM timezone `America/Toronto` and locale `en-IN`. Updated date extraction and named date operators default to UTC unless an explicit timezone is supplied.
 
 For the `input` argument:
 
@@ -102,28 +104,31 @@ Each table changes **only the indicated argument** from the example above. Other
 
 ## Verification
 
+Engine evidence: **2026-12-12**, Core **0.1.7-SNAPSHOT**. This is tested source behavior, not confirmation of deployment.
+
 This page records **22 executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.
 
-[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/tsIncrement.json). Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
+[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/tsIncrement.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
 
 <!-- BEGIN MONGO PARITY -->
 ## MongoDB differences
 
-Compared with **MongoDB 9.0.4**: **2 exact BSON matches**, **16 both rejected**, **4 value/type/acceptance differences**, **0 object-field-order differences**.
+Compared with recorded **MongoDB 9.0.4** results from **2026-10-25**: **2 exact BSON matches**, **16 both rejected**, **4 value/type/acceptance differences**, **0 object-field-order differences**.
 
 “Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.
 
-<details markdown="1">
-<summary>Show observed differences</summary>
+**0 actionable differences; 0 intentionally ignored differences.** Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.
+
+**4 out-of-scope timestamp differences:** excluded by scope decision, not matching results.
 
 | Tested case | SrotaX | MongoDB |
 | --- | --- | --- |
-| all / baseline | 2 (int64) | Error — Failed to optimize pipeline :: caused by ::  Argument to $tsIncrement must be a timestamp, but is object |
-| input / empty object | null | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by ::  Argument to $tsIncrement must be a timestamp, but is object |
-| input / object | null | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by ::  Argument to $tsIncrement must be a timestamp, but is object |
-| all / unknown option | null | Error — Failed to optimize pipeline :: caused by ::  Argument to $tsIncrement must be a timestamp, but is object |
+| all / baseline | 2 (int64) | Error 5687302 — Failed to optimize pipeline :: caused by ::  Argument to $tsIncrement must be a timestamp, but is object |
+| input / empty object | null | Error 5687302 — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by ::  Argument to $tsIncrement must be a timestamp, but is object |
+| input / object | null | Error 5687302 — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by ::  Argument to $tsIncrement must be a timestamp, but is object |
+| all / unknown option | null | Error 5687302 — Failed to optimize pipeline :: caused by ::  Argument to $tsIncrement must be a timestamp, but is object |
 
-</details>
+No actionable differences were observed in the compared cases.
 
 [Download full comparison evidence](../../downloads/operator-parity/tsIncrement.json).
 

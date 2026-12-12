@@ -38,27 +38,29 @@ Optional parameters may be omitted.
 
 The following observations use the example expression below. Each row substitutes one argument while retaining the other example arguments. A missing field differs from an explicit null; the result shown is what Core actually returned.
 
+Null/missing input or pattern returns null. Null/missing options act as omitted options. Required arguments and invalid types, flags and patterns remain validated. Java regex is not full MongoDB PCRE compatibility.
+
 For the `input` argument:
 
 | Input case | Supplied value | Result |
 | --- | --- | --- |
-| null | null | Error — Cannot invoke "java.lang.CharSequence.length()" because "this.text" is null |
-| missing | Field absent | Error — Cannot invoke "java.lang.CharSequence.length()" because "this.text" is null |
-| decimal | 2.5 | Error — class java.lang.Double cannot be cast to class java.lang.String (java.lang.Double and java.lang.String are in module java.base of loader 'bootstrap') |
+| null | null | null |
+| missing | Field absent | null |
+| decimal | 2.5 | Error — $regexFind input must be a string |
 | numeric string | "12" | null |
 | text | "hello" | null |
-| boolean | true | Error — class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap') |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — class java.util.Date cannot be cast to class java.lang.String (java.util.Date and java.lang.String are in module java.base of loader 'bootstrap') |
-| empty array | [] | Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap') |
-| numeric array | [1,2,3] | Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap') |
-| object | {"x":1} | Error — class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstr |
+| boolean | true | Error — $regexFind input must be a string |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $regexFind input must be a string |
+| empty array | [] | Error — $regexFind input must be a string |
+| numeric array | [1,2,3] | Error — $regexFind input must be a string |
+| object | {"x":1} | Error — $regexFind input must be a string |
 
 ### Argument handling
 
 | Invocation | Result |
 | --- | --- |
-| {"$regexFind":[]} | Error — class java.util.ArrayList cannot be cast to class java.util.Map (java.util.ArrayList and java.util.Map are in module java.base of loader 'bootstrap') |
-| {"$regexFind":{"unexpected":1}} | Error — Cannot invoke "String.isEmpty()" because "this.pattern" is null |
+| {"$regexFind":[]} | Error — $regexFind requires input and regex |
+| {"$regexFind":{"unexpected":1}} | Error — $regexFind requires input and regex |
 
 ## Examples
 
@@ -77,7 +79,7 @@ Input document:
 {}
 ```
 
-**Observed SrotaX result:** {"idx":0,"captures":[],"match":"ab"}.
+**Observed SrotaX result:** {"match":"ab","captures":[],"idx":0}.
 
 ## Detailed input cases
 
@@ -91,108 +93,110 @@ Each table changes **only the indicated argument** from the example above. Other
 
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
-| null | null | Error — Cannot invoke "java.lang.CharSequence.length()" because "this.text" is null |
-| missing | Field absent | Error — Cannot invoke "java.lang.CharSequence.length()" because "this.text" is null |
-| zero | 0 | Error — class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap') |
-| negative | -2 | Error — class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap') |
-| decimal | 2.5 | Error — class java.lang.Double cannot be cast to class java.lang.String (java.lang.Double and java.lang.String are in module java.base of loader 'bootstrap') |
+| null | null | null |
+| missing | Field absent | null |
+| zero | 0 | Error — $regexFind input must be a string |
+| negative | -2 | Error — $regexFind input must be a string |
+| decimal | 2.5 | Error — $regexFind input must be a string |
 | numeric string | "12" | null |
 | text | "hello" | null |
 | empty string | "" | null |
-| boolean | true | Error — class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap') |
-| false | false | Error — class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap') |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — class java.util.Date cannot be cast to class java.lang.String (java.util.Date and java.lang.String are in module java.base of loader 'bootstrap') |
-| decimal128 | {"$numberDecimal":"1.25"} | Error — class org.bson.types.Decimal128 cannot be cast to class java.lang.String (org.bson.types.Decimal128 is in unnamed module of loader 'app'; java.lang.String is in module java.base of |
-| empty array | [] | Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap') |
-| numeric array | [1,2,3] | Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap') |
-| mixed array | [1,null,"x",3] | Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap') |
-| nested array | [[1,2],[3]] | Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap') |
-| empty object | {} | Error — class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstr |
-| object | {"x":1} | Error — class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstr |
+| boolean | true | Error — $regexFind input must be a string |
+| false | false | Error — $regexFind input must be a string |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $regexFind input must be a string |
+| decimal128 | {"$numberDecimal":"1.25"} | Error — $regexFind input must be a string |
+| empty array | [] | Error — $regexFind input must be a string |
+| numeric array | [1,2,3] | Error — $regexFind input must be a string |
+| mixed array | [1,null,"x",3] | Error — $regexFind input must be a string |
+| nested array | [[1,2],[3]] | Error — $regexFind input must be a string |
+| empty object | {} | Error — $regexFind input must be a string |
+| object | {"x":1} | Error — $regexFind input must be a string |
 | ISO date string | "2026-01-15T15:00:00Z" | null |
-| omitted named argument | Argument removed | Error — Cannot invoke "java.lang.CharSequence.length()" because "this.text" is null |
+| omitted named argument | Argument removed | Error — $regexFind requires input and regex |
 
 **Argument: `regex`**
 
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
-| null | null | Error — Cannot invoke "String.isEmpty()" because "this.pattern" is null |
-| missing | Field absent | Error — Cannot invoke "String.isEmpty()" because "this.pattern" is null |
-| zero | 0 | Error — class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap') |
-| negative | -2 | Error — class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap') |
-| decimal | 2.5 | Error — class java.lang.Double cannot be cast to class java.lang.String (java.lang.Double and java.lang.String are in module java.base of loader 'bootstrap') |
+| null | null | null |
+| missing | Field absent | null |
+| zero | 0 | Error — $regexFind regex must be a string |
+| negative | -2 | Error — $regexFind regex must be a string |
+| decimal | 2.5 | Error — $regexFind regex must be a string |
 | numeric string | "12" | null |
 | text | "hello" | null |
-| empty string | "" | {"idx":0,"captures":[],"match":""} |
-| boolean | true | Error — class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap') |
-| false | false | Error — class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap') |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — class java.util.Date cannot be cast to class java.lang.String (java.util.Date and java.lang.String are in module java.base of loader 'bootstrap') |
-| decimal128 | {"$numberDecimal":"1.25"} | Error — class org.bson.types.Decimal128 cannot be cast to class java.lang.String (org.bson.types.Decimal128 is in unnamed module of loader 'app'; java.lang.String is in module java.base of |
-| empty array | [] | Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap') |
-| numeric array | [1,2,3] | Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap') |
-| mixed array | [1,null,"x",3] | Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap') |
-| nested array | [[1,2],[3]] | Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap') |
-| empty object | {} | Error — class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstr |
-| object | {"x":1} | Error — class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstr |
+| empty string | "" | {"match":"","captures":[],"idx":0} |
+| boolean | true | Error — $regexFind regex must be a string |
+| false | false | Error — $regexFind regex must be a string |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $regexFind regex must be a string |
+| decimal128 | {"$numberDecimal":"1.25"} | Error — $regexFind regex must be a string |
+| empty array | [] | Error — $regexFind regex must be a string |
+| numeric array | [1,2,3] | Error — $regexFind regex must be a string |
+| mixed array | [1,null,"x",3] | Error — $regexFind regex must be a string |
+| nested array | [[1,2],[3]] | Error — $regexFind regex must be a string |
+| empty object | {} | Error — $regexFind regex must be a string |
+| object | {"x":1} | Error — $regexFind regex must be a string |
 | ISO date string | "2026-01-15T15:00:00Z" | null |
-| omitted named argument | Argument removed | Error — Cannot invoke "String.isEmpty()" because "this.pattern" is null |
+| omitted named argument | Argument removed | Error — $regexFind requires input and regex |
 
 **Argument: `options`**
 
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
-| null | null | Error — Cannot invoke "String.matches(String)" because "options" is null |
-| missing | Field absent | Error — Cannot invoke "String.matches(String)" because "options" is null |
-| zero | 0 | Error — class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap') |
-| negative | -2 | Error — class java.lang.Integer cannot be cast to class java.lang.String (java.lang.Integer and java.lang.String are in module java.base of loader 'bootstrap') |
-| decimal | 2.5 | Error — class java.lang.Double cannot be cast to class java.lang.String (java.lang.Double and java.lang.String are in module java.base of loader 'bootstrap') |
+| null | null | {"match":"ab","captures":[],"idx":0} |
+| missing | Field absent | {"match":"ab","captures":[],"idx":0} |
+| zero | 0 | Error — $regexFind options must be a string |
+| negative | -2 | Error — $regexFind options must be a string |
+| decimal | 2.5 | Error — $regexFind options must be a string |
 | numeric string | "12" | Error — Unsupported regex option |
 | text | "hello" | Error — Unsupported regex option |
-| empty string | "" | {"idx":0,"captures":[],"match":"ab"} |
-| boolean | true | Error — class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap') |
-| false | false | Error — class java.lang.Boolean cannot be cast to class java.lang.String (java.lang.Boolean and java.lang.String are in module java.base of loader 'bootstrap') |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — class java.util.Date cannot be cast to class java.lang.String (java.util.Date and java.lang.String are in module java.base of loader 'bootstrap') |
-| decimal128 | {"$numberDecimal":"1.25"} | Error — class org.bson.types.Decimal128 cannot be cast to class java.lang.String (org.bson.types.Decimal128 is in unnamed module of loader 'app'; java.lang.String is in module java.base of |
-| empty array | [] | Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap') |
-| numeric array | [1,2,3] | Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap') |
-| mixed array | [1,null,"x",3] | Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap') |
-| nested array | [[1,2],[3]] | Error — class java.util.ArrayList cannot be cast to class java.lang.String (java.util.ArrayList and java.lang.String are in module java.base of loader 'bootstrap') |
-| empty object | {} | Error — class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstr |
-| object | {"x":1} | Error — class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstr |
+| empty string | "" | {"match":"ab","captures":[],"idx":0} |
+| boolean | true | Error — $regexFind options must be a string |
+| false | false | Error — $regexFind options must be a string |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $regexFind options must be a string |
+| decimal128 | {"$numberDecimal":"1.25"} | Error — $regexFind options must be a string |
+| empty array | [] | Error — $regexFind options must be a string |
+| numeric array | [1,2,3] | Error — $regexFind options must be a string |
+| mixed array | [1,null,"x",3] | Error — $regexFind options must be a string |
+| nested array | [[1,2],[3]] | Error — $regexFind options must be a string |
+| empty object | {} | Error — $regexFind options must be a string |
+| object | {"x":1} | Error — $regexFind options must be a string |
 | ISO date string | "2026-01-15T15:00:00Z" | Error — Unsupported regex option |
-| omitted named argument | Argument removed | {"idx":0,"captures":[],"match":"ab"} |
+| omitted named argument | Argument removed | {"match":"ab","captures":[],"idx":0} |
 
 
 </details>
 
 ## Verification
 
+Engine evidence: **2026-12-12**, Core **0.1.7-SNAPSHOT**. This is tested source behavior, not confirmation of deployment.
+
 This page records **63 executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.
 
-[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/regexFind.json). Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
+[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/regexFind.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
 
 <!-- BEGIN MONGO PARITY -->
 ## MongoDB differences
 
-Compared with **MongoDB 9.0.4**: **7 exact BSON matches**, **46 both rejected**, **6 value/type/acceptance differences**, **4 object-field-order differences**.
+Compared with recorded **MongoDB 9.0.4** results from **2026-10-25**: **11 exact BSON matches**, **46 both rejected**, **0 value/type/acceptance differences**, **6 object-field-order differences**.
 
 “Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.
 
+**0 actionable differences; 6 intentionally ignored differences.** Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.
+
+No actionable differences were observed in the compared cases.
+
 <details markdown="1">
-<summary>Show observed differences</summary>
+<summary>Show intentionally ignored differences</summary>
 
 | Tested case | SrotaX | MongoDB |
 | --- | --- | --- |
-| all / baseline | {"idx":0,"captures":[],"match":"ab"} | {"match":"ab","idx":0,"captures":[]} |
-| input / null | Error — Cannot invoke "java.lang.CharSequence.length()" because "this.text" is null | null |
-| input / missing | Error — Cannot invoke "java.lang.CharSequence.length()" because "this.text" is null | null |
-| regex / null | Error — Cannot invoke "String.isEmpty()" because "this.pattern" is null | null |
-| regex / missing | Error — Cannot invoke "String.isEmpty()" because "this.pattern" is null | null |
-| regex / empty string | {"idx":0,"captures":[],"match":""} | {"match":"","idx":0,"captures":[]} |
-| options / null | Error — Cannot invoke "String.matches(String)" because "options" is null | {"match":"ab","idx":0,"captures":[]} |
-| options / missing | Error — Cannot invoke "String.matches(String)" because "options" is null | {"match":"ab","idx":0,"captures":[]} |
-| options / empty string | {"idx":0,"captures":[],"match":"ab"} | {"match":"ab","idx":0,"captures":[]} |
-| options / omitted named argument | {"idx":0,"captures":[],"match":"ab"} | {"match":"ab","idx":0,"captures":[]} |
+| all / baseline | {"match":"ab","captures":[],"idx":0} | {"match":"ab","idx":0,"captures":[]} |
+| regex / empty string | {"match":"","captures":[],"idx":0} | {"match":"","idx":0,"captures":[]} |
+| options / null | {"match":"ab","captures":[],"idx":0} | {"match":"ab","idx":0,"captures":[]} |
+| options / missing | {"match":"ab","captures":[],"idx":0} | {"match":"ab","idx":0,"captures":[]} |
+| options / empty string | {"match":"ab","captures":[],"idx":0} | {"match":"ab","idx":0,"captures":[]} |
+| options / omitted named argument | {"match":"ab","captures":[],"idx":0} | {"match":"ab","idx":0,"captures":[]} |
 
 </details>
 

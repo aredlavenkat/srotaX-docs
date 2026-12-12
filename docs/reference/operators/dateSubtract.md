@@ -40,7 +40,9 @@ Optional parameters may be omitted.
 
 The following observations use the example expression below. Each row substitutes one argument while retaining the other example arguments. A missing field differs from an explicit null; the result shown is what Core actually returned.
 
-Date cases use JVM timezone `America/Toronto` and locale `en-IN`. Named date operators with timezone support generally default to UTC; older single-date extraction operators can use the JVM timezone.
+Omitted required argument names and unknown options fail before value evaluation. Supplied null/missing values follow the results below. Date operands must already be supported date values; use `$toDate` for strings.
+
+Date cases use JVM timezone `America/Toronto` and locale `en-IN`. Updated date extraction and named date operators default to UTC unless an explicit timezone is supplied.
 
 For the `startDate` argument:
 
@@ -48,21 +50,21 @@ For the `startDate` argument:
 | --- | --- | --- |
 | null | null | null |
 | missing | Field absent | null |
-| decimal | 2.5 | Error — Expected a date; convert strings with $toDate |
-| numeric string | "12" | Error — Cannot convert value to date: 12 |
-| text | "hello" | Error — Cannot convert value to date: hello |
-| boolean | true | Error — Expected a date; convert strings with $toDate |
+| decimal | 2.5 | Error 5166403 — $dateSubtract requires startDate to be convertible to a date |
+| numeric string | "12" | Error 5166403 — $dateSubtract requires startDate to be convertible to a date |
+| text | "hello" | Error 5166403 — $dateSubtract requires startDate to be convertible to a date |
+| boolean | true | Error 5166403 — $dateSubtract requires startDate to be convertible to a date |
 | typed date | {"$date":"2026-01-15T15:00:00Z"} | {'$numberLong': '1768402800000'} (date) |
-| empty array | [] | Error — Expected a date; convert strings with $toDate |
-| numeric array | [1,2,3] | Error — Expected a date; convert strings with $toDate |
-| object | {"x":1} | Error — Expected a date; convert strings with $toDate |
+| empty array | [] | Error 5166403 — $dateSubtract requires startDate to be convertible to a date |
+| numeric array | [1,2,3] | Error 5166403 — $dateSubtract requires startDate to be convertible to a date |
+| object | {"x":1} | Error 5166403 — $dateSubtract requires startDate to be convertible to a date |
 
 ### Argument handling
 
 | Invocation | Result |
 | --- | --- |
-| {"$dateSubtract":[]} | Error — Date operator requires named arguments |
-| {"$dateSubtract":{"unexpected":1}} | null |
+| {"$dateSubtract":[]} | Error — $dateSubtract requires named arguments |
+| {"$dateSubtract":{"unexpected":1}} | Error 5166401 — Unrecognized argument to $dateSubtract: unexpected. Expected arguments are startDate, unit, amount, and optionally timezone. |
 
 ## Examples
 
@@ -100,24 +102,24 @@ Each table changes **only the indicated argument** from the example above. Other
 | --- | --- | --- |
 | null | null | null |
 | missing | Field absent | null |
-| zero | 0 | Error — Expected a date; convert strings with $toDate |
-| negative | -2 | Error — Expected a date; convert strings with $toDate |
-| decimal | 2.5 | Error — Expected a date; convert strings with $toDate |
-| numeric string | "12" | Error — Cannot convert value to date: 12 |
-| text | "hello" | Error — Cannot convert value to date: hello |
-| empty string | "" | Error — Cannot convert value to date:  |
-| boolean | true | Error — Expected a date; convert strings with $toDate |
-| false | false | Error — Expected a date; convert strings with $toDate |
+| zero | 0 | Error 5166403 — $dateSubtract requires startDate to be convertible to a date |
+| negative | -2 | Error 5166403 — $dateSubtract requires startDate to be convertible to a date |
+| decimal | 2.5 | Error 5166403 — $dateSubtract requires startDate to be convertible to a date |
+| numeric string | "12" | Error 5166403 — $dateSubtract requires startDate to be convertible to a date |
+| text | "hello" | Error 5166403 — $dateSubtract requires startDate to be convertible to a date |
+| empty string | "" | Error 5166403 — $dateSubtract requires startDate to be convertible to a date |
+| boolean | true | Error 5166403 — $dateSubtract requires startDate to be convertible to a date |
+| false | false | Error 5166403 — $dateSubtract requires startDate to be convertible to a date |
 | typed date | {"$date":"2026-01-15T15:00:00Z"} | {'$numberLong': '1768402800000'} (date) |
-| decimal128 | {"$numberDecimal":"1.25"} | Error — Expected a date; convert strings with $toDate |
-| empty array | [] | Error — Expected a date; convert strings with $toDate |
-| numeric array | [1,2,3] | Error — Expected a date; convert strings with $toDate |
-| mixed array | [1,null,"x",3] | Error — Expected a date; convert strings with $toDate |
-| nested array | [[1,2],[3]] | Error — Expected a date; convert strings with $toDate |
-| empty object | {} | Error — Expected a date; convert strings with $toDate |
-| object | {"x":1} | Error — Expected a date; convert strings with $toDate |
-| ISO date string | "2026-01-15T15:00:00Z" | {'$numberLong': '1768402800000'} (date) |
-| omitted named argument | Argument removed | null |
+| decimal128 | {"$numberDecimal":"1.25"} | Error 5166403 — $dateSubtract requires startDate to be convertible to a date |
+| empty array | [] | Error 5166403 — $dateSubtract requires startDate to be convertible to a date |
+| numeric array | [1,2,3] | Error 5166403 — $dateSubtract requires startDate to be convertible to a date |
+| mixed array | [1,null,"x",3] | Error 5166403 — $dateSubtract requires startDate to be convertible to a date |
+| nested array | [[1,2],[3]] | Error 5166403 — $dateSubtract requires startDate to be convertible to a date |
+| empty object | {} | Error 5166403 — $dateSubtract requires startDate to be convertible to a date |
+| object | {"x":1} | Error 5166403 — $dateSubtract requires startDate to be convertible to a date |
+| ISO date string | "2026-01-15T15:00:00Z" | Error 5166403 — $dateSubtract requires startDate to be convertible to a date |
+| omitted named argument | Argument removed | Error 5166402 — $dateSubtract requires startDate, unit, and amount to be present |
 
 **Argument: `unit`**
 
@@ -142,7 +144,7 @@ Each table changes **only the indicated argument** from the example above. Other
 | empty object | {} | Error — unit must be a string |
 | object | {"x":1} | Error — unit must be a string |
 | ISO date string | "2026-01-15T15:00:00Z" | Error — Invalid date unit: 2026-01-15T15:00:00Z |
-| omitted named argument | Argument removed | null |
+| omitted named argument | Argument removed | Error 5166402 — $dateSubtract requires startDate, unit, and amount to be present |
 
 **Argument: `amount`**
 
@@ -167,7 +169,7 @@ Each table changes **only the indicated argument** from the example above. Other
 | empty object | {} | Error — amount must be an integer |
 | object | {"x":1} | Error — amount must be an integer |
 | ISO date string | "2026-01-15T15:00:00Z" | Error — amount must be an integer |
-| omitted named argument | Argument removed | null |
+| omitted named argument | Argument removed | Error 5166402 — $dateSubtract requires startDate, unit, and amount to be present |
 
 **Argument: `timezone`**
 
@@ -199,29 +201,24 @@ Each table changes **only the indicated argument** from the example above. Other
 
 ## Verification
 
+Engine evidence: **2026-12-12**, Core **0.1.7-SNAPSHOT**. This is tested source behavior, not confirmation of deployment.
+
 This page records **83 executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.
 
-[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/dateSubtract.json). Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
+[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/dateSubtract.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
 
 <!-- BEGIN MONGO PARITY -->
 ## MongoDB differences
 
-Compared with **MongoDB 9.0.4**: **13 exact BSON matches**, **65 both rejected**, **5 value/type/acceptance differences**, **0 object-field-order differences**.
+Compared with recorded **MongoDB 9.0.4** results from **2026-10-25**: **13 exact BSON matches**, **70 both rejected**, **0 value/type/acceptance differences**, **0 object-field-order differences**.
 
 “Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.
 
-<details markdown="1">
-<summary>Show observed differences</summary>
+**0 actionable differences; 0 intentionally ignored differences.** Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.
 
-| Tested case | SrotaX | MongoDB |
-| --- | --- | --- |
-| startDate / ISO date string | {'$numberLong': '1768402800000'} (date) | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires startDate to be convertible to a date |
-| startDate / omitted named argument | null | Error — Invalid $project :: caused by :: $dateSubtract requires startDate, unit, and amount to be present |
-| unit / omitted named argument | null | Error — Invalid $project :: caused by :: $dateSubtract requires startDate, unit, and amount to be present |
-| amount / omitted named argument | null | Error — Invalid $project :: caused by :: $dateSubtract requires startDate, unit, and amount to be present |
-| all / unknown option | null | Error — Invalid $project :: caused by :: Unrecognized argument to $dateSubtract: unexpected. Expected arguments are startDate, unit, amount, and optionally timezone. |
+20 rejected cases also match the recorded MongoDB error code and message after removing its execution-context prefix.
 
-</details>
+No actionable differences were observed in the compared cases.
 
 [Download full comparison evidence](../../downloads/operator-parity/dateSubtract.json).
 

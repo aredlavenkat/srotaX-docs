@@ -15,14 +15,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704078245006\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704078245006\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704078245006\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateSubtract startDate: null",
@@ -40,14 +41,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateSubtract startDate: missing",
@@ -63,14 +65,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateSubtract startDate: zero",
@@ -88,15 +91,18 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Expected a date; convert strings with $toDate"
+      "error": "MongoExpressionException",
+      "code": 5166403,
+      "message": "$dateSubtract requires startDate to be convertible to a date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires startDate to be convertible to a date",
       "code": 5166403,
       "error": "Location5166403"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateSubtract startDate: negative",
@@ -114,15 +120,18 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Expected a date; convert strings with $toDate"
+      "error": "MongoExpressionException",
+      "code": 5166403,
+      "message": "$dateSubtract requires startDate to be convertible to a date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires startDate to be convertible to a date",
       "code": 5166403,
       "error": "Location5166403"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateSubtract startDate: decimal",
@@ -140,15 +149,18 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Expected a date; convert strings with $toDate"
+      "error": "MongoExpressionException",
+      "code": 5166403,
+      "message": "$dateSubtract requires startDate to be convertible to a date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires startDate to be convertible to a date",
       "code": 5166403,
       "error": "Location5166403"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateSubtract startDate: numeric string",
@@ -166,15 +178,18 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Cannot convert value to date: 12"
+      "error": "MongoExpressionException",
+      "code": 5166403,
+      "message": "$dateSubtract requires startDate to be convertible to a date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires startDate to be convertible to a date",
       "code": 5166403,
       "error": "Location5166403"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateSubtract startDate: text",
@@ -192,15 +207,18 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Cannot convert value to date: hello"
+      "error": "MongoExpressionException",
+      "code": 5166403,
+      "message": "$dateSubtract requires startDate to be convertible to a date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires startDate to be convertible to a date",
       "code": 5166403,
       "error": "Location5166403"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateSubtract startDate: empty string",
@@ -218,15 +236,18 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Cannot convert value to date: "
+      "error": "MongoExpressionException",
+      "code": 5166403,
+      "message": "$dateSubtract requires startDate to be convertible to a date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires startDate to be convertible to a date",
       "code": 5166403,
       "error": "Location5166403"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateSubtract startDate: boolean",
@@ -244,15 +265,18 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Expected a date; convert strings with $toDate"
+      "error": "MongoExpressionException",
+      "code": 5166403,
+      "message": "$dateSubtract requires startDate to be convertible to a date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires startDate to be convertible to a date",
       "code": 5166403,
       "error": "Location5166403"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateSubtract startDate: false",
@@ -270,15 +294,18 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Expected a date; convert strings with $toDate"
+      "error": "MongoExpressionException",
+      "code": 5166403,
+      "message": "$dateSubtract requires startDate to be convertible to a date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires startDate to be convertible to a date",
       "code": 5166403,
       "error": "Location5166403"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateSubtract startDate: typed date",
@@ -298,14 +325,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1768402800000\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1768402800000\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1768402800000\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateSubtract startDate: decimal128",
@@ -325,15 +353,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Expected a date; convert strings with $toDate"
+      "error": "MongoExpressionException",
+      "code": 5166403,
+      "message": "$dateSubtract requires startDate to be convertible to a date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires startDate to be convertible to a date",
       "code": 5166403,
       "error": "Location5166403"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateSubtract startDate: empty array",
@@ -351,15 +382,18 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Expected a date; convert strings with $toDate"
+      "error": "MongoExpressionException",
+      "code": 5166403,
+      "message": "$dateSubtract requires startDate to be convertible to a date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires startDate to be convertible to a date",
       "code": 5166403,
       "error": "Location5166403"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateSubtract startDate: numeric array",
@@ -381,15 +415,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Expected a date; convert strings with $toDate"
+      "error": "MongoExpressionException",
+      "code": 5166403,
+      "message": "$dateSubtract requires startDate to be convertible to a date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires startDate to be convertible to a date",
       "code": 5166403,
       "error": "Location5166403"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateSubtract startDate: mixed array",
@@ -412,15 +449,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Expected a date; convert strings with $toDate"
+      "error": "MongoExpressionException",
+      "code": 5166403,
+      "message": "$dateSubtract requires startDate to be convertible to a date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires startDate to be convertible to a date",
       "code": 5166403,
       "error": "Location5166403"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateSubtract startDate: nested array",
@@ -446,15 +486,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Expected a date; convert strings with $toDate"
+      "error": "MongoExpressionException",
+      "code": 5166403,
+      "message": "$dateSubtract requires startDate to be convertible to a date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires startDate to be convertible to a date",
       "code": 5166403,
       "error": "Location5166403"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateSubtract startDate: empty object",
@@ -472,15 +515,18 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Expected a date; convert strings with $toDate"
+      "error": "MongoExpressionException",
+      "code": 5166403,
+      "message": "$dateSubtract requires startDate to be convertible to a date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires startDate to be convertible to a date",
       "code": 5166403,
       "error": "Location5166403"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateSubtract startDate: object",
@@ -500,15 +546,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Expected a date; convert strings with $toDate"
+      "error": "MongoExpressionException",
+      "code": 5166403,
+      "message": "$dateSubtract requires startDate to be convertible to a date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires startDate to be convertible to a date",
       "code": 5166403,
       "error": "Location5166403"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateSubtract startDate: ISO date string",
@@ -526,15 +575,18 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1768402800000\"}}}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 5166403,
+      "message": "$dateSubtract requires startDate to be convertible to a date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires startDate to be convertible to a date",
       "code": 5166403,
       "error": "Location5166403"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateSubtract unit: null",
@@ -554,14 +606,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateSubtract unit: missing",
@@ -579,14 +632,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateSubtract unit: zero",
@@ -606,15 +660,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "unit must be a string"
+      "message": "unit must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires 'unit' to be a string, but got int",
       "code": 5439013,
       "error": "Location5439013"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract unit: negative",
@@ -634,15 +690,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "unit must be a string"
+      "message": "unit must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires 'unit' to be a string, but got int",
       "code": 5439013,
       "error": "Location5439013"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract unit: decimal",
@@ -662,15 +720,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "unit must be a string"
+      "message": "unit must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires 'unit' to be a string, but got double",
       "code": 5439013,
       "error": "Location5439013"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract unit: numeric string",
@@ -690,15 +750,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Invalid date unit: 12"
+      "message": "Invalid date unit: 12",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract parameter 'unit' value parsing failed :: caused by :: unknown time unit value: 12",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract unit: text",
@@ -718,15 +780,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Invalid date unit: hello"
+      "message": "Invalid date unit: hello",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract parameter 'unit' value parsing failed :: caused by :: unknown time unit value: hello",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract unit: empty string",
@@ -746,15 +810,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Invalid date unit: "
+      "message": "Invalid date unit: ",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract parameter 'unit' value parsing failed :: caused by :: unknown time unit value: ",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract unit: boolean",
@@ -774,15 +840,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "unit must be a string"
+      "message": "unit must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires 'unit' to be a string, but got bool",
       "code": 5439013,
       "error": "Location5439013"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract unit: false",
@@ -802,15 +870,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "unit must be a string"
+      "message": "unit must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires 'unit' to be a string, but got bool",
       "code": 5439013,
       "error": "Location5439013"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract unit: typed date",
@@ -832,15 +902,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "unit must be a string"
+      "message": "unit must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires 'unit' to be a string, but got date",
       "code": 5439013,
       "error": "Location5439013"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract unit: decimal128",
@@ -862,15 +934,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "unit must be a string"
+      "message": "unit must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires 'unit' to be a string, but got decimal",
       "code": 5439013,
       "error": "Location5439013"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract unit: empty array",
@@ -890,15 +964,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "unit must be a string"
+      "message": "unit must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires 'unit' to be a string, but got array",
       "code": 5439013,
       "error": "Location5439013"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract unit: numeric array",
@@ -922,15 +998,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "unit must be a string"
+      "message": "unit must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires 'unit' to be a string, but got array",
       "code": 5439013,
       "error": "Location5439013"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract unit: mixed array",
@@ -955,15 +1033,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "unit must be a string"
+      "message": "unit must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires 'unit' to be a string, but got array",
       "code": 5439013,
       "error": "Location5439013"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract unit: nested array",
@@ -991,15 +1071,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "unit must be a string"
+      "message": "unit must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires 'unit' to be a string, but got array",
       "code": 5439013,
       "error": "Location5439013"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract unit: empty object",
@@ -1019,15 +1101,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "unit must be a string"
+      "message": "unit must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires 'unit' to be a string, but got object",
       "code": 5439013,
       "error": "Location5439013"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract unit: object",
@@ -1049,15 +1133,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "unit must be a string"
+      "message": "unit must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires 'unit' to be a string, but got object",
       "code": 5439013,
       "error": "Location5439013"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract unit: ISO date string",
@@ -1077,15 +1163,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Invalid date unit: 2026-01-15T15:00:00Z"
+      "message": "Invalid date unit: 2026-01-15T15:00:00Z",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract parameter 'unit' value parsing failed :: caused by :: unknown time unit value: 2026-01-15T15:00:00Z",
       "code": 9,
       "error": "FailedToParse"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract amount: null",
@@ -1105,14 +1193,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateSubtract amount: missing",
@@ -1130,14 +1219,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateSubtract amount: zero",
@@ -1157,14 +1247,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704164645006\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704164645006\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704164645006\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateSubtract amount: negative",
@@ -1184,14 +1275,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704337445006\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704337445006\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704337445006\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateSubtract amount: decimal",
@@ -1211,15 +1303,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "amount must be an int64"
+      "message": "amount must be an int64",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract expects integer amount of time units",
       "code": 5166405,
       "error": "Location5166405"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract amount: numeric string",
@@ -1239,15 +1333,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "amount must be an integer"
+      "message": "amount must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract expects integer amount of time units",
       "code": 5166405,
       "error": "Location5166405"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract amount: text",
@@ -1267,15 +1363,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "amount must be an integer"
+      "message": "amount must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract expects integer amount of time units",
       "code": 5166405,
       "error": "Location5166405"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract amount: empty string",
@@ -1295,15 +1393,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "amount must be an integer"
+      "message": "amount must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract expects integer amount of time units",
       "code": 5166405,
       "error": "Location5166405"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract amount: boolean",
@@ -1323,15 +1423,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "amount must be an integer"
+      "message": "amount must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract expects integer amount of time units",
       "code": 5166405,
       "error": "Location5166405"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract amount: false",
@@ -1351,15 +1453,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "amount must be an integer"
+      "message": "amount must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract expects integer amount of time units",
       "code": 5166405,
       "error": "Location5166405"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract amount: typed date",
@@ -1381,15 +1485,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "amount must be an integer"
+      "message": "amount must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract expects integer amount of time units",
       "code": 5166405,
       "error": "Location5166405"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract amount: decimal128",
@@ -1411,15 +1517,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "amount must be an int64"
+      "message": "amount must be an int64",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract expects integer amount of time units",
       "code": 5166405,
       "error": "Location5166405"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract amount: empty array",
@@ -1439,15 +1547,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "amount must be an integer"
+      "message": "amount must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract expects integer amount of time units",
       "code": 5166405,
       "error": "Location5166405"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract amount: numeric array",
@@ -1471,15 +1581,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "amount must be an integer"
+      "message": "amount must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract expects integer amount of time units",
       "code": 5166405,
       "error": "Location5166405"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract amount: mixed array",
@@ -1504,15 +1616,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "amount must be an integer"
+      "message": "amount must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract expects integer amount of time units",
       "code": 5166405,
       "error": "Location5166405"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract amount: nested array",
@@ -1540,15 +1654,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "amount must be an integer"
+      "message": "amount must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract expects integer amount of time units",
       "code": 5166405,
       "error": "Location5166405"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract amount: empty object",
@@ -1568,15 +1684,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "amount must be an integer"
+      "message": "amount must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract expects integer amount of time units",
       "code": 5166405,
       "error": "Location5166405"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract amount: object",
@@ -1598,15 +1716,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "amount must be an integer"
+      "message": "amount must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract expects integer amount of time units",
       "code": 5166405,
       "error": "Location5166405"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract amount: ISO date string",
@@ -1626,15 +1746,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "amount must be an integer"
+      "message": "amount must be an integer",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract expects integer amount of time units",
       "code": 5166405,
       "error": "Location5166405"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract timezone: null",
@@ -1655,14 +1777,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateSubtract timezone: missing",
@@ -1681,14 +1804,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateSubtract timezone: zero",
@@ -1709,15 +1833,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found int",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract timezone: negative",
@@ -1738,15 +1864,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found int",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract timezone: decimal",
@@ -1767,15 +1895,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found double",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract timezone: numeric string",
@@ -1796,15 +1926,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "DateTimeException",
-      "message": "Invalid ID for region-based ZoneId, invalid format: 12"
+      "message": "Invalid ID for region-based ZoneId, invalid format: 12",
+      "error": "DateTimeException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: unrecognized time zone identifier: \"12\"",
       "code": 40485,
       "error": "Location40485"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract timezone: text",
@@ -1825,15 +1957,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "ZoneRulesException",
-      "message": "Unknown time-zone ID: hello"
+      "message": "Unknown time-zone ID: hello",
+      "error": "ZoneRulesException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: unrecognized time zone identifier: \"hello\"",
       "code": 40485,
       "error": "Location40485"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract timezone: empty string",
@@ -1854,15 +1988,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "DateTimeException",
-      "message": "Invalid ID for ZoneOffset, invalid format: "
+      "message": "Invalid ID for ZoneOffset, invalid format: ",
+      "error": "DateTimeException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: unrecognized time zone identifier: \"\"",
       "code": 40485,
       "error": "Location40485"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract timezone: boolean",
@@ -1883,15 +2019,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found bool",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract timezone: false",
@@ -1912,15 +2050,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found bool",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract timezone: typed date",
@@ -1943,15 +2083,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found date",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract timezone: decimal128",
@@ -1974,15 +2116,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found decimal",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract timezone: empty array",
@@ -2003,15 +2147,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found array",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract timezone: numeric array",
@@ -2036,15 +2182,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found array",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract timezone: mixed array",
@@ -2070,15 +2218,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found array",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract timezone: nested array",
@@ -2107,15 +2257,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found array",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract timezone: empty object",
@@ -2136,15 +2288,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found object",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract timezone: object",
@@ -2167,15 +2321,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "timezone must be a string"
+      "message": "timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found object",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract timezone: ISO date string",
@@ -2196,15 +2352,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "DateTimeException",
-      "message": "Invalid ID for region-based ZoneId, invalid format: 2026-01-15T15:00:00Z"
+      "message": "Invalid ID for region-based ZoneId, invalid format: 2026-01-15T15:00:00Z",
+      "error": "DateTimeException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: unrecognized time zone identifier: \"2026-01-15T15:00:00Z\"",
       "code": 40485,
       "error": "Location40485"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract omit startDate",
@@ -2219,15 +2377,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 5166402,
+      "message": "$dateSubtract requires startDate, unit, and amount to be present"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateSubtract requires startDate, unit, and amount to be present",
       "code": 5166402,
       "error": "Location5166402"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateSubtract omit unit",
@@ -2244,15 +2405,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 5166402,
+      "message": "$dateSubtract requires startDate, unit, and amount to be present"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateSubtract requires startDate, unit, and amount to be present",
       "code": 5166402,
       "error": "Location5166402"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateSubtract omit amount",
@@ -2269,15 +2433,18 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 5166402,
+      "message": "$dateSubtract requires startDate, unit, and amount to be present"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateSubtract requires startDate, unit, and amount to be present",
       "code": 5166402,
       "error": "Location5166402"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dateSubtract omit timezone",
@@ -2295,14 +2462,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704078245006\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704078245006\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704078245006\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateSubtract empty arguments",
@@ -2314,15 +2482,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Date operator requires named arguments"
+      "message": "$dateSubtract requires named arguments",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateSubtract expects an object as its argument",
       "code": 5166400,
       "error": "Location5166400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateSubtract unknown option",
@@ -2336,14 +2506,17 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "error": "MongoExpressionException",
+      "code": 5166401,
+      "message": "Unrecognized argument to $dateSubtract: unexpected. Expected arguments are startDate, unit, amount, and optionally timezone."
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Unrecognized argument to $dateSubtract: unexpected. Expected arguments are startDate, unit, amount, and optionally timezone.",
       "code": 5166401,
       "error": "Location5166401"
     },
-    "status": "DIFFERENCE"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   }
 ]

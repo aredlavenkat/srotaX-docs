@@ -38,8 +38,8 @@ For the `input` argument:
 
 | Input case | Supplied value | Result |
 | --- | --- | --- |
-| null | null | Error — $map 'input' must resolve to an array |
-| missing | Field absent | Error — $map 'input' must resolve to an array |
+| null | null | null |
+| missing | Field absent | null |
 | decimal | 2.5 | Error — $map 'input' must resolve to an array |
 | numeric string | "12" | Error — $map 'input' must resolve to an array |
 | text | "hello" | Error — $map 'input' must resolve to an array |
@@ -91,8 +91,8 @@ Each table changes **only the indicated argument** from the example above. Other
 
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
-| null | null | Error — $map 'input' must resolve to an array |
-| missing | Field absent | Error — $map 'input' must resolve to an array |
+| null | null | null |
+| missing | Field absent | null |
 | zero | 0 | Error — $map 'input' must resolve to an array |
 | negative | -2 | Error — $map 'input' must resolve to an array |
 | decimal | 2.5 | Error — $map 'input' must resolve to an array |
@@ -117,24 +117,24 @@ Each table changes **only the indicated argument** from the example above. Other
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
 | null | null | Error — Cannot invoke "Object.toString()" because the return value of "java.util.Map.get(Object)" is null |
-| zero | 0 | [null,null] |
-| negative | -2 | [null,null] |
-| decimal | 2.5 | [null,null] |
-| numeric string | "12" | [null,null] |
-| text | "hello" | [null,null] |
-| empty string | "" | [null,null] |
-| boolean | true | [null,null] |
-| false | false | [null,null] |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | [null,null] |
-| decimal128 | {"$numberDecimal":"1.25"} | [null,null] |
-| empty array | [] | [null,null] |
-| numeric array | [1,2,3] | [null,null] |
-| mixed array | [1,null,"x",3] | [null,null] |
-| nested array | [[1,2],[3]] | [null,null] |
-| empty object | {} | [null,null] |
-| object | {"x":1} | [null,null] |
-| ISO date string | "2026-01-15T15:00:00Z" | [null,null] |
-| omitted named argument | Argument removed | [null,null] |
+| zero | 0 | Error 17276 — Use of undefined variable: x |
+| negative | -2 | Error 17276 — Use of undefined variable: x |
+| decimal | 2.5 | Error 17276 — Use of undefined variable: x |
+| numeric string | "12" | Error 17276 — Use of undefined variable: x |
+| text | "hello" | Error 17276 — Use of undefined variable: x |
+| empty string | "" | Error 17276 — Use of undefined variable: x |
+| boolean | true | Error 17276 — Use of undefined variable: x |
+| false | false | Error 17276 — Use of undefined variable: x |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error 17276 — Use of undefined variable: x |
+| decimal128 | {"$numberDecimal":"1.25"} | Error 17276 — Use of undefined variable: x |
+| empty array | [] | Error 17276 — Use of undefined variable: x |
+| numeric array | [1,2,3] | Error 17276 — Use of undefined variable: x |
+| mixed array | [1,null,"x",3] | Error 17276 — Use of undefined variable: x |
+| nested array | [[1,2],[3]] | Error 17276 — Use of undefined variable: x |
+| empty object | {} | Error 17276 — Use of undefined variable: x |
+| object | {"x":1} | Error 17276 — Use of undefined variable: x |
+| ISO date string | "2026-01-15T15:00:00Z" | Error 17276 — Use of undefined variable: x |
+| omitted named argument | Argument removed | Error 17276 — Use of undefined variable: x |
 
 **Argument: `in`**
 
@@ -194,51 +194,30 @@ Input:
 {}
 ```
 
-**SrotaX:** [6.0].
+**SrotaX:** [6].
 
 </details>
 
 ## Verification
 
+Engine evidence: **2026-12-12**, Core **0.1.7-SNAPSHOT**. This is tested source behavior, not confirmation of deployment.
+
 This page records **63 executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.
 
-[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/map.json). Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
+[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/map.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
 
 <!-- BEGIN MONGO PARITY -->
 ## MongoDB differences
 
-Compared with **MongoDB 9.0.4**: **24 exact BSON matches**, **18 both rejected**, **21 value/type/acceptance differences**, **0 object-field-order differences**.
+Compared with recorded **MongoDB 9.0.4** results from **2026-10-25**: **27 exact BSON matches**, **36 both rejected**, **0 value/type/acceptance differences**, **0 object-field-order differences**.
 
 “Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.
 
-<details markdown="1">
-<summary>Show observed differences</summary>
+**0 actionable differences; 0 intentionally ignored differences.** Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.
 
-| Tested case | SrotaX | MongoDB |
-| --- | --- | --- |
-| input / null | Error — $map 'input' must resolve to an array | null |
-| input / missing | Error — $map 'input' must resolve to an array | null |
-| as / zero | [null,null] | Error — Invalid $project :: caused by :: empty variable names are not allowed |
-| as / negative | [null,null] | Error — Invalid $project :: caused by :: empty variable names are not allowed |
-| as / decimal | [null,null] | Error — Invalid $project :: caused by :: empty variable names are not allowed |
-| as / numeric string | [null,null] | Error — Invalid $project :: caused by :: '12' starts with an invalid character for a user variable name |
-| as / text | [null,null] | Error — Invalid $project :: caused by :: Use of undefined variable: x |
-| as / empty string | [null,null] | Error — Invalid $project :: caused by :: empty variable names are not allowed |
-| as / boolean | [null,null] | Error — Invalid $project :: caused by :: empty variable names are not allowed |
-| as / false | [null,null] | Error — Invalid $project :: caused by :: empty variable names are not allowed |
-| as / typed date | [null,null] | Error — Invalid $project :: caused by :: empty variable names are not allowed |
-| as / decimal128 | [null,null] | Error — Invalid $project :: caused by :: empty variable names are not allowed |
-| as / empty array | [null,null] | Error — Invalid $project :: caused by :: empty variable names are not allowed |
-| as / numeric array | [null,null] | Error — Invalid $project :: caused by :: empty variable names are not allowed |
-| as / mixed array | [null,null] | Error — Invalid $project :: caused by :: empty variable names are not allowed |
-| as / nested array | [null,null] | Error — Invalid $project :: caused by :: empty variable names are not allowed |
-| as / empty object | [null,null] | Error — Invalid $project :: caused by :: empty variable names are not allowed |
-| as / object | [null,null] | Error — Invalid $project :: caused by :: empty variable names are not allowed |
-| as / ISO date string | [null,null] | Error — Invalid $project :: caused by :: '2026-01-15T15:00:00Z' starts with an invalid character for a user variable name |
-| as / omitted named argument | [null,null] | Error — Invalid $project :: caused by :: Use of undefined variable: x |
-| all / boundary example | [6.0] | [6] |
+2 rejected cases also match the recorded MongoDB error code and message after removing its execution-context prefix.
 
-</details>
+No actionable differences were observed in the compared cases.
 
 [Download full comparison evidence](../../downloads/operator-parity/map.json).
 

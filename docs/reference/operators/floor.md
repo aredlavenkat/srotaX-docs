@@ -29,20 +29,20 @@ For the `input` argument:
 | null | null | null |
 | missing | Field absent | null |
 | decimal | 2.5 | 2.0 (double) |
-| numeric string | "12" | Error — $floor requires a numeric argument. |
-| text | "hello" | Error — $floor requires a numeric argument. |
-| boolean | true | Error — $floor requires a numeric argument. |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $floor requires a numeric argument. |
-| empty array | [] | Error — $floor requires a numeric argument. |
-| numeric array | [1,2,3] | Error — $floor requires a numeric argument. |
-| object | {"x":1} | Error — $floor requires a numeric argument. |
+| numeric string | "12" | Error 28765 — $floor only supports numeric types, not string |
+| text | "hello" | Error 28765 — $floor only supports numeric types, not string |
+| boolean | true | Error 28765 — $floor only supports numeric types, not bool |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error 28765 — $floor only supports numeric types, not date |
+| empty array | [] | Error 28765 — $floor only supports numeric types, not array |
+| numeric array | [1,2,3] | Error 28765 — $floor only supports numeric types, not array |
+| object | {"x":1} | Error 28765 — $floor only supports numeric types, not object |
 
 ### Argument handling
 
 | Invocation | Result |
 | --- | --- |
-| {"$floor":[]} | Error — $floor requires a numeric argument. |
-| {"$floor":{"unexpected":1}} | Error — $floor requires a numeric argument. |
+| {"$floor":[]} | Error 16020 — Expression $floor takes exactly 1 arguments. 0 were passed in. |
+| {"$floor":{"unexpected":1}} | Error 28765 — $floor only supports numeric types, not object |
 
 ## Examples
 
@@ -74,50 +74,47 @@ Each table changes **only the indicated argument** from the example above. Other
 | --- | --- | --- |
 | null | null | null |
 | missing | Field absent | null |
-| zero | 0 | 0.0 (double) |
-| negative | -2 | -2.0 (double) |
+| zero | 0 | 0 (int32) |
+| negative | -2 | -2 (int32) |
 | decimal | 2.5 | 2.0 (double) |
-| numeric string | "12" | Error — $floor requires a numeric argument. |
-| text | "hello" | Error — $floor requires a numeric argument. |
-| empty string | "" | Error — $floor requires a numeric argument. |
-| boolean | true | Error — $floor requires a numeric argument. |
-| false | false | Error — $floor requires a numeric argument. |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $floor requires a numeric argument. |
-| decimal128 | {"$numberDecimal":"1.25"} | 1.0 (double) |
-| empty array | [] | Error — $floor requires a numeric argument. |
-| numeric array | [1,2,3] | Error — $floor requires a numeric argument. |
-| mixed array | [1,null,"x",3] | Error — $floor requires a numeric argument. |
-| nested array | [[1,2],[3]] | Error — $floor requires a numeric argument. |
-| empty object | {} | Error — $floor requires a numeric argument. |
-| object | {"x":1} | Error — $floor requires a numeric argument. |
-| ISO date string | "2026-01-15T15:00:00Z" | Error — $floor requires a numeric argument. |
+| numeric string | "12" | Error 28765 — $floor only supports numeric types, not string |
+| text | "hello" | Error 28765 — $floor only supports numeric types, not string |
+| empty string | "" | Error 28765 — $floor only supports numeric types, not string |
+| boolean | true | Error 28765 — $floor only supports numeric types, not bool |
+| false | false | Error 28765 — $floor only supports numeric types, not bool |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error 28765 — $floor only supports numeric types, not date |
+| decimal128 | {"$numberDecimal":"1.25"} | 1 (decimal128) |
+| empty array | [] | Error 28765 — $floor only supports numeric types, not array |
+| numeric array | [1,2,3] | Error 28765 — $floor only supports numeric types, not array |
+| mixed array | [1,null,"x",3] | Error 28765 — $floor only supports numeric types, not array |
+| nested array | [[1,2],[3]] | Error 28765 — $floor only supports numeric types, not array |
+| empty object | {} | Error 28765 — $floor only supports numeric types, not object |
+| object | {"x":1} | Error 28765 — $floor only supports numeric types, not object |
+| ISO date string | "2026-01-15T15:00:00Z" | Error 28765 — $floor only supports numeric types, not string |
 
 
 </details>
 
 ## Verification
 
+Engine evidence: **2026-12-12**, Core **0.1.7-SNAPSHOT**. This is tested source behavior, not confirmation of deployment.
+
 This page records **22 executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.
 
-[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/floor.json). Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
+[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/floor.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
 
 <!-- BEGIN MONGO PARITY -->
 ## MongoDB differences
 
-Compared with **MongoDB 9.0.4**: **4 exact BSON matches**, **15 both rejected**, **3 value/type/acceptance differences**, **0 object-field-order differences**.
+Compared with recorded **MongoDB 9.0.4** results from **2026-10-25**: **7 exact BSON matches**, **15 both rejected**, **0 value/type/acceptance differences**, **0 object-field-order differences**.
 
 “Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.
 
-<details markdown="1">
-<summary>Show observed differences</summary>
+**0 actionable differences; 0 intentionally ignored differences.** Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.
 
-| Tested case | SrotaX | MongoDB |
-| --- | --- | --- |
-| input / zero | 0.0 (double) | 0 (int32) |
-| input / negative | -2.0 (double) | -2 (int32) |
-| input / decimal128 | 1.0 (double) | 1 (decimal128) |
+15 rejected cases also match the recorded MongoDB error code and message after removing its execution-context prefix.
 
-</details>
+No actionable differences were observed in the compared cases.
 
 [Download full comparison evidence](../../downloads/operator-parity/floor.json).
 

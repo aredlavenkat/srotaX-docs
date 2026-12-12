@@ -16,14 +16,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$sortArray input: null",
@@ -40,14 +41,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$sortArray input: missing",
@@ -62,14 +64,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$sortArray input: zero",
@@ -86,15 +89,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray input must be an array"
+      "message": "$sortArray input must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The input argument to $sortArray must be an array, but was of type: int",
       "code": 2942504,
       "error": "Location2942504"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray input: negative",
@@ -111,15 +116,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray input must be an array"
+      "message": "$sortArray input must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The input argument to $sortArray must be an array, but was of type: int",
       "code": 2942504,
       "error": "Location2942504"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray input: decimal",
@@ -136,15 +143,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray input must be an array"
+      "message": "$sortArray input must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The input argument to $sortArray must be an array, but was of type: double",
       "code": 2942504,
       "error": "Location2942504"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray input: numeric string",
@@ -161,15 +170,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray input must be an array"
+      "message": "$sortArray input must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The input argument to $sortArray must be an array, but was of type: string",
       "code": 2942504,
       "error": "Location2942504"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray input: text",
@@ -186,15 +197,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray input must be an array"
+      "message": "$sortArray input must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The input argument to $sortArray must be an array, but was of type: string",
       "code": 2942504,
       "error": "Location2942504"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray input: empty string",
@@ -211,15 +224,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray input must be an array"
+      "message": "$sortArray input must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The input argument to $sortArray must be an array, but was of type: string",
       "code": 2942504,
       "error": "Location2942504"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray input: boolean",
@@ -236,15 +251,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray input must be an array"
+      "message": "$sortArray input must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The input argument to $sortArray must be an array, but was of type: bool",
       "code": 2942504,
       "error": "Location2942504"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray input: false",
@@ -261,15 +278,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray input must be an array"
+      "message": "$sortArray input must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The input argument to $sortArray must be an array, but was of type: bool",
       "code": 2942504,
       "error": "Location2942504"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray input: typed date",
@@ -288,15 +307,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray input must be an array"
+      "message": "$sortArray input must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The input argument to $sortArray must be an array, but was of type: date",
       "code": 2942504,
       "error": "Location2942504"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray input: decimal128",
@@ -315,15 +336,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray input must be an array"
+      "message": "$sortArray input must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The input argument to $sortArray must be an array, but was of type: decimal",
       "code": 2942504,
       "error": "Location2942504"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray input: empty array",
@@ -340,14 +363,15 @@
       "probe": []
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": []}"
     },
     "mongo": {
       "bson": "{\"v\": []}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$sortArray input: numeric array",
@@ -368,14 +392,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}, {\"$numberInt\": \"3\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$sortArray input: mixed array",
@@ -397,14 +422,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [null, {\"$numberInt\": \"1\"}, {\"$numberInt\": \"3\"}, \"x\"]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [null, {\"$numberInt\": \"1\"}, {\"$numberInt\": \"3\"}, \"x\"]}"
     },
     "mongo": {
       "bson": "{\"v\": [null, {\"$numberInt\": \"1\"}, {\"$numberInt\": \"3\"}, \"x\"]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$sortArray input: nested array",
@@ -429,14 +455,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}], [{\"$numberInt\": \"3\"}]]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}], [{\"$numberInt\": \"3\"}]]}"
     },
     "mongo": {
       "bson": "{\"v\": [[{\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}], [{\"$numberInt\": \"3\"}]]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$sortArray input: empty object",
@@ -453,15 +480,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray input must be an array"
+      "message": "$sortArray input must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The input argument to $sortArray must be an array, but was of type: object",
       "code": 2942504,
       "error": "Location2942504"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray input: object",
@@ -480,15 +509,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray input must be an array"
+      "message": "$sortArray input must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The input argument to $sortArray must be an array, but was of type: object",
       "code": 2942504,
       "error": "Location2942504"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray input: ISO date string",
@@ -505,15 +536,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray input must be an array"
+      "message": "$sortArray input must be an array",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: The input argument to $sortArray must be an array, but was of type: string",
       "code": 2942504,
       "error": "Location2942504"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray sortBy: null",
@@ -532,15 +565,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray sort direction must be 1 or -1"
+      "message": "$sortArray sort direction must be 1 or -1",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The $sort is invalid: use 1/-1 to sort the whole element, or {field:1/-1} to sort embedded fields",
       "code": 2942507,
       "error": "Location2942507"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray sortBy: zero",
@@ -559,15 +594,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray sort direction must be 1 or -1"
+      "message": "$sortArray sort direction must be 1 or -1",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The $sort element value must be either 1 or -1",
       "code": 2942506,
       "error": "Location2942506"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray sortBy: negative",
@@ -586,15 +623,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray sort direction must be 1 or -1"
+      "message": "$sortArray sort direction must be 1 or -1",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The $sort element value must be either 1 or -1",
       "code": 2942506,
       "error": "Location2942506"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray sortBy: decimal",
@@ -613,15 +652,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray sort direction must be 1 or -1"
+      "message": "$sortArray sort direction must be 1 or -1",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The $sort element value must be either 1 or -1",
       "code": 2942506,
       "error": "Location2942506"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray sortBy: numeric string",
@@ -640,15 +681,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray sort direction must be 1 or -1"
+      "message": "$sortArray sort direction must be 1 or -1",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The $sort is invalid: use 1/-1 to sort the whole element, or {field:1/-1} to sort embedded fields",
       "code": 2942507,
       "error": "Location2942507"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray sortBy: text",
@@ -667,15 +710,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray sort direction must be 1 or -1"
+      "message": "$sortArray sort direction must be 1 or -1",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The $sort is invalid: use 1/-1 to sort the whole element, or {field:1/-1} to sort embedded fields",
       "code": 2942507,
       "error": "Location2942507"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray sortBy: empty string",
@@ -694,15 +739,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray sort direction must be 1 or -1"
+      "message": "$sortArray sort direction must be 1 or -1",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The $sort is invalid: use 1/-1 to sort the whole element, or {field:1/-1} to sort embedded fields",
       "code": 2942507,
       "error": "Location2942507"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray sortBy: boolean",
@@ -721,15 +768,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray sort direction must be 1 or -1"
+      "message": "$sortArray sort direction must be 1 or -1",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The $sort is invalid: use 1/-1 to sort the whole element, or {field:1/-1} to sort embedded fields",
       "code": 2942507,
       "error": "Location2942507"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray sortBy: false",
@@ -748,15 +797,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray sort direction must be 1 or -1"
+      "message": "$sortArray sort direction must be 1 or -1",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The $sort is invalid: use 1/-1 to sort the whole element, or {field:1/-1} to sort embedded fields",
       "code": 2942507,
       "error": "Location2942507"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray sortBy: typed date",
@@ -777,15 +828,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray sort direction must be 1 or -1"
+      "message": "$sortArray sort direction must be 1 or -1",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The $sort is invalid: use 1/-1 to sort the whole element, or {field:1/-1} to sort embedded fields",
       "code": 2942507,
       "error": "Location2942507"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray sortBy: decimal128",
@@ -806,15 +859,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray sort direction must be 1 or -1"
+      "message": "$sortArray sort direction must be 1 or -1",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The $sort element value must be either 1 or -1",
       "code": 2942506,
       "error": "Location2942506"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray sortBy: empty array",
@@ -833,15 +888,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray sort direction must be 1 or -1"
+      "message": "$sortArray sort direction must be 1 or -1",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The $sort is invalid: use 1/-1 to sort the whole element, or {field:1/-1} to sort embedded fields",
       "code": 2942507,
       "error": "Location2942507"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray sortBy: numeric array",
@@ -864,15 +921,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray sort direction must be 1 or -1"
+      "message": "$sortArray sort direction must be 1 or -1",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The $sort is invalid: use 1/-1 to sort the whole element, or {field:1/-1} to sort embedded fields",
       "code": 2942507,
       "error": "Location2942507"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray sortBy: mixed array",
@@ -896,15 +955,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray sort direction must be 1 or -1"
+      "message": "$sortArray sort direction must be 1 or -1",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The $sort is invalid: use 1/-1 to sort the whole element, or {field:1/-1} to sort embedded fields",
       "code": 2942507,
       "error": "Location2942507"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray sortBy: nested array",
@@ -931,15 +992,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray sort direction must be 1 or -1"
+      "message": "$sortArray sort direction must be 1 or -1",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The $sort is invalid: use 1/-1 to sort the whole element, or {field:1/-1} to sort embedded fields",
       "code": 2942507,
       "error": "Location2942507"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray sortBy: empty object",
@@ -958,15 +1021,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray sortBy must not be empty"
+      "message": "$sortArray sortBy must not be empty",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: BadValue: The sort pattern is empty when it should be a set of fields.",
       "code": 2942505,
       "error": "Location2942505"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray sortBy: object",
@@ -987,14 +1052,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [{\"$numberInt\": \"3\"}, {\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"$numberInt\": \"3\"}, {\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"$numberInt\": \"3\"}, {\"$numberInt\": \"1\"}, {\"$numberInt\": \"2\"}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$sortArray sortBy: ISO date string",
@@ -1013,15 +1079,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray sort direction must be 1 or -1"
+      "message": "$sortArray sort direction must be 1 or -1",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: The $sort is invalid: use 1/-1 to sort the whole element, or {field:1/-1} to sort embedded fields",
       "code": 2942507,
       "error": "Location2942507"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray omit input",
@@ -1035,15 +1103,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray requires input and sortBy"
+      "message": "$sortArray requires input and sortBy",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $sortArray requires 'input' to be specified",
       "code": 2942502,
       "error": "Location2942502"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray omit sortBy",
@@ -1061,15 +1131,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray requires input and sortBy"
+      "message": "$sortArray requires input and sortBy",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $sortArray requires 'sortBy' to be specified",
       "code": 2942503,
       "error": "Location2942503"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray empty arguments",
@@ -1081,15 +1153,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray requires input and sortBy"
+      "message": "$sortArray requires input and sortBy",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $sortArray requires an object as an argument, found: array",
       "code": 2942500,
       "error": "Location2942500"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$sortArray unknown option",
@@ -1103,14 +1177,16 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$sortArray requires input and sortBy"
+      "message": "$sortArray requires input and sortBy",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $sortArray found an unknown argument: unexpected",
       "code": 2942501,
       "error": "Location2942501"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   }
 ]

@@ -12,14 +12,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": \"ab\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"ab\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"ab\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concat text[0]: null",
@@ -36,14 +37,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concat text[0]: missing",
@@ -58,14 +60,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concat text[0]: zero",
@@ -82,15 +85,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not int",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[0]: negative",
@@ -107,15 +112,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not int",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[0]: decimal",
@@ -132,15 +139,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not double",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[0]: numeric string",
@@ -157,14 +166,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": \"12b\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"12b\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"12b\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concat text[0]: text",
@@ -181,14 +191,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": \"hellob\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"hellob\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"hellob\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concat text[0]: empty string",
@@ -205,14 +216,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": \"b\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"b\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"b\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concat text[0]: boolean",
@@ -229,15 +241,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not bool",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[0]: false",
@@ -254,15 +268,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not bool",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[0]: typed date",
@@ -281,15 +297,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not date",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[0]: decimal128",
@@ -308,15 +326,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not decimal",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[0]: empty array",
@@ -333,15 +353,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not array",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[0]: numeric array",
@@ -362,15 +384,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not array",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[0]: mixed array",
@@ -392,15 +416,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not array",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[0]: nested array",
@@ -425,15 +451,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not array",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[0]: empty object",
@@ -450,15 +478,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not object",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[0]: object",
@@ -477,15 +507,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not object",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[0]: ISO date string",
@@ -502,14 +534,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": \"2026-01-15T15:00:00Zb\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2026-01-15T15:00:00Zb\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2026-01-15T15:00:00Zb\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concat text[1]: null",
@@ -526,14 +559,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concat text[1]: missing",
@@ -548,14 +582,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concat text[1]: zero",
@@ -572,15 +607,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not int",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[1]: negative",
@@ -597,15 +634,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not int",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[1]: decimal",
@@ -622,15 +661,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not double",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[1]: numeric string",
@@ -647,14 +688,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": \"a12\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"a12\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"a12\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concat text[1]: text",
@@ -671,14 +713,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": \"ahello\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"ahello\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"ahello\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concat text[1]: empty string",
@@ -695,14 +738,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": \"a\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"a\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"a\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concat text[1]: boolean",
@@ -719,15 +763,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not bool",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[1]: false",
@@ -744,15 +790,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not bool",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[1]: typed date",
@@ -771,15 +819,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not date",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[1]: decimal128",
@@ -798,15 +848,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not decimal",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[1]: empty array",
@@ -823,15 +875,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not array",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[1]: numeric array",
@@ -852,15 +906,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not array",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[1]: mixed array",
@@ -882,15 +938,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not array",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[1]: nested array",
@@ -915,15 +973,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not array",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[1]: empty object",
@@ -940,15 +1000,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not object",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[1]: object",
@@ -967,15 +1029,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat supports only string operands"
+      "message": "$concat supports only string operands",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $concat only supports strings, not object",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$concat text[1]: ISO date string",
@@ -992,14 +1056,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": \"a2026-01-15T15:00:00Z\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"a2026-01-15T15:00:00Z\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"a2026-01-15T15:00:00Z\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concat empty arguments",
@@ -1011,14 +1076,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": \"\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$concat unknown option",
@@ -1032,14 +1098,16 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$concat expects an array of expressions"
+      "message": "$concat expects an array of expressions",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Failed to optimize pipeline :: caused by :: $concat only supports strings, not object",
       "code": 16702,
       "error": "Location16702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   }
 ]

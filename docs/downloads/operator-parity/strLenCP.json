@@ -9,14 +9,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"3\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"3\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"3\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strLenCP input: null",
@@ -30,15 +31,17 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strLenCP requires a string."
+      "message": "$strLenCP requires a string.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $strLenCP requires a string argument, found: null",
       "code": 34471,
       "error": "Location34471"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strLenCP input: missing",
@@ -50,15 +53,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strLenCP requires a string."
+      "message": "$strLenCP requires a string.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $strLenCP requires a string argument, found: missing",
       "code": 34471,
       "error": "Location34471"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strLenCP input: zero",
@@ -72,15 +77,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strLenCP requires a string."
+      "message": "$strLenCP requires a string.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $strLenCP requires a string argument, found: int",
       "code": 34471,
       "error": "Location34471"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strLenCP input: negative",
@@ -94,15 +101,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strLenCP requires a string."
+      "message": "$strLenCP requires a string.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $strLenCP requires a string argument, found: int",
       "code": 34471,
       "error": "Location34471"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strLenCP input: decimal",
@@ -116,15 +125,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strLenCP requires a string."
+      "message": "$strLenCP requires a string.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $strLenCP requires a string argument, found: double",
       "code": 34471,
       "error": "Location34471"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strLenCP input: numeric string",
@@ -138,14 +149,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"2\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"2\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"2\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strLenCP input: text",
@@ -159,14 +171,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"5\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"5\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"5\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strLenCP input: empty string",
@@ -180,14 +193,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"0\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strLenCP input: boolean",
@@ -201,15 +215,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strLenCP requires a string."
+      "message": "$strLenCP requires a string.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $strLenCP requires a string argument, found: bool",
       "code": 34471,
       "error": "Location34471"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strLenCP input: false",
@@ -223,15 +239,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strLenCP requires a string."
+      "message": "$strLenCP requires a string.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $strLenCP requires a string argument, found: bool",
       "code": 34471,
       "error": "Location34471"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strLenCP input: typed date",
@@ -247,15 +265,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strLenCP requires a string."
+      "message": "$strLenCP requires a string.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $strLenCP requires a string argument, found: date",
       "code": 34471,
       "error": "Location34471"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strLenCP input: decimal128",
@@ -271,15 +291,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strLenCP requires a string."
+      "message": "$strLenCP requires a string.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $strLenCP requires a string argument, found: decimal",
       "code": 34471,
       "error": "Location34471"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strLenCP input: empty array",
@@ -293,15 +315,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strLenCP requires a string."
+      "message": "$strLenCP requires a string.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $strLenCP requires a string argument, found: array",
       "code": 34471,
       "error": "Location34471"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strLenCP input: numeric array",
@@ -319,15 +343,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strLenCP requires a string."
+      "message": "$strLenCP requires a string.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $strLenCP requires a string argument, found: array",
       "code": 34471,
       "error": "Location34471"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strLenCP input: mixed array",
@@ -346,15 +372,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strLenCP requires a string."
+      "message": "$strLenCP requires a string.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $strLenCP requires a string argument, found: array",
       "code": 34471,
       "error": "Location34471"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strLenCP input: nested array",
@@ -376,15 +404,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strLenCP requires a string."
+      "message": "$strLenCP requires a string.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $strLenCP requires a string argument, found: array",
       "code": 34471,
       "error": "Location34471"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strLenCP input: empty object",
@@ -398,15 +428,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strLenCP requires a string."
+      "message": "$strLenCP requires a string.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $strLenCP requires a string argument, found: object",
       "code": 34471,
       "error": "Location34471"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strLenCP input: object",
@@ -422,15 +454,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strLenCP requires a string."
+      "message": "$strLenCP requires a string.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $strLenCP requires a string argument, found: object",
       "code": 34471,
       "error": "Location34471"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strLenCP input: ISO date string",
@@ -444,14 +478,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"20\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"20\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"20\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strLenCP empty arguments",
@@ -463,15 +498,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strLenCP requires one argument"
+      "message": "$strLenCP requires one argument",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $strLenCP takes exactly 1 arguments. 0 were passed in.",
       "code": 16020,
       "error": "Location16020"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strLenCP unknown option",
@@ -485,14 +522,16 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strLenCP requires a string."
+      "message": "$strLenCP requires a string.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Failed to optimize pipeline :: caused by :: $strLenCP requires a string argument, found: object",
       "code": 34471,
       "error": "Location34471"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   }
 ]

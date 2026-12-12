@@ -36,6 +36,7 @@ Basic form, with concrete values:
 - Only fields explicitly added by the specification appear in the output. `_id` is not included automatically.
 - A zero entry is skipped; an exclusion-only projection returns an empty object rather than all other fields. Use `$unset` to remove fields while retaining the rest.
 - The handler recognizes numeric 0/1 flags. Boolean values are computed values, not inclusion/exclusion flags.
+- Missing field results are omitted; explicit null values remain present. Numeric expressions preserve their operator result types.
 
 ### Empty input and invalid specification
 
@@ -84,7 +85,7 @@ Result:
 [
   {
     "name": "Pen",
-    "total": 10.0
+    "total": 10
   }
 ]
 ```
@@ -142,9 +143,7 @@ Pipeline:
 Result:
 ```json
 [
-  {
-    "unknown": null
-  }
+  {}
 ]
 ```
 

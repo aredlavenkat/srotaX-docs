@@ -27,8 +27,10 @@ Optional parameters may be omitted.
 | Parameter | Required | Description |
 | --- | --- | --- |
 | `input` | Yes | Expression supplying the value to process. A field reference such as `"$price"` reads from the current document. |
-| `sortBy` | Yes | Literal `1` for ascending or `-1` for descending; for object items, an ordered object of field names and directions. |
-| `n` | Yes | Positive integer count of elements to return. |
+| `sortBy` | Yes | Optional literal sort direction or ordered field-direction object. Omission defaults to ascending order (1). |
+| `n` | Yes | Nonnegative integral count; zero returns an empty array, null/missing returns null. |
+
+Null/missing input or count returns null. Zero count returns an empty array. Omitted `sortBy` defaults to ascending order. These rules describe the tested Core expression form.
 
 ## Behavior
 
@@ -38,8 +40,8 @@ For the `input` argument:
 
 | Input case | Supplied value | Result |
 | --- | --- | --- |
-| null | null | Error — $firstN input must be an array |
-| missing | Field absent | Error — $firstN input must be an array |
+| null | null | null |
+| missing | Field absent | null |
 | decimal | 2.5 | Error — $sortArray input must be an array |
 | numeric string | "12" | Error — $sortArray input must be an array |
 | text | "hello" | Error — $sortArray input must be an array |
@@ -53,8 +55,8 @@ For the `input` argument:
 
 | Invocation | Result |
 | --- | --- |
-| {"$topN":[]} | Error — $topN requires input, sortBy and n |
-| {"$topN":{"unexpected":1}} | Error — $topN requires input, sortBy and n |
+| {"$topN":[]} | Error — $topN requires input and n, with optional sortBy |
+| {"$topN":{"unexpected":1}} | Error — $topN requires input and n, with optional sortBy |
 
 ## Examples
 
@@ -92,8 +94,8 @@ Each table changes **only the indicated argument** from the example above. Other
 
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
-| null | null | Error — $firstN input must be an array |
-| missing | Field absent | Error — $firstN input must be an array |
+| null | null | null |
+| missing | Field absent | null |
 | zero | 0 | Error — $sortArray input must be an array |
 | negative | -2 | Error — $sortArray input must be an array |
 | decimal | 2.5 | Error — $sortArray input must be an array |
@@ -111,7 +113,7 @@ Each table changes **only the indicated argument** from the example above. Other
 | empty object | {} | Error — $sortArray input must be an array |
 | object | {"x":1} | Error — $sortArray input must be an array |
 | ISO date string | "2026-01-15T15:00:00Z" | Error — $sortArray input must be an array |
-| omitted named argument | Argument removed | Error — $topN requires input, sortBy and n |
+| omitted named argument | Argument removed | Error — $topN requires input and n, with optional sortBy |
 
 **Argument: `sortBy`**
 
@@ -135,15 +137,15 @@ Each table changes **only the indicated argument** from the example above. Other
 | empty object | {} | Error — $sortArray sortBy must not be empty |
 | object | {"x":1} | [3,1] |
 | ISO date string | "2026-01-15T15:00:00Z" | Error — $sortArray sort direction must be 1 or -1 |
-| omitted named argument | Argument removed | Error — $topN requires input, sortBy and n |
+| omitted named argument | Argument removed | [1,2] |
 
 **Argument: `n`**
 
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
-| null | null | Error — $firstN n must be a positive 64-bit integer |
-| missing | Field absent | Error — $firstN n must be a positive 64-bit integer |
-| zero | 0 | Error — $firstN n must be a positive 64-bit integer |
+| null | null | null |
+| missing | Field absent | null |
+| zero | 0 | [] |
 | negative | -2 | Error — $firstN n must be a positive 64-bit integer |
 | decimal | 2.5 | Error — $firstN n must be a positive 64-bit integer |
 | numeric string | "12" | Error — $firstN n must be a positive 64-bit integer |
@@ -160,37 +162,29 @@ Each table changes **only the indicated argument** from the example above. Other
 | empty object | {} | Error — $firstN n must be a positive 64-bit integer |
 | object | {"x":1} | Error — $firstN n must be a positive 64-bit integer |
 | ISO date string | "2026-01-15T15:00:00Z" | Error — $firstN n must be a positive 64-bit integer |
-| omitted named argument | Argument removed | Error — $topN requires input, sortBy and n |
+| omitted named argument | Argument removed | Error — $topN requires input and n, with optional sortBy |
 
 
 </details>
 
 ## Verification
 
+Engine evidence: **2026-12-12**, Core **0.1.7-SNAPSHOT**. This is tested source behavior, not confirmation of deployment.
+
 This page records **62 executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.
 
-[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/topN.json). Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
+[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/topN.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
 
 <!-- BEGIN MONGO PARITY -->
 ## MongoDB differences
 
-Compared with **MongoDB 9.0.4**: **6 exact BSON matches**, **50 both rejected**, **6 value/type/acceptance differences**, **0 object-field-order differences**.
+Compared with recorded **MongoDB 9.0.4** results from **2026-10-25**: **12 exact BSON matches**, **50 both rejected**, **0 value/type/acceptance differences**, **0 object-field-order differences**.
 
 “Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.
 
-<details markdown="1">
-<summary>Show observed differences</summary>
+**0 actionable differences; 0 intentionally ignored differences.** Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.
 
-| Tested case | SrotaX | MongoDB |
-| --- | --- | --- |
-| input / null | Error — $firstN input must be an array | null |
-| input / missing | Error — $firstN input must be an array | null |
-| n / null | Error — $firstN n must be a positive 64-bit integer | null |
-| n / missing | Error — $firstN n must be a positive 64-bit integer | null |
-| n / zero | Error — $firstN n must be a positive 64-bit integer | [] |
-| sortBy / omitted named argument | Error — $topN requires input, sortBy and n | [1,2] |
-
-</details>
+No actionable differences were observed in the compared cases.
 
 [Download full comparison evidence](../../downloads/operator-parity/topN.json).
 

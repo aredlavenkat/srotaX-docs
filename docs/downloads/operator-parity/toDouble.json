@@ -9,14 +9,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"12.5\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"12.5\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"12.5\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toDouble input: null",
@@ -30,14 +31,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toDouble input: missing",
@@ -49,14 +51,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toDouble input: zero",
@@ -70,14 +73,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"0.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"0.0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"0.0\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toDouble input: negative",
@@ -91,14 +95,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"-2.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"-2.0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"-2.0\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toDouble input: decimal",
@@ -112,14 +117,15 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"2.5\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"2.5\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"2.5\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toDouble input: numeric string",
@@ -133,14 +139,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"12.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"12.0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"12.0\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toDouble input: text",
@@ -154,15 +161,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target double"
+      "message": "$convert failed for target double",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Failed to parse number 'hello' in $convert with no onError value: Invalid number",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toDouble input: empty string",
@@ -176,15 +185,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target double"
+      "message": "$convert failed for target double",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Failed to parse number '' in $convert with no onError value: Empty string",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toDouble input: boolean",
@@ -198,14 +209,15 @@
       "probe": true
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"1.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"1.0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"1.0\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toDouble input: false",
@@ -219,14 +231,15 @@
       "probe": false
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"0.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"0.0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"0.0\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toDouble input: typed date",
@@ -242,14 +255,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"1.7684892E12\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"1.7684892E12\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"1.7684892E12\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toDouble input: decimal128",
@@ -265,14 +279,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"1.25\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"1.25\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"1.25\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toDouble input: empty array",
@@ -286,15 +301,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target double"
+      "message": "$convert failed for target double",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from array to double in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toDouble input: numeric array",
@@ -312,15 +329,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target double"
+      "message": "$convert failed for target double",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from array to double in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toDouble input: mixed array",
@@ -339,15 +358,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target double"
+      "message": "$convert failed for target double",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from array to double in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toDouble input: nested array",
@@ -369,15 +390,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target double"
+      "message": "$convert failed for target double",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from array to double in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toDouble input: empty object",
@@ -391,15 +414,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target double"
+      "message": "$convert failed for target double",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from object to double in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toDouble input: object",
@@ -415,15 +440,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target double"
+      "message": "$convert failed for target double",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Unsupported conversion from object to double in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toDouble input: ISO date string",
@@ -437,15 +464,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target double"
+      "message": "$convert failed for target double",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: Failed to parse number '2026-01-15T15:00:00Z' in $convert with no onError value: Did not consume whole string",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toDouble empty arguments",
@@ -457,15 +486,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target double"
+      "message": "$convert failed for target double",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $toDouble requires a single argument, got 0",
       "code": 50723,
       "error": "Location50723"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toDouble unknown option",
@@ -479,14 +510,16 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$convert failed for target double"
+      "message": "$convert failed for target double",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Failed to optimize pipeline :: caused by :: Unsupported conversion from object to double in $convert with no onError value",
       "code": 241,
       "error": "ConversionFailure"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   }
 ]

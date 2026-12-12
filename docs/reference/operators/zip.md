@@ -28,7 +28,7 @@ Optional parameters may be omitted.
 | `inputs` | Yes | Array of expressions, each resolving to an array to combine by position. |
 | `useLongestLength` | No | Literal boolean. Defaults to `false` (shortest input); `true` uses the longest input and pads shorter inputs. |
 
-`defaults` is also accepted by Core as a literal array of padding values, one per input array. It is used only with `useLongestLength: true`; missing padding entries use null. This option is not listed by the current Visual catalog.
+The `inputs` option must be a literal array of input expressions; a field-path string in its place is rejected with code 34461. Full computed-input and custom `defaults` behavior is not verified for the registered implementation.
 
 ## Behavior
 
@@ -38,23 +38,23 @@ For the `inputs` argument:
 
 | Input case | Supplied value | Result |
 | --- | --- | --- |
-| null | null | Error — $zip inputs must be array of arrays and useLongestLength a boolean |
-| missing | Field absent | Error — $zip inputs must be array of arrays and useLongestLength a boolean |
-| decimal | 2.5 | Error — $zip inputs must be array of arrays and useLongestLength a boolean |
-| numeric string | "12" | Error — $zip inputs must be array of arrays and useLongestLength a boolean |
-| text | "hello" | Error — $zip inputs must be array of arrays and useLongestLength a boolean |
-| boolean | true | Error — $zip inputs must be array of arrays and useLongestLength a boolean |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $zip inputs must be array of arrays and useLongestLength a boolean |
-| empty array | [] | Error — Index 0 out of bounds for length 0 |
-| numeric array | [1,2,3] | Error — class java.lang.Integer cannot be cast to class java.util.List (java.lang.Integer and java.util.List are in module java.base of loader 'bootstrap') |
-| object | {"x":1} | Error — $zip inputs must be array of arrays and useLongestLength a boolean |
+| null | null | Error 34461 — inputs must be an array of expressions, found string |
+| missing | Field absent | Error 34461 — inputs must be an array of expressions, found string |
+| decimal | 2.5 | Error 34461 — inputs must be an array of expressions, found string |
+| numeric string | "12" | Error 34461 — inputs must be an array of expressions, found string |
+| text | "hello" | Error 34461 — inputs must be an array of expressions, found string |
+| boolean | true | Error 34461 — inputs must be an array of expressions, found string |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error 34461 — inputs must be an array of expressions, found string |
+| empty array | [] | Error 34461 — inputs must be an array of expressions, found string |
+| numeric array | [1,2,3] | Error 34461 — inputs must be an array of expressions, found string |
+| object | {"x":1} | Error 34461 — inputs must be an array of expressions, found string |
 
 ### Argument handling
 
 | Invocation | Result |
 | --- | --- |
 | {"$zip":[]} | Error — $zip expects an object with 'inputs', optional 'useLongestLength' |
-| {"$zip":{"unexpected":1}} | Error — $zip inputs must be array of arrays and useLongestLength a boolean |
+| {"$zip":{"unexpected":1}} | Error 34461 — inputs must be an array of expressions, found null |
 
 ## Examples
 
@@ -93,26 +93,26 @@ Each table changes **only the indicated argument** from the example above. Other
 
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
-| null | null | Error — $zip inputs must be array of arrays and useLongestLength a boolean |
-| missing | Field absent | Error — $zip inputs must be array of arrays and useLongestLength a boolean |
-| zero | 0 | Error — $zip inputs must be array of arrays and useLongestLength a boolean |
-| negative | -2 | Error — $zip inputs must be array of arrays and useLongestLength a boolean |
-| decimal | 2.5 | Error — $zip inputs must be array of arrays and useLongestLength a boolean |
-| numeric string | "12" | Error — $zip inputs must be array of arrays and useLongestLength a boolean |
-| text | "hello" | Error — $zip inputs must be array of arrays and useLongestLength a boolean |
-| empty string | "" | Error — $zip inputs must be array of arrays and useLongestLength a boolean |
-| boolean | true | Error — $zip inputs must be array of arrays and useLongestLength a boolean |
-| false | false | Error — $zip inputs must be array of arrays and useLongestLength a boolean |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $zip inputs must be array of arrays and useLongestLength a boolean |
-| decimal128 | {"$numberDecimal":"1.25"} | Error — $zip inputs must be array of arrays and useLongestLength a boolean |
-| empty array | [] | Error — Index 0 out of bounds for length 0 |
-| numeric array | [1,2,3] | Error — class java.lang.Integer cannot be cast to class java.util.List (java.lang.Integer and java.util.List are in module java.base of loader 'bootstrap') |
-| mixed array | [1,null,"x",3] | Error — class java.lang.Integer cannot be cast to class java.util.List (java.lang.Integer and java.util.List are in module java.base of loader 'bootstrap') |
-| nested array | [[1,2],[3]] | [[1,3]] |
-| empty object | {} | Error — $zip inputs must be array of arrays and useLongestLength a boolean |
-| object | {"x":1} | Error — $zip inputs must be array of arrays and useLongestLength a boolean |
-| ISO date string | "2026-01-15T15:00:00Z" | Error — $zip inputs must be array of arrays and useLongestLength a boolean |
-| omitted named argument | Argument removed | Error — $zip inputs must be array of arrays and useLongestLength a boolean |
+| null | null | Error 34461 — inputs must be an array of expressions, found string |
+| missing | Field absent | Error 34461 — inputs must be an array of expressions, found string |
+| zero | 0 | Error 34461 — inputs must be an array of expressions, found string |
+| negative | -2 | Error 34461 — inputs must be an array of expressions, found string |
+| decimal | 2.5 | Error 34461 — inputs must be an array of expressions, found string |
+| numeric string | "12" | Error 34461 — inputs must be an array of expressions, found string |
+| text | "hello" | Error 34461 — inputs must be an array of expressions, found string |
+| empty string | "" | Error 34461 — inputs must be an array of expressions, found string |
+| boolean | true | Error 34461 — inputs must be an array of expressions, found string |
+| false | false | Error 34461 — inputs must be an array of expressions, found string |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error 34461 — inputs must be an array of expressions, found string |
+| decimal128 | {"$numberDecimal":"1.25"} | Error 34461 — inputs must be an array of expressions, found string |
+| empty array | [] | Error 34461 — inputs must be an array of expressions, found string |
+| numeric array | [1,2,3] | Error 34461 — inputs must be an array of expressions, found string |
+| mixed array | [1,null,"x",3] | Error 34461 — inputs must be an array of expressions, found string |
+| nested array | [[1,2],[3]] | Error 34461 — inputs must be an array of expressions, found string |
+| empty object | {} | Error 34461 — inputs must be an array of expressions, found string |
+| object | {"x":1} | Error 34461 — inputs must be an array of expressions, found string |
+| ISO date string | "2026-01-15T15:00:00Z" | Error 34461 — inputs must be an array of expressions, found string |
+| omitted named argument | Argument removed | Error 34461 — inputs must be an array of expressions, found null |
 
 **Argument: `useLongestLength`**
 
@@ -143,25 +143,24 @@ Each table changes **only the indicated argument** from the example above. Other
 
 ## Verification
 
+Engine evidence: **2026-12-12**, Core **0.1.7-SNAPSHOT**. This is tested source behavior, not confirmation of deployment.
+
 This page records **42 executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.
 
-[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/zip.json). Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
+[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/zip.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
 
 <!-- BEGIN MONGO PARITY -->
 ## MongoDB differences
 
-Compared with **MongoDB 9.0.4**: **4 exact BSON matches**, **37 both rejected**, **1 value/type/acceptance differences**, **0 object-field-order differences**.
+Compared with recorded **MongoDB 9.0.4** results from **2026-10-25**: **4 exact BSON matches**, **38 both rejected**, **0 value/type/acceptance differences**, **0 object-field-order differences**.
 
 “Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.
 
-<details markdown="1">
-<summary>Show observed differences</summary>
+**0 actionable differences; 0 intentionally ignored differences.** Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.
 
-| Tested case | SrotaX | MongoDB |
-| --- | --- | --- |
-| inputs / nested array | [[1,3]] | Error — Invalid $project :: caused by :: inputs must be an array of expressions, found string |
+19 rejected cases also match the recorded MongoDB error code and message after removing its execution-context prefix.
 
-</details>
+No actionable differences were observed in the compared cases.
 
 [Download full comparison evidence](../../downloads/operator-parity/zip.json).
 

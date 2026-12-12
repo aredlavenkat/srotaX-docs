@@ -2,7 +2,7 @@
 
 ## Definition
 
-Splits text using a Java regular-expression delimiter.
+Splits text using a literal string delimiter.
 
 **Expression operator** · Text · Studio Visual: available. Studio validates the complete expression separately.
 
@@ -25,6 +25,8 @@ Optional parameters may be omitted.
 
 Arguments are positional: keep the order shown. The authoring signature accepts 2–2 arguments.
 
+Null/missing input or delimiter returns null in the recorded cases. Non-null operands must be strings, and the delimiter is literal, not a regular expression.
+
 ## Behavior
 
 The following observations use the example expression below. Each row substitutes one argument while retaining the other example arguments. A missing field differs from an explicit null; the result shown is what Core actually returned.
@@ -33,8 +35,8 @@ For the `input` argument:
 
 | Input case | Supplied value | Result |
 | --- | --- | --- |
-| null | null | Error — $split arguments must be strings. |
-| missing | Field absent | Error — $split arguments must be strings. |
+| null | null | null |
+| missing | Field absent | null |
 | decimal | 2.5 | Error — $split arguments must be strings. |
 | numeric string | "12" | ["12"] |
 | text | "hello" | ["hello"] |
@@ -82,8 +84,8 @@ Each table changes **only the indicated argument** from the example above. Other
 
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
-| null | null | Error — $split arguments must be strings. |
-| missing | Field absent | Error — $split arguments must be strings. |
+| null | null | null |
+| missing | Field absent | null |
 | zero | 0 | Error — $split arguments must be strings. |
 | negative | -2 | Error — $split arguments must be strings. |
 | decimal | 2.5 | Error — $split arguments must be strings. |
@@ -106,8 +108,8 @@ Each table changes **only the indicated argument** from the example above. Other
 
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
-| null | null | Error — $split arguments must be strings. |
-| missing | Field absent | Error — $split arguments must be strings. |
+| null | null | null |
+| missing | Field absent | null |
 | zero | 0 | Error — $split arguments must be strings. |
 | negative | -2 | Error — $split arguments must be strings. |
 | decimal | 2.5 | Error — $split arguments must be strings. |
@@ -131,28 +133,22 @@ Each table changes **only the indicated argument** from the example above. Other
 
 ## Verification
 
+Engine evidence: **2026-12-12**, Core **0.1.7-SNAPSHOT**. This is tested source behavior, not confirmation of deployment.
+
 This page records **41 executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.
 
-[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/split.json). Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
+[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/split.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
 
 <!-- BEGIN MONGO PARITY -->
 ## MongoDB differences
 
-Compared with **MongoDB 9.0.4**: **8 exact BSON matches**, **29 both rejected**, **4 value/type/acceptance differences**, **0 object-field-order differences**.
+Compared with recorded **MongoDB 9.0.4** results from **2026-10-25**: **12 exact BSON matches**, **29 both rejected**, **0 value/type/acceptance differences**, **0 object-field-order differences**.
 
 “Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.
 
-<details markdown="1">
-<summary>Show observed differences</summary>
+**0 actionable differences; 0 intentionally ignored differences.** Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.
 
-| Tested case | SrotaX | MongoDB |
-| --- | --- | --- |
-| input[0] / null | Error — $split arguments must be strings. | null |
-| input[0] / missing | Error — $split arguments must be strings. | null |
-| delimiter[1] / null | Error — $split arguments must be strings. | null |
-| delimiter[1] / missing | Error — $split arguments must be strings. | null |
-
-</details>
+No actionable differences were observed in the compared cases.
 
 [Download full comparison evidence](../../downloads/operator-parity/split.json).
 

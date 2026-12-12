@@ -12,14 +12,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"0\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strcasecmp left[0]: null",
@@ -36,14 +37,15 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strcasecmp left[0]: missing",
@@ -58,14 +60,15 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strcasecmp left[0]: zero",
@@ -82,14 +85,15 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strcasecmp left[0]: negative",
@@ -106,14 +110,15 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strcasecmp left[0]: decimal",
@@ -130,14 +135,15 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strcasecmp left[0]: numeric string",
@@ -154,14 +160,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"-50\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strcasecmp left[0]: text",
@@ -178,14 +185,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"5\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strcasecmp left[0]: empty string",
@@ -202,14 +210,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"-2\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strcasecmp left[0]: boolean",
@@ -226,15 +235,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type bool to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strcasecmp left[0]: false",
@@ -251,15 +262,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type bool to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strcasecmp left[0]: typed date",
@@ -278,14 +291,15 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strcasecmp left[0]: decimal128",
@@ -304,14 +318,15 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strcasecmp left[0]: empty array",
@@ -328,15 +343,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strcasecmp left[0]: numeric array",
@@ -357,15 +374,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strcasecmp left[0]: mixed array",
@@ -387,15 +406,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strcasecmp left[0]: nested array",
@@ -420,15 +441,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strcasecmp left[0]: empty object",
@@ -445,15 +468,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type object to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strcasecmp left[0]: object",
@@ -472,15 +497,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type object to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strcasecmp left[0]: ISO date string",
@@ -497,14 +524,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"-49\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strcasecmp right[1]: null",
@@ -521,14 +549,15 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strcasecmp right[1]: missing",
@@ -543,14 +572,15 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strcasecmp right[1]: zero",
@@ -567,14 +597,15 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strcasecmp right[1]: negative",
@@ -591,14 +622,15 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strcasecmp right[1]: decimal",
@@ -615,14 +647,15 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strcasecmp right[1]: numeric string",
@@ -639,14 +672,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"50\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strcasecmp right[1]: text",
@@ -663,14 +697,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"-5\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strcasecmp right[1]: empty string",
@@ -687,14 +722,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"2\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strcasecmp right[1]: boolean",
@@ -711,15 +747,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type bool to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strcasecmp right[1]: false",
@@ -736,15 +774,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type bool to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strcasecmp right[1]: typed date",
@@ -763,14 +803,15 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strcasecmp right[1]: decimal128",
@@ -789,14 +830,15 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strcasecmp right[1]: empty array",
@@ -813,15 +855,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strcasecmp right[1]: numeric array",
@@ -842,15 +886,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strcasecmp right[1]: mixed array",
@@ -872,15 +918,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strcasecmp right[1]: nested array",
@@ -905,15 +953,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strcasecmp right[1]: empty object",
@@ -930,15 +980,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type object to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strcasecmp right[1]: object",
@@ -957,15 +1009,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects two strings"
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type object to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strcasecmp right[1]: ISO date string",
@@ -982,14 +1036,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"49\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$strcasecmp empty arguments",
@@ -1001,15 +1056,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects [string1, string2]"
+      "message": "$strcasecmp expects [string1, string2]",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $strcasecmp takes exactly 2 arguments. 0 were passed in.",
       "code": 16020,
       "error": "Location16020"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$strcasecmp unknown option",
@@ -1023,14 +1080,16 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$strcasecmp expects [string1, string2]"
+      "message": "$strcasecmp expects [string1, string2]",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $strcasecmp takes exactly 2 arguments. 1 were passed in.",
       "code": 16020,
       "error": "Location16020"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   }
 ]

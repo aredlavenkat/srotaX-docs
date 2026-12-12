@@ -2,7 +2,7 @@
 
 ## Definition
 
-Executes a JavaScript function in a restricted GraalJS context.
+Executes a JavaScript function definition or single expression in a restricted GraalJS context.
 
 **Expression operator** · Advanced · Studio Visual: not exposed. Studio validates the complete expression separately.
 
@@ -26,13 +26,15 @@ Optional parameters may be omitted.
 
 | Parameter | Required | Description |
 | --- | --- | --- |
-| `body` | Yes | Literal function body understood by the engine function implementation. |
-| `args` | Yes | Array of expressions passed as function arguments. |
+| `body` | Yes | Literal JavaScript function definition or single expression. Expressions are wrapped with return; bare statement bodies and multiple statements are unsupported. |
+| `args` | Yes | Expression resolving to an argument array. Supports literal arrays, field references and computed arrays; null/missing and non-array results fail. |
 | `lang` | Yes | Literal function-language selector. |
+
+Ordinary JavaScript Number results become Java Double/BSON double, including whole numbers, NaN, infinities and negative zero. Conversion applies recursively inside arrays and plain objects while preserving strings, booleans and null. Results are copied before the JavaScript context closes. BigInt, callable results and special objects are explicitly unsupported; cyclic or more than 100-level nested results fail. The recorded scalar numeric case matches MongoDB; nested/special-value coverage is Java regression evidence, not a fresh Mongo certification. The recorded numeric-body case now matches: `body: "12"` returns double 12.0.
 
 ## Supported values
 
-`lang` must be `"js"` (case-insensitive). `body` is a JavaScript function string, for example `"function(x) { return x + 1; }"`. Arguments are evaluated before invocation. The engine applies a two-second execution timeout.
+`lang` must be `"js"` (case-insensitive). `body` is a literal JavaScript function definition (including named functions and arrows) or a single expression, such as `"12"` or `"1 + 2"`. Syntax is parsed without execution; a function is invoked directly and an expression is wrapped in a function returning its value. Bare statement bodies such as `"return 12;"` and multiple statements are unsupported. Runtime failures are not retried under another interpretation. `args` is evaluated once and must resolve to an array: literal arrays, field references and computed arrays are accepted. Nested lists/maps are copied into JavaScript arrays/objects without enabling host access or mutating the input document. Null, missing and non-array argument results are rejected. The engine applies a two-second execution timeout.
 
 ## Behavior
 
@@ -44,7 +46,7 @@ For the `body` argument:
 | --- | --- | --- |
 | null | {"body":null,"args":[1],"lang":"js"} | Error — $function 'body' must be a JavaScript function body |
 | decimal | {"body":2.5,"args":[1],"lang":"js"} | Error — $function 'body' must be a JavaScript function body |
-| numeric string | {"body":"12","args":[1],"lang":"js"} | Error — JavaScript function execution failed |
+| numeric string | {"body":"12","args":[1],"lang":"js"} | 12.0 (double) |
 | text | {"body":"hello","args":[1],"lang":"js"} | Error — JavaScript function execution failed |
 | boolean | {"body":true,"args":[1],"lang":"js"} | Error — $function 'body' must be a JavaScript function body |
 | typed date | {"body":{"$date":"2026-01-15T15:00:00Z"},"args":[1],"lang":"js"} | Error — $function 'body' must be a JavaScript function body |
@@ -79,7 +81,7 @@ Input document:
 {}
 ```
 
-**Observed SrotaX result:** 2 (int32).
+**Observed SrotaX result:** 2.0 (double).
 
 ## Detailed input cases
 
@@ -97,7 +99,7 @@ Each table changes **only the indicated argument** from the example above. Other
 | zero | 0 | Error — $function 'body' must be a JavaScript function body |
 | negative | -2 | Error — $function 'body' must be a JavaScript function body |
 | decimal | 2.5 | Error — $function 'body' must be a JavaScript function body |
-| numeric string | "12" | Error — JavaScript function execution failed |
+| numeric string | "12" | 12.0 (double) |
 | text | "hello" | Error — JavaScript function execution failed |
 | empty string | "" | Error — JavaScript function execution failed |
 | boolean | true | Error — $function 'body' must be a JavaScript function body |
@@ -129,10 +131,10 @@ Each table changes **only the indicated argument** from the example above. Other
 | false | false | Error — $function 'args' must be an array |
 | typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $function 'args' must be an array |
 | decimal128 | {"$numberDecimal":"1.25"} | Error — $function 'args' must be an array |
-| empty array | [] | Error — $function 'args' must be an array |
-| numeric array | [1,2,3] | Error — $function 'args' must be an array |
-| mixed array | [1,null,"x",3] | Error — $function 'args' must be an array |
-| nested array | [[1,2],[3]] | Error — $function 'args' must be an array |
+| empty array | [] | NaN (double) |
+| numeric array | [1,2,3] | 2.0 (double) |
+| mixed array | [1,null,"x",3] | 2.0 (double) |
+| nested array | [[1,2],[3]] | "1,21" |
 | empty object | {} | Error — $function 'args' must be an array |
 | object | {"x":1} | Error — $function 'args' must be an array |
 | ISO date string | "2026-01-15T15:00:00Z" | Error — $function 'args' must be an array |
@@ -167,30 +169,22 @@ Each table changes **only the indicated argument** from the example above. Other
 
 ## Verification
 
+Engine evidence: **2026-12-12**, Core **0.1.7-SNAPSHOT**. This is tested source behavior, not confirmation of deployment.
+
 This page records **61 executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.
 
-[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/function.json). Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
+[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/function.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
 
 <!-- BEGIN MONGO PARITY -->
 ## MongoDB differences
 
-Compared with **MongoDB 9.0.4**: **0 exact BSON matches**, **55 both rejected**, **6 value/type/acceptance differences**, **0 object-field-order differences**.
+Compared with recorded **MongoDB 9.0.4** results from **2026-10-25**: **6 exact BSON matches**, **55 both rejected**, **0 value/type/acceptance differences**, **0 object-field-order differences**.
 
 “Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.
 
-<details markdown="1">
-<summary>Show observed differences</summary>
+**0 actionable differences; 0 intentionally ignored differences.** Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.
 
-| Tested case | SrotaX | MongoDB |
-| --- | --- | --- |
-| all / baseline | 2 (int32) | 2.0 (double) |
-| body / numeric string | Error — JavaScript function execution failed | 12.0 (double) |
-| args / empty array | Error — $function 'args' must be an array | NaN (double) |
-| args / numeric array | Error — $function 'args' must be an array | 2.0 (double) |
-| args / mixed array | Error — $function 'args' must be an array | 2.0 (double) |
-| args / nested array | Error — $function 'args' must be an array | "1,21" |
-
-</details>
+No actionable differences were observed in the compared cases.
 
 [Download full comparison evidence](../../downloads/operator-parity/function.json).
 

@@ -57,7 +57,7 @@ For the `number` argument:
 
 | Invocation | Result |
 | --- | --- |
-| {"$add":[]} | 0.0 (double) |
+| {"$add":[]} | 0 (int32) |
 | {"$add":{"unexpected":1}} | Error — $add requires an array of values. |
 
 ## Examples
@@ -77,7 +77,7 @@ Input document:
 {}
 ```
 
-**Observed SrotaX result:** 5.0 (double).
+**Observed SrotaX result:** 5 (int32).
 
 ## Detailed input cases
 
@@ -93,8 +93,8 @@ Each table changes **only the indicated argument** from the example above. Other
 | --- | --- | --- |
 | null | null | null |
 | missing | Field absent | null |
-| zero | 0 | 3.0 (double) |
-| negative | -2 | 1.0 (double) |
+| zero | 0 | 3 (int32) |
+| negative | -2 | 1 (int32) |
 | decimal | 2.5 | 5.5 (double) |
 | numeric string | "12" | Error — $add only supports numeric types. |
 | text | "hello" | Error — $add only supports numeric types. |
@@ -102,7 +102,7 @@ Each table changes **only the indicated argument** from the example above. Other
 | boolean | true | Error — $add only supports numeric types. |
 | false | false | Error — $add only supports numeric types. |
 | typed date | {"$date":"2026-01-15T15:00:00Z"} | {'$numberLong': '1768489200003'} (date) |
-| decimal128 | {"$numberDecimal":"1.25"} | 4.25 (double) |
+| decimal128 | {"$numberDecimal":"1.25"} | 4.25 (decimal128) |
 | empty array | [] | Error — $add only supports numeric types. |
 | numeric array | [1,2,3] | Error — $add only supports numeric types. |
 | mixed array | [1,null,"x",3] | Error — $add only supports numeric types. |
@@ -117,8 +117,8 @@ Each table changes **only the indicated argument** from the example above. Other
 | --- | --- | --- |
 | null | null | null |
 | missing | Field absent | null |
-| zero | 0 | 2.0 (double) |
-| negative | -2 | 0.0 (double) |
+| zero | 0 | 2 (int32) |
+| negative | -2 | 0 (int32) |
 | decimal | 2.5 | 4.5 (double) |
 | numeric string | "12" | Error — $add only supports numeric types. |
 | text | "hello" | Error — $add only supports numeric types. |
@@ -126,7 +126,7 @@ Each table changes **only the indicated argument** from the example above. Other
 | boolean | true | Error — $add only supports numeric types. |
 | false | false | Error — $add only supports numeric types. |
 | typed date | {"$date":"2026-01-15T15:00:00Z"} | {'$numberLong': '1768489200002'} (date) |
-| decimal128 | {"$numberDecimal":"1.25"} | 3.25 (double) |
+| decimal128 | {"$numberDecimal":"1.25"} | 3.25 (decimal128) |
 | empty array | [] | Error — $add only supports numeric types. |
 | numeric array | [1,2,3] | Error — $add only supports numeric types. |
 | mixed array | [1,null,"x",3] | Error — $add only supports numeric types. |
@@ -158,7 +158,7 @@ Input:
 {}
 ```
 
-**SrotaX:** 2.147483648E9 (double).
+**SrotaX:** 2147483648 (int64).
 
 Expression:
 ```json
@@ -179,40 +179,28 @@ Input:
 {}
 ```
 
-**SrotaX:** 9.007199254740994E15 (double).
+**SrotaX:** 9007199254740994 (int64).
 
 </details>
 
 ## Verification
 
+Engine evidence: **2026-12-12**, Core **0.1.7-SNAPSHOT**. This is tested source behavior, not confirmation of deployment.
+
 This page records **43 executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.
 
-[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/add.json). Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
+[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/add.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
 
 <!-- BEGIN MONGO PARITY -->
 ## MongoDB differences
 
-Compared with **MongoDB 9.0.4**: **8 exact BSON matches**, **25 both rejected**, **10 value/type/acceptance differences**, **0 object-field-order differences**.
+Compared with recorded **MongoDB 9.0.4** results from **2026-10-25**: **18 exact BSON matches**, **25 both rejected**, **0 value/type/acceptance differences**, **0 object-field-order differences**.
 
 “Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.
 
-<details markdown="1">
-<summary>Show observed differences</summary>
+**0 actionable differences; 0 intentionally ignored differences.** Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.
 
-| Tested case | SrotaX | MongoDB |
-| --- | --- | --- |
-| all / baseline | 5.0 (double) | 5 (int32) |
-| number[0] / zero | 3.0 (double) | 3 (int32) |
-| number[0] / negative | 1.0 (double) | 1 (int32) |
-| number[0] / decimal128 | 4.25 (double) | 4.25 (decimal128) |
-| number[1] / zero | 2.0 (double) | 2 (int32) |
-| number[1] / negative | 0.0 (double) | 0 (int32) |
-| number[1] / decimal128 | 3.25 (double) | 3.25 (decimal128) |
-| all / empty arguments | 0.0 (double) | 0 (int32) |
-| all / boundary example | 2.147483648E9 (double) | 2147483648 (int64) |
-| all / boundary example | 9.007199254740994E15 (double) | 9007199254740994 (int64) |
-
-</details>
+No actionable differences were observed in the compared cases.
 
 [Download full comparison evidence](../../downloads/operator-parity/add.json).
 

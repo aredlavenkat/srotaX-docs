@@ -1,0 +1,370 @@
+{
+  "reference": "Recorded MongoDB 9.0.4 results from 2026-10-25; not a fresh server run",
+  "policy": "Ignore object field order, set-result ordering, decimal scale alone, and at most four ULPs of finite double variation. Retain numeric types and presence. Both rejected is equivalent for broad counts; inspect errorParity separately.",
+  "rawBefore": 336,
+  "rawAfter": 320,
+  "actionableBefore": 316,
+  "actionableAfter": 295,
+  "newlyMatching": [
+    "$regexFind input: null",
+    "$regexFind input: missing",
+    "$regexFind regex: null",
+    "$regexFind regex: missing",
+    "$regexFind options: null",
+    "$regexFind options: missing",
+    "$regexFindAll input: null",
+    "$regexFindAll input: missing",
+    "$regexFindAll regex: null",
+    "$regexFindAll regex: missing",
+    "$regexFindAll regex: empty string",
+    "$regexFindAll options: null",
+    "$regexFindAll options: missing",
+    "$setUnion array[0]: null",
+    "$setUnion array[0]: missing",
+    "$setUnion other[1]: null",
+    "$setUnion other[1]: missing",
+    "$setDifference array[0]: null",
+    "$setDifference array[0]: missing",
+    "$setDifference other[1]: null",
+    "$setDifference other[1]: missing"
+  ],
+  "regressions": [],
+  "changedCases": [
+    {
+      "id": "$regexFind input: null",
+      "operator": "$regexFind",
+      "before": {
+        "error": "NullPointerException",
+        "message": "Cannot invoke \"java.lang.CharSequence.length()\" because \"this.text\" is null"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$regexFind input: missing",
+      "operator": "$regexFind",
+      "before": {
+        "error": "NullPointerException",
+        "message": "Cannot invoke \"java.lang.CharSequence.length()\" because \"this.text\" is null"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$regexFind regex: null",
+      "operator": "$regexFind",
+      "before": {
+        "error": "NullPointerException",
+        "message": "Cannot invoke \"String.isEmpty()\" because \"this.pattern\" is null"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$regexFind regex: missing",
+      "operator": "$regexFind",
+      "before": {
+        "error": "NullPointerException",
+        "message": "Cannot invoke \"String.isEmpty()\" because \"this.pattern\" is null"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$regexFind options: null",
+      "operator": "$regexFind",
+      "before": {
+        "error": "NullPointerException",
+        "message": "Cannot invoke \"String.matches(String)\" because \"options\" is null"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"idx\": {\"$numberInt\": \"0\"}, \"match\": \"ab\", \"captures\": []}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"match\": \"ab\", \"idx\": {\"$numberInt\": \"0\"}, \"captures\": []}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$regexFind options: missing",
+      "operator": "$regexFind",
+      "before": {
+        "error": "NullPointerException",
+        "message": "Cannot invoke \"String.matches(String)\" because \"options\" is null"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": {\"idx\": {\"$numberInt\": \"0\"}, \"match\": \"ab\", \"captures\": []}}"
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"match\": \"ab\", \"idx\": {\"$numberInt\": \"0\"}, \"captures\": []}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$regexFindAll input: null",
+      "operator": "$regexFindAll",
+      "before": {
+        "error": "NullPointerException",
+        "message": "Cannot invoke \"java.lang.CharSequence.length()\" because \"this.text\" is null"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": []}"
+      },
+      "mongo": {
+        "bson": "{\"v\": []}",
+        "present": true
+      }
+    },
+    {
+      "id": "$regexFindAll input: missing",
+      "operator": "$regexFindAll",
+      "before": {
+        "error": "NullPointerException",
+        "message": "Cannot invoke \"java.lang.CharSequence.length()\" because \"this.text\" is null"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": []}"
+      },
+      "mongo": {
+        "bson": "{\"v\": []}",
+        "present": true
+      }
+    },
+    {
+      "id": "$regexFindAll regex: null",
+      "operator": "$regexFindAll",
+      "before": {
+        "error": "NullPointerException",
+        "message": "Cannot invoke \"String.isEmpty()\" because \"this.pattern\" is null"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": []}"
+      },
+      "mongo": {
+        "bson": "{\"v\": []}",
+        "present": true
+      }
+    },
+    {
+      "id": "$regexFindAll regex: missing",
+      "operator": "$regexFindAll",
+      "before": {
+        "error": "NullPointerException",
+        "message": "Cannot invoke \"String.isEmpty()\" because \"this.pattern\" is null"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": []}"
+      },
+      "mongo": {
+        "bson": "{\"v\": []}",
+        "present": true
+      }
+    },
+    {
+      "id": "$regexFindAll regex: empty string",
+      "operator": "$regexFindAll",
+      "before": {
+        "bson": "{\"v\": [{\"captures\": [], \"match\": \"\", \"idx\": {\"$numberInt\": \"0\"}}, {\"captures\": [], \"match\": \"\", \"idx\": {\"$numberInt\": \"1\"}}, {\"captures\": [], \"match\": \"\", \"idx\": {\"$numberInt\": \"2\"}}, {\"captures\": [], \"match\": \"\", \"idx\": {\"$numberInt\": \"3\"}}]}",
+        "present": true
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": [{\"idx\": {\"$numberInt\": \"0\"}, \"match\": \"\", \"captures\": []}, {\"idx\": {\"$numberInt\": \"1\"}, \"match\": \"\", \"captures\": []}, {\"idx\": {\"$numberInt\": \"2\"}, \"match\": \"\", \"captures\": []}]}"
+      },
+      "mongo": {
+        "bson": "{\"v\": [{\"match\": \"\", \"idx\": {\"$numberInt\": \"0\"}, \"captures\": []}, {\"match\": \"\", \"idx\": {\"$numberInt\": \"1\"}, \"captures\": []}, {\"match\": \"\", \"idx\": {\"$numberInt\": \"2\"}, \"captures\": []}]}",
+        "present": true
+      }
+    },
+    {
+      "id": "$regexFindAll options: null",
+      "operator": "$regexFindAll",
+      "before": {
+        "error": "NullPointerException",
+        "message": "Cannot invoke \"String.matches(String)\" because \"options\" is null"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": [{\"idx\": {\"$numberInt\": \"0\"}, \"match\": \"ab\", \"captures\": []}]}"
+      },
+      "mongo": {
+        "bson": "{\"v\": [{\"match\": \"ab\", \"idx\": {\"$numberInt\": \"0\"}, \"captures\": []}]}",
+        "present": true
+      }
+    },
+    {
+      "id": "$regexFindAll options: missing",
+      "operator": "$regexFindAll",
+      "before": {
+        "error": "NullPointerException",
+        "message": "Cannot invoke \"String.matches(String)\" because \"options\" is null"
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": [{\"idx\": {\"$numberInt\": \"0\"}, \"match\": \"ab\", \"captures\": []}]}"
+      },
+      "mongo": {
+        "bson": "{\"v\": [{\"match\": \"ab\", \"idx\": {\"$numberInt\": \"0\"}, \"captures\": []}]}",
+        "present": true
+      }
+    },
+    {
+      "id": "$setUnion array[0]: null",
+      "operator": "$setUnion",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$setUnion expects each argument to be an array."
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$setUnion array[0]: missing",
+      "operator": "$setUnion",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$setUnion expects each argument to be an array."
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$setUnion other[1]: null",
+      "operator": "$setUnion",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$setUnion expects each argument to be an array."
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$setUnion other[1]: missing",
+      "operator": "$setUnion",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$setUnion expects each argument to be an array."
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$setDifference array[0]: null",
+      "operator": "$setDifference",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "Expected array."
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$setDifference array[0]: missing",
+      "operator": "$setDifference",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "Expected array."
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$setDifference other[1]: null",
+      "operator": "$setDifference",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "Expected array."
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$setDifference other[1]: missing",
+      "operator": "$setDifference",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "Expected array."
+      },
+      "after": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    }
+  ]
+}

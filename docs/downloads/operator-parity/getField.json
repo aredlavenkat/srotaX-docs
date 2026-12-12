@@ -14,14 +14,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$getField field: null",
@@ -40,15 +41,17 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "message": "$getField requires a string field",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $getField requires 'field' to evaluate to type String, but got null",
       "code": 3041704,
       "error": "Location3041704"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$getField field: missing",
@@ -65,15 +68,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "message": "$getField requires a string field",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $getField requires 'field' to evaluate to type String, but got missing",
       "code": 3041704,
       "error": "Location3041704"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$getField field: zero",
@@ -92,15 +97,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "message": "$getField requires a string field",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $getField requires 'field' to evaluate to type String, but got int",
       "code": 3041704,
       "error": "Location3041704"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$getField field: negative",
@@ -119,15 +126,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "message": "$getField requires a string field",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $getField requires 'field' to evaluate to type String, but got int",
       "code": 3041704,
       "error": "Location3041704"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$getField field: decimal",
@@ -146,15 +155,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "message": "$getField requires a string field",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $getField requires 'field' to evaluate to type String, but got double",
       "code": 3041704,
       "error": "Location3041704"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$getField field: numeric string",
@@ -173,13 +184,13 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": false
     },
     "mongo": {
       "present": false
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$getField field: text",
@@ -198,13 +209,13 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": false
     },
     "mongo": {
       "present": false
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$getField field: empty string",
@@ -223,13 +234,13 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": false
     },
     "mongo": {
       "present": false
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$getField field: boolean",
@@ -248,15 +259,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "message": "$getField requires a string field",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $getField requires 'field' to evaluate to type String, but got bool",
       "code": 3041704,
       "error": "Location3041704"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$getField field: false",
@@ -275,15 +288,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "message": "$getField requires a string field",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $getField requires 'field' to evaluate to type String, but got bool",
       "code": 3041704,
       "error": "Location3041704"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$getField field: typed date",
@@ -304,15 +319,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "message": "$getField requires a string field",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $getField requires 'field' to evaluate to type String, but got date",
       "code": 3041704,
       "error": "Location3041704"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$getField field: decimal128",
@@ -333,15 +350,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "message": "$getField requires a string field",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $getField requires 'field' to evaluate to type String, but got decimal",
       "code": 3041704,
       "error": "Location3041704"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$getField field: empty array",
@@ -360,15 +379,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "message": "$getField requires a string field",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $getField requires 'field' to evaluate to type String, but got array",
       "code": 3041704,
       "error": "Location3041704"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$getField field: numeric array",
@@ -391,15 +412,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "message": "$getField requires a string field",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $getField requires 'field' to evaluate to type String, but got array",
       "code": 3041704,
       "error": "Location3041704"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$getField field: mixed array",
@@ -423,15 +446,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "message": "$getField requires a string field",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $getField requires 'field' to evaluate to type String, but got array",
       "code": 3041704,
       "error": "Location3041704"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$getField field: nested array",
@@ -458,15 +483,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "message": "$getField requires a string field",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $getField requires 'field' to evaluate to type String, but got array",
       "code": 3041704,
       "error": "Location3041704"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$getField field: empty object",
@@ -485,15 +512,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "message": "$getField requires a string field",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $getField requires 'field' to evaluate to type String, but got object",
       "code": 3041704,
       "error": "Location3041704"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$getField field: object",
@@ -514,15 +543,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "message": "$getField requires a string field",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $getField requires 'field' to evaluate to type String, but got object",
       "code": 3041704,
       "error": "Location3041704"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$getField field: ISO date string",
@@ -541,13 +572,13 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": false
     },
     "mongo": {
       "present": false
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$getField input: null",
@@ -564,14 +595,15 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$getField input: missing",
@@ -586,13 +618,13 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "present": false
     },
     "mongo": {
       "present": false
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$getField input: zero",
@@ -609,13 +641,13 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "present": false
     },
     "mongo": {
       "present": false
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$getField input: negative",
@@ -632,13 +664,13 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "present": false
     },
     "mongo": {
       "present": false
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$getField input: decimal",
@@ -655,13 +687,13 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "present": false
     },
     "mongo": {
       "present": false
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$getField input: numeric string",
@@ -678,13 +710,13 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "present": false
     },
     "mongo": {
       "present": false
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$getField input: text",
@@ -701,13 +733,13 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "present": false
     },
     "mongo": {
       "present": false
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$getField input: empty string",
@@ -724,13 +756,13 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "present": false
     },
     "mongo": {
       "present": false
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$getField input: boolean",
@@ -747,13 +779,13 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "present": false
     },
     "mongo": {
       "present": false
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$getField input: false",
@@ -770,13 +802,13 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "present": false
     },
     "mongo": {
       "present": false
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$getField input: typed date",
@@ -795,13 +827,13 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "present": false
     },
     "mongo": {
       "present": false
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$getField input: decimal128",
@@ -820,13 +852,13 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "present": false
     },
     "mongo": {
       "present": false
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$getField input: empty array",
@@ -843,13 +875,13 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "present": false
     },
     "mongo": {
       "present": false
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$getField input: numeric array",
@@ -870,13 +902,13 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "present": false
     },
     "mongo": {
       "present": false
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$getField input: mixed array",
@@ -898,13 +930,13 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "present": false
     },
     "mongo": {
       "present": false
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$getField input: nested array",
@@ -929,13 +961,13 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "present": false
     },
     "mongo": {
       "present": false
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$getField input: empty object",
@@ -952,13 +984,13 @@
       "probe": {}
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": false
     },
     "mongo": {
       "present": false
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$getField input: object",
@@ -977,13 +1009,13 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": false
     },
     "mongo": {
       "present": false
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$getField input: ISO date string",
@@ -1000,13 +1032,13 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires a document input and string field."
+      "present": false
     },
     "mongo": {
       "present": false
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$getField omit field",
@@ -1022,15 +1054,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires 'field' and 'input' keys."
+      "message": "$getField requires 'field' and 'input' keys.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $getField requires 'field' to be specified",
       "code": 3041702,
       "error": "Location3041702"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$getField omit input",
@@ -1044,15 +1078,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires 'field' and 'input' keys."
+      "message": "$getField requires 'field' and 'input' keys.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $getField requires 'input' to be specified",
       "code": 3041703,
       "error": "Location3041703"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$getField empty arguments",
@@ -1064,15 +1100,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires 'field' and 'input' keys."
+      "message": "$getField requires 'field' and 'input' keys.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $getField requires 'field' to evaluate to type String, but got array",
       "code": 3041704,
       "error": "Location3041704"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$getField unknown option",
@@ -1086,15 +1124,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$getField requires 'field' and 'input' keys."
+      "message": "$getField requires 'field' and 'input' keys.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $getField found an unknown argument: unexpected",
       "code": 3041701,
       "error": "Location3041701"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "mongodb-9-boundary-cases.json:1",
@@ -1111,12 +1151,12 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": false
     },
     "mongo": {
       "present": false
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   }
 ]

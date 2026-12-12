@@ -12,14 +12,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": true}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": true}"
     },
     "mongo": {
       "bson": "{\"v\": true}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexMatch input: null",
@@ -36,14 +37,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": false}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": false}"
     },
     "mongo": {
       "bson": "{\"v\": false}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexMatch input: missing",
@@ -58,14 +60,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": false}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": false}"
     },
     "mongo": {
       "bson": "{\"v\": false}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexMatch input: zero",
@@ -82,15 +85,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch input must be a string"
+      "message": "$regexMatch input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch input: negative",
@@ -107,15 +112,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch input must be a string"
+      "message": "$regexMatch input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch input: decimal",
@@ -132,15 +139,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch input must be a string"
+      "message": "$regexMatch input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch input: numeric string",
@@ -157,14 +166,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": false}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": false}"
     },
     "mongo": {
       "bson": "{\"v\": false}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexMatch input: text",
@@ -181,14 +191,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": false}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": false}"
     },
     "mongo": {
       "bson": "{\"v\": false}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexMatch input: empty string",
@@ -205,14 +216,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": false}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": false}"
     },
     "mongo": {
       "bson": "{\"v\": false}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexMatch input: boolean",
@@ -229,15 +241,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch input must be a string"
+      "message": "$regexMatch input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch input: false",
@@ -254,15 +268,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch input must be a string"
+      "message": "$regexMatch input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch input: typed date",
@@ -281,15 +297,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch input must be a string"
+      "message": "$regexMatch input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch input: decimal128",
@@ -308,15 +326,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch input must be a string"
+      "message": "$regexMatch input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch input: empty array",
@@ -333,15 +353,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch input must be a string"
+      "message": "$regexMatch input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch input: numeric array",
@@ -362,15 +384,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch input must be a string"
+      "message": "$regexMatch input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch input: mixed array",
@@ -392,15 +416,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch input must be a string"
+      "message": "$regexMatch input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch input: nested array",
@@ -425,15 +451,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch input must be a string"
+      "message": "$regexMatch input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch input: empty object",
@@ -450,15 +478,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch input must be a string"
+      "message": "$regexMatch input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch input: object",
@@ -477,15 +507,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch input must be a string"
+      "message": "$regexMatch input must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'input' to be of type string",
       "code": 51104,
       "error": "Location51104"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch input: ISO date string",
@@ -502,14 +534,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": false}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": false}"
     },
     "mongo": {
       "bson": "{\"v\": false}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexMatch regex: null",
@@ -526,14 +559,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": false}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": false}"
     },
     "mongo": {
       "bson": "{\"v\": false}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexMatch regex: missing",
@@ -548,14 +582,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": false}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": false}"
     },
     "mongo": {
       "bson": "{\"v\": false}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexMatch regex: zero",
@@ -572,15 +607,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch regex must be a string or BSON regex"
+      "message": "$regexMatch regex must be a string or BSON regex",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch regex: negative",
@@ -597,15 +634,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch regex must be a string or BSON regex"
+      "message": "$regexMatch regex must be a string or BSON regex",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch regex: decimal",
@@ -622,15 +661,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch regex must be a string or BSON regex"
+      "message": "$regexMatch regex must be a string or BSON regex",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch regex: numeric string",
@@ -647,14 +688,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": false}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": false}"
     },
     "mongo": {
       "bson": "{\"v\": false}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexMatch regex: text",
@@ -671,14 +713,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": false}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": false}"
     },
     "mongo": {
       "bson": "{\"v\": false}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexMatch regex: empty string",
@@ -695,14 +738,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": true}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": true}"
     },
     "mongo": {
       "bson": "{\"v\": true}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexMatch regex: boolean",
@@ -719,15 +763,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch regex must be a string or BSON regex"
+      "message": "$regexMatch regex must be a string or BSON regex",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch regex: false",
@@ -744,15 +790,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch regex must be a string or BSON regex"
+      "message": "$regexMatch regex must be a string or BSON regex",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch regex: typed date",
@@ -771,15 +819,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch regex must be a string or BSON regex"
+      "message": "$regexMatch regex must be a string or BSON regex",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch regex: decimal128",
@@ -798,15 +848,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch regex must be a string or BSON regex"
+      "message": "$regexMatch regex must be a string or BSON regex",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch regex: empty array",
@@ -823,15 +875,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch regex must be a string or BSON regex"
+      "message": "$regexMatch regex must be a string or BSON regex",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch regex: numeric array",
@@ -852,15 +906,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch regex must be a string or BSON regex"
+      "message": "$regexMatch regex must be a string or BSON regex",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch regex: mixed array",
@@ -882,15 +938,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch regex must be a string or BSON regex"
+      "message": "$regexMatch regex must be a string or BSON regex",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch regex: nested array",
@@ -915,15 +973,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch regex must be a string or BSON regex"
+      "message": "$regexMatch regex must be a string or BSON regex",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch regex: empty object",
@@ -940,15 +1000,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch regex must be a string or BSON regex"
+      "message": "$regexMatch regex must be a string or BSON regex",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch regex: object",
@@ -967,15 +1029,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch regex must be a string or BSON regex"
+      "message": "$regexMatch regex must be a string or BSON regex",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'regex' to be of type string or regex",
       "code": 51105,
       "error": "Location51105"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch regex: ISO date string",
@@ -992,14 +1056,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": false}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": false}"
     },
     "mongo": {
       "bson": "{\"v\": false}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexMatch options: null",
@@ -1017,14 +1082,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": true}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": true}"
     },
     "mongo": {
       "bson": "{\"v\": true}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexMatch options: missing",
@@ -1040,14 +1106,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": true}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": true}"
     },
     "mongo": {
       "bson": "{\"v\": true}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexMatch options: zero",
@@ -1065,15 +1132,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch options must be a string"
+      "message": "$regexMatch options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch options: negative",
@@ -1091,15 +1160,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch options must be a string"
+      "message": "$regexMatch options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch options: decimal",
@@ -1117,15 +1188,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch options must be a string"
+      "message": "$regexMatch options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch options: numeric string",
@@ -1143,15 +1216,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Unsupported regex option: 1"
+      "message": "Unsupported regex option: 1",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch invalid flag in regex options: 1",
       "code": 51108,
       "error": "Location51108"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch options: text",
@@ -1169,15 +1244,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Unsupported regex option: h"
+      "message": "Unsupported regex option: h",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch invalid flag in regex options: h",
       "code": 51108,
       "error": "Location51108"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch options: empty string",
@@ -1195,14 +1272,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": true}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": true}"
     },
     "mongo": {
       "bson": "{\"v\": true}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexMatch options: boolean",
@@ -1220,15 +1298,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch options must be a string"
+      "message": "$regexMatch options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch options: false",
@@ -1246,15 +1326,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch options must be a string"
+      "message": "$regexMatch options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch options: typed date",
@@ -1274,15 +1356,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch options must be a string"
+      "message": "$regexMatch options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch options: decimal128",
@@ -1302,15 +1386,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch options must be a string"
+      "message": "$regexMatch options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch options: empty array",
@@ -1328,15 +1414,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch options must be a string"
+      "message": "$regexMatch options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch options: numeric array",
@@ -1358,15 +1446,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch options must be a string"
+      "message": "$regexMatch options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch options: mixed array",
@@ -1389,15 +1479,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch options must be a string"
+      "message": "$regexMatch options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch options: nested array",
@@ -1423,15 +1515,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch options must be a string"
+      "message": "$regexMatch options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch options: empty object",
@@ -1449,15 +1543,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch options must be a string"
+      "message": "$regexMatch options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch options: object",
@@ -1477,15 +1573,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch options must be a string"
+      "message": "$regexMatch options must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch needs 'options' to be of type string",
       "code": 51106,
       "error": "Location51106"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch options: ISO date string",
@@ -1503,15 +1601,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Unsupported regex option: 2"
+      "message": "Unsupported regex option: 2",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $regexMatch invalid flag in regex options: 2",
       "code": 51108,
       "error": "Location51108"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch omit input",
@@ -1525,15 +1625,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch requires input, regex and optional options"
+      "message": "$regexMatch requires input, regex and optional options",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $regexMatch requires 'input' parameter",
       "code": 31022,
       "error": "Location31022"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch omit regex",
@@ -1547,15 +1649,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch requires input, regex and optional options"
+      "message": "$regexMatch requires input, regex and optional options",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $regexMatch requires 'regex' parameter",
       "code": 31023,
       "error": "Location31023"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch omit options",
@@ -1570,14 +1674,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": true}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": true}"
     },
     "mongo": {
       "bson": "{\"v\": true}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$regexMatch empty arguments",
@@ -1589,15 +1694,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch requires input, regex and optional options"
+      "message": "$regexMatch requires input, regex and optional options",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $regexMatch expects an object of named arguments but found: array",
       "code": 51103,
       "error": "Location51103"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$regexMatch unknown option",
@@ -1611,15 +1718,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$regexMatch requires input, regex and optional options"
+      "message": "$regexMatch requires input, regex and optional options",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $regexMatch found an unknown argument: unexpected",
       "code": 31024,
       "error": "Location31024"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "mongodb-9-boundary-cases.json:8",
@@ -1634,14 +1743,16 @@
     },
     "input": {},
     "srotax": {
-      "error": "PatternSyntaxException",
-      "message": "Unclosed character class near index 0\n[\n^"
+      "message": "Unclosed character class near index 0\n[\n^",
+      "error": "PatternSyntaxException"
     },
     "mongo": {
       "message": "Failed to optimize pipeline :: caused by :: Invalid Regex in $regexMatch: missing terminating ] for character class",
       "code": 51111,
       "error": "Location51111"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   }
 ]

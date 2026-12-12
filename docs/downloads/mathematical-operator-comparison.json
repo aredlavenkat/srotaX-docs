@@ -1,0 +1,1050 @@
+{
+  "reference": "Recorded MongoDB 9.0.4 results from 2026-10-25; not a fresh server run",
+  "policy": "Ignore object field order, set-result ordering, decimal scale alone, and at most four ULPs of finite double variation. Retain numeric types and presence. Both rejected is equivalent for broad counts; inspect errorParity separately.",
+  "rawBefore": 396,
+  "rawAfter": 336,
+  "actionableBefore": 377,
+  "actionableAfter": 316,
+  "newlyMatching": [
+    "$log left[0]: null",
+    "$log left[0]: missing",
+    "$log left[0]: decimal128",
+    "$log right[1]: null",
+    "$log right[1]: missing",
+    "$log right[1]: decimal128",
+    "$atan2 left[0]: null",
+    "$atan2 left[0]: missing",
+    "$atan2 left[0]: decimal128",
+    "$atan2 right[1]: null",
+    "$atan2 right[1]: missing",
+    "$atan2 right[1]: decimal128",
+    "$exp input: null",
+    "$exp input: missing",
+    "$exp input: decimal128",
+    "$ln input: null",
+    "$ln input: missing",
+    "$ln input: decimal128",
+    "$log10 input: null",
+    "$log10 input: missing",
+    "$log10 input: decimal128",
+    "$sqrt input: decimal128",
+    "$sin input: null",
+    "$sin input: missing",
+    "$sin input: decimal128",
+    "$cos input: null",
+    "$cos input: missing",
+    "$cos input: decimal128",
+    "$tan input: null",
+    "$tan input: missing",
+    "$tan input: decimal128",
+    "$asin input: null",
+    "$asin input: missing",
+    "$acos input: null",
+    "$acos input: missing",
+    "$atan input: null",
+    "$atan input: missing",
+    "$atan input: decimal128",
+    "$sinh input: null",
+    "$sinh input: missing",
+    "$sinh input: decimal128",
+    "$cosh input: null",
+    "$cosh input: missing",
+    "$cosh input: decimal128",
+    "$tanh input: null",
+    "$tanh input: missing",
+    "$tanh input: decimal128",
+    "$asinh input: null",
+    "$asinh input: missing",
+    "$asinh input: decimal128",
+    "$acosh input: null",
+    "$acosh input: missing",
+    "$acosh input: decimal128",
+    "$atanh input: null",
+    "$atanh input: missing",
+    "$degreesToRadians input: null",
+    "$degreesToRadians input: missing",
+    "$degreesToRadians input: decimal128",
+    "$radiansToDegrees input: null",
+    "$radiansToDegrees input: missing",
+    "$radiansToDegrees input: decimal128"
+  ],
+  "regressions": [],
+  "changedCases": [
+    {
+      "id": "$log left[0]: null",
+      "operator": "$log",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$log number must resolve to a numeric value"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$log left[0]: missing",
+      "operator": "$log",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$log number must resolve to a numeric value"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$log left[0]: decimal128",
+      "operator": "$log",
+      "before": {
+        "bson": "{\"v\": {\"$numberDouble\": \"0.32192809488736235\"}}",
+        "present": true
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"0.3219280948873623478703194294893902\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"0.3219280948873623478703194294893902\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$log right[1]: null",
+      "operator": "$log",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$log base must resolve to a numeric value"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$log right[1]: missing",
+      "operator": "$log",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$log base must resolve to a numeric value"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$log right[1]: decimal128",
+      "operator": "$log",
+      "before": {
+        "bson": "{\"v\": {\"$numberDouble\": \"9.318851158516168\"}}",
+        "present": true
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"9.318851158516169628007195475350726\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"9.318851158516169628007195475350726\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$atan2 left[0]: null",
+      "operator": "$atan2",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$atan2 only supports numeric values."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$atan2 left[0]: missing",
+      "operator": "$atan2",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$atan2 only supports numeric values."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$atan2 left[0]: decimal128",
+      "operator": "$atan2",
+      "before": {
+        "bson": "{\"v\": {\"$numberDouble\": \"0.8960553845713439\"}}",
+        "present": true
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"0.8960553845713439561748007180299378\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"0.8960553845713439561748007180299378\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$atan2 right[1]: null",
+      "operator": "$atan2",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$atan2 only supports numeric values."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$atan2 right[1]: missing",
+      "operator": "$atan2",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$atan2 only supports numeric values."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$atan2 right[1]: decimal128",
+      "operator": "$atan2",
+      "before": {
+        "bson": "{\"v\": {\"$numberDouble\": \"0.0\"}}",
+        "present": true
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"0\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"0E-6176\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$exp input: null",
+      "operator": "$exp",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$exp expects a numeric argument."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$exp input: missing",
+      "operator": "$exp",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$exp expects a numeric argument."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$exp input: decimal128",
+      "operator": "$exp",
+      "before": {
+        "bson": "{\"v\": {\"$numberDouble\": \"3.4903429574618414\"}}",
+        "present": true
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"3.490342957461841376130546029672266\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"3.490342957461841376130546029672266\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$ln input: null",
+      "operator": "$ln",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$ln expects a numeric argument."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$ln input: missing",
+      "operator": "$ln",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$ln expects a numeric argument."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$ln input: decimal128",
+      "operator": "$ln",
+      "before": {
+        "bson": "{\"v\": {\"$numberDouble\": \"0.22314355131420976\"}}",
+        "present": true
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"0.2231435513142097557662950903098345\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"0.2231435513142097557662950903098345\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$log10 input: null",
+      "operator": "$log10",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$log10 expects a numeric argument."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$log10 input: missing",
+      "operator": "$log10",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$log10 expects a numeric argument."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$log10 input: decimal128",
+      "operator": "$log10",
+      "before": {
+        "bson": "{\"v\": {\"$numberDouble\": \"0.09691001300805642\"}}",
+        "present": true
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"0.09691001300805641435878331582652092\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"0.09691001300805641435878331582652092\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$sqrt input: decimal128",
+      "operator": "$sqrt",
+      "before": {
+        "bson": "{\"v\": {\"$numberDouble\": \"1.118033988749895\"}}",
+        "present": true
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"1.118033988749894848204586834365638\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"1.118033988749894848204586834365638\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$sin input: null",
+      "operator": "$sin",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$sin expects a numeric argument."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$sin input: missing",
+      "operator": "$sin",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$sin expects a numeric argument."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$sin input: decimal128",
+      "operator": "$sin",
+      "before": {
+        "bson": "{\"v\": {\"$numberDouble\": \"0.9489846193555862\"}}",
+        "present": true
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"0.9489846193555862143484908470360492\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"0.9489846193555862143484908470360492\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$cos input: null",
+      "operator": "$cos",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$cos expects a numeric argument."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$cos input: missing",
+      "operator": "$cos",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$cos expects a numeric argument."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$cos input: decimal128",
+      "operator": "$cos",
+      "before": {
+        "bson": "{\"v\": {\"$numberDouble\": \"0.3153223623952687\"}}",
+        "present": true
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"0.3153223623952686654475385524380380\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"0.3153223623952686654475385524380380\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$tan input: null",
+      "operator": "$tan",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$tan expects a numeric argument."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$tan input: missing",
+      "operator": "$tan",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$tan expects a numeric argument."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$tan input: decimal128",
+      "operator": "$tan",
+      "before": {
+        "bson": "{\"v\": {\"$numberDouble\": \"3.0095696738628313\"}}",
+        "present": true
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"3.009569673862831288157563894386244\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"3.009569673862831288157563894386244\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$asin input: null",
+      "operator": "$asin",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$asin expects a numeric argument."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$asin input: missing",
+      "operator": "$asin",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$asin expects a numeric argument."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$acos input: null",
+      "operator": "$acos",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$acos expects a numeric argument."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$acos input: missing",
+      "operator": "$acos",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$acos expects a numeric argument."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$atan input: null",
+      "operator": "$atan",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$atan expects a numeric argument."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$atan input: missing",
+      "operator": "$atan",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$atan expects a numeric argument."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$atan input: decimal128",
+      "operator": "$atan",
+      "before": {
+        "bson": "{\"v\": {\"$numberDouble\": \"0.8960553845713439\"}}",
+        "present": true
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"0.8960553845713439561748007180299378\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"0.8960553845713439561748007180299378\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$sinh input: null",
+      "operator": "$sinh",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$sinh expects a numeric argument"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$sinh input: missing",
+      "operator": "$sinh",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$sinh expects a numeric argument"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$sinh input: decimal128",
+      "operator": "$sinh",
+      "before": {
+        "bson": "{\"v\": {\"$numberDouble\": \"1.6019190803008256\"}}",
+        "present": true
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"1.601919080300825637902830301512214\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"1.601919080300825637902830301512214\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$cosh input: null",
+      "operator": "$cosh",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$cosh expects a numeric argument"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$cosh input: missing",
+      "operator": "$cosh",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$cosh expects a numeric argument"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$cosh input: decimal128",
+      "operator": "$cosh",
+      "before": {
+        "bson": "{\"v\": {\"$numberDouble\": \"1.8884238771610158\"}}",
+        "present": true
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"1.888423877161015738227715728160052\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"1.888423877161015738227715728160052\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$tanh input: null",
+      "operator": "$tanh",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$tanh expects a numeric argument"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$tanh input: missing",
+      "operator": "$tanh",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$tanh expects a numeric argument"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$tanh input: decimal128",
+      "operator": "$tanh",
+      "before": {
+        "bson": "{\"v\": {\"$numberDouble\": \"0.8482836399575129\"}}",
+        "present": true
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"0.8482836399575128976133876467075044\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"0.8482836399575128976133876467075044\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$asinh input: null",
+      "operator": "$asinh",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$asinh expects a numeric argument"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$asinh input: missing",
+      "operator": "$asinh",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$asinh expects a numeric argument"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$asinh input: decimal128",
+      "operator": "$asinh",
+      "before": {
+        "bson": "{\"v\": {\"$numberDouble\": \"1.0475930126492587\"}}",
+        "present": true
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"1.047593012649258735898321233968753\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"1.047593012649258735898321233968753\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$acosh input: null",
+      "operator": "$acosh",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$acosh expects a numeric argument"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$acosh input: missing",
+      "operator": "$acosh",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$acosh expects a numeric argument"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$acosh input: decimal128",
+      "operator": "$acosh",
+      "before": {
+        "bson": "{\"v\": {\"$numberDouble\": \"0.6931471805599453\"}}",
+        "present": true
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"0.6931471805599453094172321214581766\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"0.6931471805599453094172321214581766\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$atanh input: null",
+      "operator": "$atanh",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$atanh expects a numeric argument"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$atanh input: missing",
+      "operator": "$atanh",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$atanh expects a numeric argument"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$degreesToRadians input: null",
+      "operator": "$degreesToRadians",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$degreesToRadians expects a numeric input."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$degreesToRadians input: missing",
+      "operator": "$degreesToRadians",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$degreesToRadians expects a numeric input."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$degreesToRadians input: decimal128",
+      "operator": "$degreesToRadians",
+      "before": {
+        "bson": "{\"v\": {\"$numberDouble\": \"0.02181661564992912\"}}",
+        "present": true
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"0.02181661564992911971154613460610766\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"0.02181661564992911971154613460610766\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$radiansToDegrees input: null",
+      "operator": "$radiansToDegrees",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$radiansToDegrees expects a numeric input."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$radiansToDegrees input: missing",
+      "operator": "$radiansToDegrees",
+      "before": {
+        "error": "IllegalArgumentException",
+        "message": "$radiansToDegrees expects a numeric input."
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$radiansToDegrees input: decimal128",
+      "operator": "$radiansToDegrees",
+      "before": {
+        "bson": "{\"v\": {\"$numberDouble\": \"71.6197243913529\"}}",
+        "present": true
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"71.61972439135290109599769351763146\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberDecimal\": \"71.61972439135290109599769351763146\"}}",
+        "present": true
+      }
+    }
+  ]
+}

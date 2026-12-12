@@ -68,7 +68,7 @@ Input document:
 {}
 ```
 
-**Observed SrotaX result:** 3.0 (double).
+**Observed SrotaX result:** 3 (int32).
 
 ## Detailed input cases
 
@@ -84,8 +84,8 @@ Each table changes **only the indicated argument** from the example above. Other
 | --- | --- | --- |
 | null | null | null |
 | missing | Field absent | null |
-| zero | 0 | -2.0 (double) |
-| negative | -2 | -4.0 (double) |
+| zero | 0 | -2 (int32) |
+| negative | -2 | -4 (int32) |
 | decimal | 2.5 | 0.5 (double) |
 | numeric string | "12" | Error — $subtract only supports numeric types. |
 | text | "hello" | Error — $subtract only supports numeric types. |
@@ -93,7 +93,7 @@ Each table changes **only the indicated argument** from the example above. Other
 | boolean | true | Error — $subtract only supports numeric types. |
 | false | false | Error — $subtract only supports numeric types. |
 | typed date | {"$date":"2026-01-15T15:00:00Z"} | {'$numberLong': '1768489199998'} (date) |
-| decimal128 | {"$numberDecimal":"1.25"} | -0.75 (double) |
+| decimal128 | {"$numberDecimal":"1.25"} | -0.75 (decimal128) |
 | empty array | [] | Error — $subtract only supports numeric types. |
 | numeric array | [1,2,3] | Error — $subtract only supports numeric types. |
 | mixed array | [1,null,"x",3] | Error — $subtract only supports numeric types. |
@@ -108,8 +108,8 @@ Each table changes **only the indicated argument** from the example above. Other
 | --- | --- | --- |
 | null | null | null |
 | missing | Field absent | null |
-| zero | 0 | 5.0 (double) |
-| negative | -2 | 7.0 (double) |
+| zero | 0 | 5 (int32) |
+| negative | -2 | 7 (int32) |
 | decimal | 2.5 | 2.5 (double) |
 | numeric string | "12" | Error — $subtract only supports numeric types. |
 | text | "hello" | Error — $subtract only supports numeric types. |
@@ -117,7 +117,7 @@ Each table changes **only the indicated argument** from the example above. Other
 | boolean | true | Error — $subtract only supports numeric types. |
 | false | false | Error — $subtract only supports numeric types. |
 | typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $subtract only supports numeric types. |
-| decimal128 | {"$numberDecimal":"1.25"} | 3.75 (double) |
+| decimal128 | {"$numberDecimal":"1.25"} | 3.75 (decimal128) |
 | empty array | [] | Error — $subtract only supports numeric types. |
 | numeric array | [1,2,3] | Error — $subtract only supports numeric types. |
 | mixed array | [1,null,"x",3] | Error — $subtract only supports numeric types. |
@@ -131,31 +131,22 @@ Each table changes **only the indicated argument** from the example above. Other
 
 ## Verification
 
+Engine evidence: **2026-12-12**, Core **0.1.7-SNAPSHOT**. This is tested source behavior, not confirmation of deployment.
+
 This page records **41 executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.
 
-[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/subtract.json). Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
+[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/subtract.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
 
 <!-- BEGIN MONGO PARITY -->
 ## MongoDB differences
 
-Compared with **MongoDB 9.0.4**: **7 exact BSON matches**, **27 both rejected**, **7 value/type/acceptance differences**, **0 object-field-order differences**.
+Compared with recorded **MongoDB 9.0.4** results from **2026-10-25**: **14 exact BSON matches**, **27 both rejected**, **0 value/type/acceptance differences**, **0 object-field-order differences**.
 
 “Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.
 
-<details markdown="1">
-<summary>Show observed differences</summary>
+**0 actionable differences; 0 intentionally ignored differences.** Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.
 
-| Tested case | SrotaX | MongoDB |
-| --- | --- | --- |
-| all / baseline | 3.0 (double) | 3 (int32) |
-| left[0] / zero | -2.0 (double) | -2 (int32) |
-| left[0] / negative | -4.0 (double) | -4 (int32) |
-| left[0] / decimal128 | -0.75 (double) | -0.75 (decimal128) |
-| right[1] / zero | 5.0 (double) | 5 (int32) |
-| right[1] / negative | 7.0 (double) | 7 (int32) |
-| right[1] / decimal128 | 3.75 (double) | 3.75 (decimal128) |
-
-</details>
+No actionable differences were observed in the compared cases.
 
 [Download full comparison evidence](../../downloads/operator-parity/subtract.json).
 

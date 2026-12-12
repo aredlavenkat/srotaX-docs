@@ -36,20 +36,20 @@ For the `number` argument:
 | null | null | null |
 | missing | Field absent | null |
 | decimal | 2.5 | 2.5 (double) |
-| numeric string | "12" | Error — Number and integer precision required |
-| text | "hello" | Error — Number and integer precision required |
-| boolean | true | Error — Number and integer precision required |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — Number and integer precision required |
-| empty array | [] | Error — Number and integer precision required |
-| numeric array | [1,2,3] | Error — Number and integer precision required |
-| object | {"x":1} | Error — Number and integer precision required |
+| numeric string | "12" | Error 51081 — $trunc only supports numeric types, not string |
+| text | "hello" | Error 51081 — $trunc only supports numeric types, not string |
+| boolean | true | Error 51081 — $trunc only supports numeric types, not bool |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error 51081 — $trunc only supports numeric types, not date |
+| empty array | [] | Error 51081 — $trunc only supports numeric types, not array |
+| numeric array | [1,2,3] | Error 51081 — $trunc only supports numeric types, not array |
+| object | {"x":1} | Error 51081 — $trunc only supports numeric types, not object |
 
 ### Argument handling
 
 | Invocation | Result |
 | --- | --- |
-| {"$trunc":[]} | Error — $trunc requires [number, place?] |
-| {"$trunc":{"unexpected":1}} | Error — Number and integer precision required |
+| {"$trunc":[]} | Error 28667 — Expression $trunc takes at least 1 arguments, and at most 2, but 0 were passed in. |
+| {"$trunc":{"unexpected":1}} | Error 51081 — $trunc only supports numeric types, not object |
 
 ## Examples
 
@@ -87,20 +87,20 @@ Each table changes **only the indicated argument** from the example above. Other
 | zero | 0 | 0 (int32) |
 | negative | -2 | -2 (int32) |
 | decimal | 2.5 | 2.5 (double) |
-| numeric string | "12" | Error — Number and integer precision required |
-| text | "hello" | Error — Number and integer precision required |
-| empty string | "" | Error — Number and integer precision required |
-| boolean | true | Error — Number and integer precision required |
-| false | false | Error — Number and integer precision required |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — Number and integer precision required |
-| decimal128 | {"$numberDecimal":"1.25"} | 1.2 (double) |
-| empty array | [] | Error — Number and integer precision required |
-| numeric array | [1,2,3] | Error — Number and integer precision required |
-| mixed array | [1,null,"x",3] | Error — Number and integer precision required |
-| nested array | [[1,2],[3]] | Error — Number and integer precision required |
-| empty object | {} | Error — Number and integer precision required |
-| object | {"x":1} | Error — Number and integer precision required |
-| ISO date string | "2026-01-15T15:00:00Z" | Error — Number and integer precision required |
+| numeric string | "12" | Error 51081 — $trunc only supports numeric types, not string |
+| text | "hello" | Error 51081 — $trunc only supports numeric types, not string |
+| empty string | "" | Error 51081 — $trunc only supports numeric types, not string |
+| boolean | true | Error 51081 — $trunc only supports numeric types, not bool |
+| false | false | Error 51081 — $trunc only supports numeric types, not bool |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error 51081 — $trunc only supports numeric types, not date |
+| decimal128 | {"$numberDecimal":"1.25"} | 1.2 (decimal128) |
+| empty array | [] | Error 51081 — $trunc only supports numeric types, not array |
+| numeric array | [1,2,3] | Error 51081 — $trunc only supports numeric types, not array |
+| mixed array | [1,null,"x",3] | Error 51081 — $trunc only supports numeric types, not array |
+| nested array | [[1,2],[3]] | Error 51081 — $trunc only supports numeric types, not array |
+| empty object | {} | Error 51081 — $trunc only supports numeric types, not object |
+| object | {"x":1} | Error 51081 — $trunc only supports numeric types, not object |
+| ISO date string | "2026-01-15T15:00:00Z" | Error 51081 — $trunc only supports numeric types, not string |
 
 **Argument: `place[1]`**
 
@@ -110,46 +110,45 @@ Each table changes **only the indicated argument** from the example above. Other
 | missing | Field absent | null |
 | zero | 0 | 1.0 (double) |
 | negative | -2 | 0.0 (double) |
-| decimal | 2.5 | Error — Precision must be integral |
-| numeric string | "12" | Error — Number and integer precision required |
-| text | "hello" | Error — Number and integer precision required |
-| empty string | "" | Error — Number and integer precision required |
-| boolean | true | Error — Number and integer precision required |
-| false | false | Error — Number and integer precision required |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — Number and integer precision required |
-| decimal128 | {"$numberDecimal":"1.25"} | Error — Precision must be integral |
-| empty array | [] | Error — Number and integer precision required |
-| numeric array | [1,2,3] | Error — Number and integer precision required |
-| mixed array | [1,null,"x",3] | Error — Number and integer precision required |
-| nested array | [[1,2],[3]] | Error — Number and integer precision required |
-| empty object | {} | Error — Number and integer precision required |
-| object | {"x":1} | Error — Number and integer precision required |
-| ISO date string | "2026-01-15T15:00:00Z" | Error — Number and integer precision required |
+| decimal | 2.5 | Error 51082 — precision argument to  $trunc must be a integral value |
+| numeric string | "12" | Error 16004 — can't convert from BSON type string to long |
+| text | "hello" | Error 16004 — can't convert from BSON type string to long |
+| empty string | "" | Error 16004 — can't convert from BSON type string to long |
+| boolean | true | Error 16004 — can't convert from BSON type bool to long |
+| false | false | Error 16004 — can't convert from BSON type bool to long |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error 16004 — can't convert from BSON type date to long |
+| decimal128 | {"$numberDecimal":"1.25"} | Error 51082 — precision argument to  $trunc must be a integral value |
+| empty array | [] | Error 16004 — can't convert from BSON type array to long |
+| numeric array | [1,2,3] | Error 16004 — can't convert from BSON type array to long |
+| mixed array | [1,null,"x",3] | Error 16004 — can't convert from BSON type array to long |
+| nested array | [[1,2],[3]] | Error 16004 — can't convert from BSON type array to long |
+| empty object | {} | Error 16004 — can't convert from BSON type object to long |
+| object | {"x":1} | Error 16004 — can't convert from BSON type object to long |
+| ISO date string | "2026-01-15T15:00:00Z" | Error 16004 — can't convert from BSON type string to long |
 
 
 </details>
 
 ## Verification
 
+Engine evidence: **2026-12-12**, Core **0.1.7-SNAPSHOT**. This is tested source behavior, not confirmation of deployment.
+
 This page records **41 executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.
 
-[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/trunc.json). Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
+[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/trunc.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
 
 <!-- BEGIN MONGO PARITY -->
 ## MongoDB differences
 
-Compared with **MongoDB 9.0.4**: **10 exact BSON matches**, **30 both rejected**, **1 value/type/acceptance differences**, **0 object-field-order differences**.
+Compared with recorded **MongoDB 9.0.4** results from **2026-10-25**: **11 exact BSON matches**, **30 both rejected**, **0 value/type/acceptance differences**, **0 object-field-order differences**.
 
 “Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.
 
-<details markdown="1">
-<summary>Show observed differences</summary>
+**0 actionable differences; 0 intentionally ignored differences.** Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.
 
-| Tested case | SrotaX | MongoDB |
-| --- | --- | --- |
-| number[0] / decimal128 | 1.2 (double) | 1.2 (decimal128) |
+30 rejected cases also match the recorded MongoDB error code and message after removing its execution-context prefix.
 
-</details>
+No actionable differences were observed in the compared cases.
 
 [Download full comparison evidence](../../downloads/operator-parity/trunc.json).
 

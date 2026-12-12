@@ -14,7 +14,8 @@ Converts input to a named target type with optional fallbacks.
     "input": <input>,
     "to": <to>,
     "onError": <onError>,
-    "onNull": <onNull>
+    "onNull": <onNull>,
+    "base": <base>
   }
 }
 ```
@@ -31,6 +32,7 @@ Optional parameters may be omitted.
 | `to` | Yes | Target type name or numeric type code. See Supported values below; for example, `"int"` or `16`. |
 | `onError` | No | Fallback expression for a supported conversion/parsing failure. If omitted, that failure raises an error. |
 | `onNull` | No | Fallback expression for null or missing input. If omitted, the null-input result is null. |
+| `base` | No | Optional radix from 2 to 36 for string-to-int/long conversion; omit for decimal integer parsing. |
 
 Supported `to` target names: `array`, `object`, `bool`, `double`, `string`, `date`, `int`, `long`, `decimal`. Array/object conversion parses a JSON string with the matching root. `onError` supplies a conversion-failure fallback; `onNull` supplies a null/missing fallback. Native ObjectId and UUID authoring remain outside the supported SrotaX scope.
 
@@ -85,6 +87,8 @@ With a non-null input, an unsupported string target throws unless `onError` is s
 ## Behavior
 
 The following observations use the example expression below. Each row substitutes one argument while retaining the other example arguments. A missing field differs from an explicit null; the result shown is what Core actually returned.
+
+Fractional numeric target codes fail with code 9 before `onError`. For string-to-int/long conversion, optional `base` selects radix 2–36; `"ff"` with base 16 becomes 255. Tested array/object-to-string conversion produces compact JSON. Document-to-binary conversion supports the target object `{"type":"binData","subtype":0}` and preserves BSON numeric types; other binary modes remain outside the verified subset. Int32-to-date fails under the recorded 9.0.4 contract, while int64 milliseconds remain supported.
 
 For the `input` argument:
 
@@ -168,14 +172,14 @@ Each table changes **only the indicated argument** from the example above. Other
 | missing | Field absent | null |
 | zero | 0 | Error — Unsupported BSON type code |
 | negative | -2 | Error — Unsupported BSON type code |
-| decimal | 2.5 | "12" |
+| decimal | 2.5 | Error 9 — In $convert, numeric 'to' argument is not an integer |
 | numeric string | "12" | Error — $convert failed for target 12 |
 | text | "hello" | Error — $convert failed for target hello |
 | empty string | "" | Error — $convert failed for target  |
 | boolean | true | Error — $convert failed for target true |
 | false | false | Error — $convert failed for target false |
 | typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $convert failed for target Thu Jan 15 10:00:00 EST 2026 |
-| decimal128 | {"$numberDecimal":"1.25"} | 12.0 (double) |
+| decimal128 | {"$numberDecimal":"1.25"} | Error 9 — In $convert, numeric 'to' argument is not an integer |
 | empty array | [] | Error — $convert failed for target [] |
 | numeric array | [1,2,3] | Error — $convert failed for target [1, 2, 3] |
 | mixed array | [1,null,"x",3] | Error — $convert failed for target [1, null, x, 3] |
@@ -983,7 +987,7 @@ Input:
 {}
 ```
 
-**SrotaX:** Error — $convert failed for target {type=binData, subtype=0}.
+**SrotaX:** {"$binary":{"base64":"DAAAABBhAAEAAAAA","subType":"00"}}.
 
 Expression:
 ```json
@@ -1001,34 +1005,30 @@ Input:
 {}
 ```
 
-**SrotaX:** Error — $convert failed for target int.
+**SrotaX:** 255 (int32).
 
 </details>
 
 ## Verification
 
+Engine evidence: **2026-12-12**, Core **0.1.7-SNAPSHOT**. This is tested source behavior, not confirmation of deployment.
+
 This page records **123 executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.
 
-[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/convert.json). Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
+[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/convert.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
 
 <!-- BEGIN MONGO PARITY -->
 ## MongoDB differences
 
-Compared with **MongoDB 9.0.4**: **61 exact BSON matches**, **58 both rejected**, **4 value/type/acceptance differences**, **0 object-field-order differences**.
+Compared with recorded **MongoDB 9.0.4** results from **2026-10-25**: **63 exact BSON matches**, **60 both rejected**, **0 value/type/acceptance differences**, **0 object-field-order differences**.
 
 “Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.
 
-<details markdown="1">
-<summary>Show observed differences</summary>
+**0 actionable differences; 0 intentionally ignored differences.** Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.
 
-| Tested case | SrotaX | MongoDB |
-| --- | --- | --- |
-| to / decimal | "12" | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: In $convert, numeric 'to' argument is not an integer |
-| to / decimal128 | 12.0 (double) | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: In $convert, numeric 'to' argument is not an integer |
-| all / boundary example | Error — $convert failed for target {type=binData, subtype=0} | {"$binary":{"base64":"DAAAABBhAAEAAAAA","subType":"00"}} |
-| all / boundary example | Error — $convert failed for target int | 255 (int32) |
+2 rejected cases also match the recorded MongoDB error code and message after removing its execution-context prefix.
 
-</details>
+No actionable differences were observed in the compared cases.
 
 [Download full comparison evidence](../../downloads/operator-parity/convert.json).
 

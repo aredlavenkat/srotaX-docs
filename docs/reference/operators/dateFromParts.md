@@ -50,7 +50,9 @@ Optional parameters may be omitted.
 
 The following observations use the example expression below. Each row substitutes one argument while retaining the other example arguments. A missing field differs from an explicit null; the result shown is what Core actually returned.
 
-Date cases use JVM timezone `America/Toronto` and locale `en-IN`. Named date operators with timezone support generally default to UTC; older single-date extraction operators can use the JVM timezone.
+Mixing calendar year/month/day names with ISO week-year/week/day names fails with code 40489 before evaluating argument values. Null/missing mixed arguments do not bypass this validation.
+
+Date cases use JVM timezone `America/Toronto` and locale `en-IN`. Updated date extraction and named date operators default to UTC unless an explicit timezone is supplied.
 
 For the `year` argument:
 
@@ -281,75 +283,75 @@ Each table changes **only the indicated argument** from the example above. Other
 
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
-| null | null | null |
-| missing | Field absent | null |
-| zero | 0 | Error — Cannot mix ISO week and calendar fields |
-| negative | -2 | Error — Cannot mix ISO week and calendar fields |
-| decimal | 2.5 | Error — Cannot mix ISO week and calendar fields |
-| numeric string | "12" | Error — Cannot mix ISO week and calendar fields |
-| text | "hello" | Error — Cannot mix ISO week and calendar fields |
-| empty string | "" | Error — Cannot mix ISO week and calendar fields |
-| boolean | true | Error — Cannot mix ISO week and calendar fields |
-| false | false | Error — Cannot mix ISO week and calendar fields |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — Cannot mix ISO week and calendar fields |
-| decimal128 | {"$numberDecimal":"1.25"} | Error — Cannot mix ISO week and calendar fields |
-| empty array | [] | Error — Cannot mix ISO week and calendar fields |
-| numeric array | [1,2,3] | Error — Cannot mix ISO week and calendar fields |
-| mixed array | [1,null,"x",3] | Error — Cannot mix ISO week and calendar fields |
-| nested array | [[1,2],[3]] | Error — Cannot mix ISO week and calendar fields |
-| empty object | {} | Error — Cannot mix ISO week and calendar fields |
-| object | {"x":1} | Error — Cannot mix ISO week and calendar fields |
-| ISO date string | "2026-01-15T15:00:00Z" | Error — Cannot mix ISO week and calendar fields |
+| null | null | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| missing | Field absent | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| zero | 0 | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| negative | -2 | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| decimal | 2.5 | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| numeric string | "12" | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| text | "hello" | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| empty string | "" | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| boolean | true | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| false | false | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| decimal128 | {"$numberDecimal":"1.25"} | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| empty array | [] | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| numeric array | [1,2,3] | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| mixed array | [1,null,"x",3] | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| nested array | [[1,2],[3]] | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| empty object | {} | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| object | {"x":1} | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| ISO date string | "2026-01-15T15:00:00Z" | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
 | omitted named argument | Argument removed | {'$numberLong': '1704153600000'} (date) |
 
 **Argument: `isoWeek`**
 
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
-| null | null | null |
-| missing | Field absent | null |
-| zero | 0 | {'$numberLong': '1704153600000'} (date) |
-| negative | -2 | {'$numberLong': '1704153600000'} (date) |
-| decimal | 2.5 | {'$numberLong': '1704153600000'} (date) |
-| numeric string | "12" | {'$numberLong': '1704153600000'} (date) |
-| text | "hello" | {'$numberLong': '1704153600000'} (date) |
-| empty string | "" | {'$numberLong': '1704153600000'} (date) |
-| boolean | true | {'$numberLong': '1704153600000'} (date) |
-| false | false | {'$numberLong': '1704153600000'} (date) |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | {'$numberLong': '1704153600000'} (date) |
-| decimal128 | {"$numberDecimal":"1.25"} | {'$numberLong': '1704153600000'} (date) |
-| empty array | [] | {'$numberLong': '1704153600000'} (date) |
-| numeric array | [1,2,3] | {'$numberLong': '1704153600000'} (date) |
-| mixed array | [1,null,"x",3] | {'$numberLong': '1704153600000'} (date) |
-| nested array | [[1,2],[3]] | {'$numberLong': '1704153600000'} (date) |
-| empty object | {} | {'$numberLong': '1704153600000'} (date) |
-| object | {"x":1} | {'$numberLong': '1704153600000'} (date) |
-| ISO date string | "2026-01-15T15:00:00Z" | {'$numberLong': '1704153600000'} (date) |
+| null | null | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| missing | Field absent | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| zero | 0 | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| negative | -2 | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| decimal | 2.5 | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| numeric string | "12" | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| text | "hello" | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| empty string | "" | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| boolean | true | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| false | false | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| decimal128 | {"$numberDecimal":"1.25"} | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| empty array | [] | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| numeric array | [1,2,3] | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| mixed array | [1,null,"x",3] | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| nested array | [[1,2],[3]] | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| empty object | {} | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| object | {"x":1} | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| ISO date string | "2026-01-15T15:00:00Z" | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
 | omitted named argument | Argument removed | {'$numberLong': '1704153600000'} (date) |
 
 **Argument: `isoDayOfWeek`**
 
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
-| null | null | null |
-| missing | Field absent | null |
-| zero | 0 | {'$numberLong': '1704153600000'} (date) |
-| negative | -2 | {'$numberLong': '1704153600000'} (date) |
-| decimal | 2.5 | {'$numberLong': '1704153600000'} (date) |
-| numeric string | "12" | {'$numberLong': '1704153600000'} (date) |
-| text | "hello" | {'$numberLong': '1704153600000'} (date) |
-| empty string | "" | {'$numberLong': '1704153600000'} (date) |
-| boolean | true | {'$numberLong': '1704153600000'} (date) |
-| false | false | {'$numberLong': '1704153600000'} (date) |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | {'$numberLong': '1704153600000'} (date) |
-| decimal128 | {"$numberDecimal":"1.25"} | {'$numberLong': '1704153600000'} (date) |
-| empty array | [] | {'$numberLong': '1704153600000'} (date) |
-| numeric array | [1,2,3] | {'$numberLong': '1704153600000'} (date) |
-| mixed array | [1,null,"x",3] | {'$numberLong': '1704153600000'} (date) |
-| nested array | [[1,2],[3]] | {'$numberLong': '1704153600000'} (date) |
-| empty object | {} | {'$numberLong': '1704153600000'} (date) |
-| object | {"x":1} | {'$numberLong': '1704153600000'} (date) |
-| ISO date string | "2026-01-15T15:00:00Z" | {'$numberLong': '1704153600000'} (date) |
+| null | null | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| missing | Field absent | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| zero | 0 | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| negative | -2 | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| decimal | 2.5 | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| numeric string | "12" | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| text | "hello" | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| empty string | "" | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| boolean | true | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| false | false | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| decimal128 | {"$numberDecimal":"1.25"} | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| empty array | [] | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| numeric array | [1,2,3] | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| mixed array | [1,null,"x",3] | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| nested array | [[1,2],[3]] | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| empty object | {} | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| object | {"x":1} | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
+| ISO date string | "2026-01-15T15:00:00Z" | Error 40489 — $dateFromParts does not allow mixing natural dates with ISO dates |
 | omitted named argument | Argument removed | {'$numberLong': '1704153600000'} (date) |
 
 **Argument: `timezone`**
@@ -382,64 +384,24 @@ Each table changes **only the indicated argument** from the example above. Other
 
 ## Verification
 
+Engine evidence: **2026-12-12**, Core **0.1.7-SNAPSHOT**. This is tested source behavior, not confirmation of deployment.
+
 This page records **223 executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.
 
-[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/dateFromParts.json). Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
+[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/dateFromParts.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
 
 <!-- BEGIN MONGO PARITY -->
 ## MongoDB differences
 
-Compared with **MongoDB 9.0.4**: **39 exact BSON matches**, **144 both rejected**, **40 value/type/acceptance differences**, **0 object-field-order differences**.
+Compared with recorded **MongoDB 9.0.4** results from **2026-10-25**: **39 exact BSON matches**, **184 both rejected**, **0 value/type/acceptance differences**, **0 object-field-order differences**.
 
 “Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.
 
-<details markdown="1">
-<summary>Show observed differences</summary>
+**0 actionable differences; 0 intentionally ignored differences.** Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.
 
-| Tested case | SrotaX | MongoDB |
-| --- | --- | --- |
-| isoWeekYear / null | null | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoWeekYear / missing | null | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoWeek / null | null | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoWeek / missing | null | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoWeek / zero | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoWeek / negative | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoWeek / decimal | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoWeek / numeric string | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoWeek / text | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoWeek / empty string | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoWeek / boolean | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoWeek / false | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoWeek / typed date | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoWeek / decimal128 | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoWeek / empty array | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoWeek / numeric array | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoWeek / mixed array | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoWeek / nested array | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoWeek / empty object | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoWeek / object | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoWeek / ISO date string | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoDayOfWeek / null | null | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoDayOfWeek / missing | null | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoDayOfWeek / zero | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoDayOfWeek / negative | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoDayOfWeek / decimal | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoDayOfWeek / numeric string | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoDayOfWeek / text | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoDayOfWeek / empty string | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoDayOfWeek / boolean | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoDayOfWeek / false | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoDayOfWeek / typed date | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoDayOfWeek / decimal128 | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoDayOfWeek / empty array | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoDayOfWeek / numeric array | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoDayOfWeek / mixed array | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoDayOfWeek / nested array | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoDayOfWeek / empty object | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoDayOfWeek / object | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
-| isoDayOfWeek / ISO date string | {'$numberLong': '1704153600000'} (date) | Error — Invalid $project :: caused by :: $dateFromParts does not allow mixing natural dates with ISO dates |
+57 rejected cases also match the recorded MongoDB error code and message after removing its execution-context prefix.
 
-</details>
+No actionable differences were observed in the compared cases.
 
 [Download full comparison evidence](../../downloads/operator-parity/dateFromParts.json).
 

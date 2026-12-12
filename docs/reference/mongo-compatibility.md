@@ -13,9 +13,9 @@ The [five new expressions](array-statistics.md) passed 99 focused comparisons ag
 
 A separate audit of an earlier **119-operator Visual catalog snapshot** ran **514 cases** against MongoDB 9.0.4. It produced **284 exact BSON matches**, **122 cases rejected by both engines**, and **108 differences**. This snapshot is not the complete current catalog. The count is a number of test cases, not a number of unsupported operators.
 
-Differences can be result values, BSON result types, document field order, null/missing behavior, or accepting an input MongoDB rejects. Some differences are representation-only; they are not all wrong business values. They are recorded as open compatibility gaps; the five new operators do not fix these existing differences. The exact-case report is checked in at `verification/mongodb-9.0.4-audit.json`.
+Differences can be result values, BSON result types, document field order, null/missing behavior, or accepting an input MongoDB rejects. Some differences are representation-only; they are not all wrong business values. They were compatibility gaps at the time of this audit; this table is not a current backlog. The 2026-12-12 fixes address numeric types, field presence, array validation and six numeric operators; consult the current suite for remaining cases. The exact-case report is checked in at `verification/mongodb-9.0.4-audit.json`.
 
-Examples from the report:
+Historical examples from the report (the `$add` integer result, `$filter` limit and `$anyElementTrue` null-input cases have since been fixed; field order is intentionally excluded from actionable differences):
 
 | Case | MongoDB 9.0.4 | Fluxion |
 | --- | --- | --- |

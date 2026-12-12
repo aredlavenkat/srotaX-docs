@@ -9,14 +9,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"3\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"3\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"3\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$binarySize input: null",
@@ -30,14 +31,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$binarySize input: missing",
@@ -49,14 +51,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$binarySize input: zero",
@@ -70,15 +73,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$binarySize expects string or binary inputs"
+      "message": "$binarySize expects string or binary inputs",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $binarySize requires a string or BinData argument, found: int",
       "code": 51276,
       "error": "Location51276"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$binarySize input: negative",
@@ -92,15 +97,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$binarySize expects string or binary inputs"
+      "message": "$binarySize expects string or binary inputs",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $binarySize requires a string or BinData argument, found: int",
       "code": 51276,
       "error": "Location51276"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$binarySize input: decimal",
@@ -114,15 +121,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$binarySize expects string or binary inputs"
+      "message": "$binarySize expects string or binary inputs",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $binarySize requires a string or BinData argument, found: double",
       "code": 51276,
       "error": "Location51276"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$binarySize input: numeric string",
@@ -136,14 +145,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"2\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"2\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"2\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$binarySize input: text",
@@ -157,14 +167,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"5\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"5\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"5\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$binarySize input: empty string",
@@ -178,14 +189,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"0\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$binarySize input: boolean",
@@ -199,15 +211,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$binarySize expects string or binary inputs"
+      "message": "$binarySize expects string or binary inputs",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $binarySize requires a string or BinData argument, found: bool",
       "code": 51276,
       "error": "Location51276"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$binarySize input: false",
@@ -221,15 +235,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$binarySize expects string or binary inputs"
+      "message": "$binarySize expects string or binary inputs",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $binarySize requires a string or BinData argument, found: bool",
       "code": 51276,
       "error": "Location51276"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$binarySize input: typed date",
@@ -245,15 +261,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$binarySize expects string or binary inputs"
+      "message": "$binarySize expects string or binary inputs",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $binarySize requires a string or BinData argument, found: date",
       "code": 51276,
       "error": "Location51276"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$binarySize input: decimal128",
@@ -269,15 +287,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$binarySize expects string or binary inputs"
+      "message": "$binarySize expects string or binary inputs",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $binarySize requires a string or BinData argument, found: decimal",
       "code": 51276,
       "error": "Location51276"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$binarySize input: empty array",
@@ -291,15 +311,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$binarySize expects string or binary inputs"
+      "message": "$binarySize expects string or binary inputs",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $binarySize requires a string or BinData argument, found: array",
       "code": 51276,
       "error": "Location51276"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$binarySize input: numeric array",
@@ -317,15 +339,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$binarySize expects string or binary inputs"
+      "message": "$binarySize expects string or binary inputs",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $binarySize requires a string or BinData argument, found: array",
       "code": 51276,
       "error": "Location51276"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$binarySize input: mixed array",
@@ -344,15 +368,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$binarySize expects string or binary inputs"
+      "message": "$binarySize expects string or binary inputs",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $binarySize requires a string or BinData argument, found: array",
       "code": 51276,
       "error": "Location51276"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$binarySize input: nested array",
@@ -374,15 +400,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$binarySize expects string or binary inputs"
+      "message": "$binarySize expects string or binary inputs",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $binarySize requires a string or BinData argument, found: array",
       "code": 51276,
       "error": "Location51276"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$binarySize input: empty object",
@@ -396,15 +424,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$binarySize expects string or binary inputs"
+      "message": "$binarySize expects string or binary inputs",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $binarySize requires a string or BinData argument, found: object",
       "code": 51276,
       "error": "Location51276"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$binarySize input: object",
@@ -420,15 +450,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$binarySize expects string or binary inputs"
+      "message": "$binarySize expects string or binary inputs",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $binarySize requires a string or BinData argument, found: object",
       "code": 51276,
       "error": "Location51276"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$binarySize input: ISO date string",
@@ -442,14 +474,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"20\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"20\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"20\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$binarySize empty arguments",
@@ -461,15 +494,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$binarySize expects string or binary inputs"
+      "message": "$binarySize expects string or binary inputs",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $binarySize takes exactly 1 arguments. 0 were passed in.",
       "code": 16020,
       "error": "Location16020"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$binarySize unknown option",
@@ -483,14 +518,16 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$binarySize expects string or binary inputs"
+      "message": "$binarySize expects string or binary inputs",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Failed to optimize pipeline :: caused by :: $binarySize requires a string or BinData argument, found: object",
       "code": 51276,
       "error": "Location51276"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   }
 ]

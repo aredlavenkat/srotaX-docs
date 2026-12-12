@@ -11,14 +11,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"2\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"2\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dayOfYear input: null",
@@ -32,14 +33,15 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dayofyear requires a Date input"
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dayOfYear input: missing",
@@ -51,14 +53,15 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dayofyear requires a Date input"
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dayOfYear input: zero",
@@ -72,15 +75,18 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dayofyear requires a Date input"
+      "error": "MongoExpressionException",
+      "code": 16006,
+      "message": "can't convert from BSON type int to Date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type int to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dayOfYear input: negative",
@@ -94,15 +100,18 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dayofyear requires a Date input"
+      "error": "MongoExpressionException",
+      "code": 16006,
+      "message": "can't convert from BSON type int to Date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type int to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dayOfYear input: decimal",
@@ -116,15 +125,18 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dayofyear requires a Date input"
+      "error": "MongoExpressionException",
+      "code": 16006,
+      "message": "can't convert from BSON type double to Date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type double to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dayOfYear input: numeric string",
@@ -138,15 +150,18 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dayofyear requires a Date input"
+      "error": "MongoExpressionException",
+      "code": 16006,
+      "message": "can't convert from BSON type string to Date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dayOfYear input: text",
@@ -160,15 +175,18 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dayofyear requires a Date input"
+      "error": "MongoExpressionException",
+      "code": 16006,
+      "message": "can't convert from BSON type string to Date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dayOfYear input: empty string",
@@ -182,15 +200,18 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dayofyear requires a Date input"
+      "error": "MongoExpressionException",
+      "code": 16006,
+      "message": "can't convert from BSON type string to Date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dayOfYear input: boolean",
@@ -204,15 +225,18 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dayofyear requires a Date input"
+      "error": "MongoExpressionException",
+      "code": 16006,
+      "message": "can't convert from BSON type bool to Date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type bool to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dayOfYear input: false",
@@ -226,15 +250,18 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dayofyear requires a Date input"
+      "error": "MongoExpressionException",
+      "code": 16006,
+      "message": "can't convert from BSON type bool to Date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type bool to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dayOfYear input: typed date",
@@ -250,14 +277,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"15\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"15\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"15\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dayOfYear input: decimal128",
@@ -273,15 +301,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dayofyear requires a Date input"
+      "error": "MongoExpressionException",
+      "code": 16006,
+      "message": "can't convert from BSON type decimal to Date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type decimal to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dayOfYear input: empty array",
@@ -295,15 +326,18 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dayofyear requires a Date input"
+      "error": "MongoExpressionException",
+      "code": 16006,
+      "message": "can't convert from BSON type array to Date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dayOfYear input: numeric array",
@@ -321,15 +355,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dayofyear requires a Date input"
+      "error": "MongoExpressionException",
+      "code": 16006,
+      "message": "can't convert from BSON type array to Date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dayOfYear input: mixed array",
@@ -348,15 +385,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dayofyear requires a Date input"
+      "error": "MongoExpressionException",
+      "code": 16006,
+      "message": "can't convert from BSON type array to Date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dayOfYear input: nested array",
@@ -378,15 +418,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dayofyear requires a Date input"
+      "error": "MongoExpressionException",
+      "code": 16006,
+      "message": "can't convert from BSON type array to Date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dayOfYear input: empty object",
@@ -400,15 +443,18 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dayofyear requires a Date input"
+      "error": "MongoExpressionException",
+      "code": 16006,
+      "message": "can't convert from BSON type object to Date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type object to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dayOfYear input: object",
@@ -424,15 +470,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dayofyear requires a Date input"
+      "error": "MongoExpressionException",
+      "code": 16006,
+      "message": "can't convert from BSON type object to Date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type object to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dayOfYear input: ISO date string",
@@ -446,15 +495,18 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dayofyear requires a Date input"
+      "error": "MongoExpressionException",
+      "code": 16006,
+      "message": "can't convert from BSON type string to Date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$dayOfYear empty arguments",
@@ -466,15 +518,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dayofyear requires a Date input"
+      "error": "MongoExpressionException",
+      "code": 16020,
+      "message": "Expression $dayOfYear takes exactly 1 arguments. 0 were passed in."
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dayOfYear accepts exactly one argument if given an array, but was given 0",
       "code": 40536,
       "error": "Location40536"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dayOfYear unknown option",
@@ -488,14 +543,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dayofyear requires a Date input"
+      "error": "MongoExpressionException",
+      "code": 16006,
+      "message": "can't convert from BSON type object to Date"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: unrecognized option to $dayOfYear: \"unexpected\"",
       "code": 40535,
       "error": "Location40535"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   }
 ]

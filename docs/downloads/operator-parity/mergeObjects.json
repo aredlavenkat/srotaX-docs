@@ -16,14 +16,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"a\": {\"$numberInt\": \"1\"}, \"b\": {\"$numberInt\": \"2\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": {\"$numberInt\": \"1\"}, \"b\": {\"$numberInt\": \"2\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": {\"$numberInt\": \"1\"}, \"b\": {\"$numberInt\": \"2\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$mergeObjects object[0]: null",
@@ -42,14 +43,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": {\"b\": {\"$numberInt\": \"2\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"b\": {\"$numberInt\": \"2\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"b\": {\"$numberInt\": \"2\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$mergeObjects object[0]: missing",
@@ -66,14 +68,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"b\": {\"$numberInt\": \"2\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"b\": {\"$numberInt\": \"2\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"b\": {\"$numberInt\": \"2\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$mergeObjects object[0]: zero",
@@ -92,15 +95,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input 0 is of type int",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[0]: negative",
@@ -119,15 +124,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input -2 is of type int",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[0]: decimal",
@@ -146,15 +153,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input 2.5 is of type double",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[0]: numeric string",
@@ -173,15 +182,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input \"12\" is of type string",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[0]: text",
@@ -200,15 +211,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input \"hello\" is of type string",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[0]: empty string",
@@ -227,15 +240,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input \"\" is of type string",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[0]: boolean",
@@ -254,15 +269,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input true is of type bool",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[0]: false",
@@ -281,15 +298,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input false is of type bool",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[0]: typed date",
@@ -310,15 +329,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input 2026-01-15T15:00:00.000Z is of type date",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[0]: decimal128",
@@ -339,15 +360,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input 1.25 is of type decimal",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[0]: empty array",
@@ -366,15 +389,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input [] is of type array",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[0]: numeric array",
@@ -397,15 +422,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input [1, 2, 3] is of type array",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[0]: mixed array",
@@ -429,15 +456,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input [1, null, \"x\", 3] is of type array",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[0]: nested array",
@@ -464,15 +493,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input [[1, 2], [3]] is of type array",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[0]: empty object",
@@ -491,14 +522,15 @@
       "probe": {}
     },
     "srotax": {
-      "bson": "{\"v\": {\"b\": {\"$numberInt\": \"2\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"b\": {\"$numberInt\": \"2\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"b\": {\"$numberInt\": \"2\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$mergeObjects object[0]: object",
@@ -519,14 +551,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"x\": {\"$numberInt\": \"1\"}, \"b\": {\"$numberInt\": \"2\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"x\": {\"$numberInt\": \"1\"}, \"b\": {\"$numberInt\": \"2\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"x\": {\"$numberInt\": \"1\"}, \"b\": {\"$numberInt\": \"2\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$mergeObjects object[0]: ISO date string",
@@ -545,15 +578,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input \"2026-01-15T15:00:00Z\" is of type string",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[1]: null",
@@ -572,14 +607,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": {\"a\": {\"$numberInt\": \"1\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": {\"$numberInt\": \"1\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": {\"$numberInt\": \"1\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$mergeObjects object[1]: missing",
@@ -596,14 +632,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"a\": {\"$numberInt\": \"1\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": {\"$numberInt\": \"1\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": {\"$numberInt\": \"1\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$mergeObjects object[1]: zero",
@@ -622,15 +659,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input 0 is of type int",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[1]: negative",
@@ -649,15 +688,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input -2 is of type int",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[1]: decimal",
@@ -676,15 +717,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input 2.5 is of type double",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[1]: numeric string",
@@ -703,15 +746,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input \"12\" is of type string",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[1]: text",
@@ -730,15 +775,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input \"hello\" is of type string",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[1]: empty string",
@@ -757,15 +804,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input \"\" is of type string",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[1]: boolean",
@@ -784,15 +833,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input true is of type bool",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[1]: false",
@@ -811,15 +862,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input false is of type bool",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[1]: typed date",
@@ -840,15 +893,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input 2026-01-15T15:00:00.000Z is of type date",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[1]: decimal128",
@@ -869,15 +924,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input 1.25 is of type decimal",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[1]: empty array",
@@ -896,15 +953,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input [] is of type array",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[1]: numeric array",
@@ -927,15 +986,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input [1, 2, 3] is of type array",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[1]: mixed array",
@@ -959,15 +1020,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input [1, null, \"x\", 3] is of type array",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[1]: nested array",
@@ -994,15 +1057,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input [[1, 2], [3]] is of type array",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects object[1]: empty object",
@@ -1021,14 +1086,15 @@
       "probe": {}
     },
     "srotax": {
-      "bson": "{\"v\": {\"a\": {\"$numberInt\": \"1\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": {\"$numberInt\": \"1\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": {\"$numberInt\": \"1\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$mergeObjects object[1]: object",
@@ -1049,14 +1115,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"a\": {\"$numberInt\": \"1\"}, \"x\": {\"$numberInt\": \"1\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"a\": {\"$numberInt\": \"1\"}, \"x\": {\"$numberInt\": \"1\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"a\": {\"$numberInt\": \"1\"}, \"x\": {\"$numberInt\": \"1\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$mergeObjects object[1]: ISO date string",
@@ -1075,15 +1142,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$mergeObjects only accepts documents (objects)."
+      "message": "$mergeObjects only accepts documents (objects).",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $mergeObjects requires object inputs, but input \"2026-01-15T15:00:00Z\" is of type string",
       "code": 40400,
       "error": "Location40400"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$mergeObjects empty arguments",
@@ -1095,14 +1164,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {}}"
     },
     "mongo": {
       "bson": "{\"v\": {}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$mergeObjects unknown option",
@@ -1116,13 +1186,14 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"unexpected\": {\"$numberInt\": \"1\"}}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"unexpected\": {\"$numberInt\": \"1\"}}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"unexpected\": {\"$numberInt\": \"1\"}}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   }
 ]

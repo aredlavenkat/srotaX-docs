@@ -11,14 +11,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"2.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"2.0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"2.0\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$round number[0]: null",
@@ -34,14 +35,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$round number[0]: missing",
@@ -55,14 +57,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$round number[0]: zero",
@@ -78,14 +81,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"0\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$round number[0]: negative",
@@ -101,14 +105,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"-2\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"-2\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"-2\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$round number[0]: decimal",
@@ -124,14 +129,15 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"2.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"2.0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"2.0\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$round number[0]: numeric string",
@@ -147,15 +153,18 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$round only supports numeric types, not string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $round only supports numeric types, not string",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$round number[0]: text",
@@ -171,15 +180,18 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$round only supports numeric types, not string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $round only supports numeric types, not string",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$round number[0]: empty string",
@@ -195,15 +207,18 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$round only supports numeric types, not string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $round only supports numeric types, not string",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$round number[0]: boolean",
@@ -219,15 +234,18 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$round only supports numeric types, not bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $round only supports numeric types, not bool",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$round number[0]: false",
@@ -243,15 +261,18 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$round only supports numeric types, not bool"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $round only supports numeric types, not bool",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$round number[0]: typed date",
@@ -269,15 +290,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$round only supports numeric types, not date"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $round only supports numeric types, not date",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$round number[0]: decimal128",
@@ -295,14 +319,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"1.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDecimal\": \"1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDecimal\": \"1\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$round number[0]: empty array",
@@ -318,15 +343,18 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$round only supports numeric types, not array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $round only supports numeric types, not array",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$round number[0]: numeric array",
@@ -346,15 +374,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$round only supports numeric types, not array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $round only supports numeric types, not array",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$round number[0]: mixed array",
@@ -375,15 +406,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$round only supports numeric types, not array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $round only supports numeric types, not array",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$round number[0]: nested array",
@@ -407,15 +441,18 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$round only supports numeric types, not array"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $round only supports numeric types, not array",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$round number[0]: empty object",
@@ -431,15 +468,18 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$round only supports numeric types, not object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $round only supports numeric types, not object",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$round number[0]: object",
@@ -457,15 +497,18 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$round only supports numeric types, not object"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $round only supports numeric types, not object",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$round number[0]: ISO date string",
@@ -481,15 +524,18 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$round only supports numeric types, not string"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $round only supports numeric types, not string",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$round empty arguments",
@@ -501,15 +547,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$round requires [number, place?]"
+      "error": "MongoExpressionException",
+      "code": 28667,
+      "message": "Expression $round takes at least 1 arguments, and at most 2, but 0 were passed in."
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $round takes at least 1 arguments, and at most 2, but 0 were passed in.",
       "code": 28667,
       "error": "Location28667"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "$round unknown option",
@@ -523,15 +572,18 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "Number and integer precision required"
+      "error": "MongoExpressionException",
+      "code": 51081,
+      "message": "$round only supports numeric types, not object"
     },
     "mongo": {
       "message": "Failed to optimize pipeline :: caused by :: $round only supports numeric types, not object",
       "code": 51081,
       "error": "Location51081"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "CODE_MESSAGE_MATCH"
   },
   {
     "id": "mongodb-9-boundary-cases.json:6",
@@ -546,14 +598,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"2.34\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"2.35\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"2.35\"}}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "mongodb-9-boundary-cases.json:7",
@@ -568,13 +621,14 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"2.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"2.0\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberDouble\": \"2.0\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   }
 ]

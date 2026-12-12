@@ -48,3 +48,7 @@ Fields and JSON edit the same schema. Switching to Fields applies valid JSON aut
 Selecting a model replaces custom descendants. Adding a manual child clears the binding. Detaching removes the reference and its displayed descendants; it does not keep a copied snapshot.
 
 The authoring API calls these sections `contract.inputs`, `contract.variables`, and `contract.outputs`. Each is a nested schema object. See [schema format](../reference/schemas.md).
+
+## Backend numeric formats
+
+The backend supports explicit int32, int64, double, float and decimal128 model formats. The current Studio schema parser does not yet accept numeric formats or `integer`; use the [schema reference](../reference/schemas.md#numeric-formats-backendapi) to distinguish backend/API support from Studio authoring. Schema examples do not supply runtime defaults, and missing fields differ from explicit null.

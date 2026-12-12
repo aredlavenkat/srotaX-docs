@@ -2,7 +2,7 @@
 
 ## Definition
 
-Generates numbers from an inclusive start to an exclusive end.
+Generates int32 values from an inclusive start to an exclusive end; operands must be exactly representable as int32.
 
 **Expression operator** · Arrays · Studio Visual: available. Studio validates the complete expression separately.
 
@@ -22,9 +22,11 @@ Optional parameters may be omitted.
 | --- | --- | --- |
 | `start` | Yes | Inclusive starting integer. |
 | `end` | Yes | Exclusive ending integer. |
-| `step` | No | Increment between generated values. Defaults to `1`; use a negative step for descending values. |
+| `step` | No | Nonzero numeric increment exactly representable as int32; defaults to 1. Negative values generate descending ranges. |
 
 Arguments are positional: keep the order shown. The authoring signature accepts 2–3 arguments.
+
+Start, end and step must be numeric values exactly representable as int32; fractional and out-of-range operands are rejected. Integral numeric values of other widths are accepted. Results contain int32 elements, with an exclusive end. Step defaults to 1 and must be nonzero. Iteration avoids int32 wraparound.
 
 **Resource limit:** very large ranges can exhaust engine memory. Bound range sizes before execution; an extreme-endpoint probe exhausted the test JVM and is excluded from the bounded tables below.
 
@@ -36,23 +38,23 @@ For the `start` argument:
 
 | Input case | Supplied value | Result |
 | --- | --- | --- |
-| null | null | Error — $range start argument must resolve to a numeric value |
-| missing | Field absent | Error — $range start argument must resolve to a numeric value |
-| decimal | 2.5 | [2.5] |
-| numeric string | "12" | Error — $range start argument must resolve to a numeric value |
-| text | "hello" | Error — $range start argument must resolve to a numeric value |
-| boolean | true | Error — $range start argument must resolve to a numeric value |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $range start argument must resolve to a numeric value |
-| empty array | [] | Error — $range start argument must resolve to a numeric value |
-| numeric array | [1,2,3] | Error — $range start argument must resolve to a numeric value |
-| object | {"x":1} | Error — $range start argument must resolve to a numeric value |
+| null | null | Error 34443 — $range requires a numeric starting value, found value of type: null |
+| missing | Field absent | Error 34443 — $range requires a numeric starting value, found value of type: missing |
+| decimal | 2.5 | Error 34444 — $range requires a starting value that can be represented as a 32-bit integer, found value: 2.5 |
+| numeric string | "12" | Error 34443 — $range requires a numeric starting value, found value of type: string |
+| text | "hello" | Error 34443 — $range requires a numeric starting value, found value of type: string |
+| boolean | true | Error 34443 — $range requires a numeric starting value, found value of type: bool |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error 34443 — $range requires a numeric starting value, found value of type: date |
+| empty array | [] | Error 34443 — $range requires a numeric starting value, found value of type: array |
+| numeric array | [1,2,3] | Error 34443 — $range requires a numeric starting value, found value of type: array |
+| object | {"x":1} | Error 34443 — $range requires a numeric starting value, found value of type: object |
 
 ### Argument handling
 
 | Invocation | Result |
 | --- | --- |
-| {"$range":[]} | Error — $range expects [start, end, step?] |
-| {"$range":{"unexpected":1}} | Error — $range expects [start, end, step?] |
+| {"$range":[]} | Error 28667 — Expression $range takes at least 2 arguments, and at most 3, but 0 were passed in. |
+| {"$range":{"unexpected":1}} | Error 28667 — Expression $range takes at least 2 arguments, and at most 3, but 1 were passed in. |
 
 ## Examples
 
@@ -85,80 +87,73 @@ Each table changes **only the indicated argument** from the example above. Other
 
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
-| null | null | Error — $range start argument must resolve to a numeric value |
-| missing | Field absent | Error — $range start argument must resolve to a numeric value |
+| null | null | Error 34443 — $range requires a numeric starting value, found value of type: null |
+| missing | Field absent | Error 34443 — $range requires a numeric starting value, found value of type: missing |
 | zero | 0 | [0,1,2] |
 | negative | -2 | [-2,-1,0,1,2] |
-| decimal | 2.5 | [2.5] |
-| numeric string | "12" | Error — $range start argument must resolve to a numeric value |
-| text | "hello" | Error — $range start argument must resolve to a numeric value |
-| empty string | "" | Error — $range start argument must resolve to a numeric value |
-| boolean | true | Error — $range start argument must resolve to a numeric value |
-| false | false | Error — $range start argument must resolve to a numeric value |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $range start argument must resolve to a numeric value |
-| decimal128 | {"$numberDecimal":"1.25"} | [1.25,2.25] |
-| empty array | [] | Error — $range start argument must resolve to a numeric value |
-| numeric array | [1,2,3] | Error — $range start argument must resolve to a numeric value |
-| mixed array | [1,null,"x",3] | Error — $range start argument must resolve to a numeric value |
-| nested array | [[1,2],[3]] | Error — $range start argument must resolve to a numeric value |
-| empty object | {} | Error — $range start argument must resolve to a numeric value |
-| object | {"x":1} | Error — $range start argument must resolve to a numeric value |
-| ISO date string | "2026-01-15T15:00:00Z" | Error — $range start argument must resolve to a numeric value |
+| decimal | 2.5 | Error 34444 — $range requires a starting value that can be represented as a 32-bit integer, found value: 2.5 |
+| numeric string | "12" | Error 34443 — $range requires a numeric starting value, found value of type: string |
+| text | "hello" | Error 34443 — $range requires a numeric starting value, found value of type: string |
+| empty string | "" | Error 34443 — $range requires a numeric starting value, found value of type: string |
+| boolean | true | Error 34443 — $range requires a numeric starting value, found value of type: bool |
+| false | false | Error 34443 — $range requires a numeric starting value, found value of type: bool |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error 34443 — $range requires a numeric starting value, found value of type: date |
+| decimal128 | {"$numberDecimal":"1.25"} | Error 34444 — $range requires a starting value that can be represented as a 32-bit integer, found value: 1.25 |
+| empty array | [] | Error 34443 — $range requires a numeric starting value, found value of type: array |
+| numeric array | [1,2,3] | Error 34443 — $range requires a numeric starting value, found value of type: array |
+| mixed array | [1,null,"x",3] | Error 34443 — $range requires a numeric starting value, found value of type: array |
+| nested array | [[1,2],[3]] | Error 34443 — $range requires a numeric starting value, found value of type: array |
+| empty object | {} | Error 34443 — $range requires a numeric starting value, found value of type: object |
+| object | {"x":1} | Error 34443 — $range requires a numeric starting value, found value of type: object |
+| ISO date string | "2026-01-15T15:00:00Z" | Error 34443 — $range requires a numeric starting value, found value of type: string |
 
 **Argument: `end[1]`**
 
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
-| null | null | Error — $range end argument must resolve to a numeric value |
-| missing | Field absent | Error — $range end argument must resolve to a numeric value |
+| null | null | Error 34445 — $range requires a numeric ending value, found value of type: null |
+| missing | Field absent | Error 34445 — $range requires a numeric ending value, found value of type: missing |
 | zero | 0 | [] |
 | negative | -2 | [] |
-| decimal | 2.5 | [0.0,1.0,2.0] |
-| numeric string | "12" | Error — $range end argument must resolve to a numeric value |
-| text | "hello" | Error — $range end argument must resolve to a numeric value |
-| empty string | "" | Error — $range end argument must resolve to a numeric value |
-| boolean | true | Error — $range end argument must resolve to a numeric value |
-| false | false | Error — $range end argument must resolve to a numeric value |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error — $range end argument must resolve to a numeric value |
-| decimal128 | {"$numberDecimal":"1.25"} | [0.0,1.0] |
-| empty array | [] | Error — $range end argument must resolve to a numeric value |
-| numeric array | [1,2,3] | Error — $range end argument must resolve to a numeric value |
-| mixed array | [1,null,"x",3] | Error — $range end argument must resolve to a numeric value |
-| nested array | [[1,2],[3]] | Error — $range end argument must resolve to a numeric value |
-| empty object | {} | Error — $range end argument must resolve to a numeric value |
-| object | {"x":1} | Error — $range end argument must resolve to a numeric value |
-| ISO date string | "2026-01-15T15:00:00Z" | Error — $range end argument must resolve to a numeric value |
+| decimal | 2.5 | Error 34446 — $range requires an ending value that can be represented as a 32-bit integer, found value: 2.5 |
+| numeric string | "12" | Error 34445 — $range requires a numeric ending value, found value of type: string |
+| text | "hello" | Error 34445 — $range requires a numeric ending value, found value of type: string |
+| empty string | "" | Error 34445 — $range requires a numeric ending value, found value of type: string |
+| boolean | true | Error 34445 — $range requires a numeric ending value, found value of type: bool |
+| false | false | Error 34445 — $range requires a numeric ending value, found value of type: bool |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error 34445 — $range requires a numeric ending value, found value of type: date |
+| decimal128 | {"$numberDecimal":"1.25"} | Error 34446 — $range requires an ending value that can be represented as a 32-bit integer, found value: 1.25 |
+| empty array | [] | Error 34445 — $range requires a numeric ending value, found value of type: array |
+| numeric array | [1,2,3] | Error 34445 — $range requires a numeric ending value, found value of type: array |
+| mixed array | [1,null,"x",3] | Error 34445 — $range requires a numeric ending value, found value of type: array |
+| nested array | [[1,2],[3]] | Error 34445 — $range requires a numeric ending value, found value of type: array |
+| empty object | {} | Error 34445 — $range requires a numeric ending value, found value of type: object |
+| object | {"x":1} | Error 34445 — $range requires a numeric ending value, found value of type: object |
+| ISO date string | "2026-01-15T15:00:00Z" | Error 34445 — $range requires a numeric ending value, found value of type: string |
 
 
 </details>
 
 ## Verification
 
+Engine evidence: **2026-12-12**, Core **0.1.7-SNAPSHOT**. This is tested source behavior, not confirmation of deployment.
+
 This page records **41 executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.
 
-[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/range.json). Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
+[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/range.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
 
 <!-- BEGIN MONGO PARITY -->
 ## MongoDB differences
 
-Compared with **MongoDB 9.0.4**: **2 exact BSON matches**, **32 both rejected**, **7 value/type/acceptance differences**, **0 object-field-order differences**.
+Compared with recorded **MongoDB 9.0.4** results from **2026-10-25**: **5 exact BSON matches**, **36 both rejected**, **0 value/type/acceptance differences**, **0 object-field-order differences**.
 
 “Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.
 
-<details markdown="1">
-<summary>Show observed differences</summary>
+**0 actionable differences; 0 intentionally ignored differences.** Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.
 
-| Tested case | SrotaX | MongoDB |
-| --- | --- | --- |
-| all / baseline | [0,1,2] | [0,1,2] |
-| start[0] / zero | [0,1,2] | [0,1,2] |
-| start[0] / negative | [-2,-1,0,1,2] | [-2,-1,0,1,2] |
-| start[0] / decimal | [2.5] | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a starting value that can be represented as  |
-| start[0] / decimal128 | [1.25,2.25] | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires a starting value that can be represented as  |
-| end[1] / decimal | [0.0,1.0,2.0] | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires an ending value that can be represented as a |
-| end[1] / decimal128 | [0.0,1.0] | Error — Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $range requires an ending value that can be represented as a |
+36 rejected cases also match the recorded MongoDB error code and message after removing its execution-context prefix.
 
-</details>
+No actionable differences were observed in the compared cases.
 
 [Download full comparison evidence](../../downloads/operator-parity/range.json).
 

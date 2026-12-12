@@ -12,8 +12,8 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"8.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"8\"}}"
     }
   },
   {
@@ -31,8 +31,8 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     }
   },
   {
@@ -48,8 +48,8 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     }
   },
   {
@@ -67,8 +67,8 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"0.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"0\"}}"
     }
   },
   {
@@ -86,8 +86,8 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"-8.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"-8\"}}"
     }
   },
   {
@@ -105,8 +105,8 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"15.625\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"15.625\"}}"
     }
   },
   {
@@ -124,8 +124,9 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not string"
     }
   },
   {
@@ -143,8 +144,9 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not string"
     }
   },
   {
@@ -162,8 +164,9 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not string"
     }
   },
   {
@@ -181,8 +184,9 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not bool"
     }
   },
   {
@@ -200,8 +204,9 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not bool"
     }
   },
   {
@@ -221,8 +226,9 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not date"
     }
   },
   {
@@ -242,8 +248,8 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"1.953125\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDecimal\": \"1.953125\"}}"
     }
   },
   {
@@ -261,8 +267,9 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not array"
     }
   },
   {
@@ -284,8 +291,9 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not array"
     }
   },
   {
@@ -308,8 +316,9 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not array"
     }
   },
   {
@@ -335,8 +344,9 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not array"
     }
   },
   {
@@ -354,8 +364,9 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not object"
     }
   },
   {
@@ -375,8 +386,9 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not object"
     }
   },
   {
@@ -394,8 +406,9 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28762,
+      "message": "$pow's base must be numeric, not string"
     }
   },
   {
@@ -413,8 +426,8 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     }
   },
   {
@@ -430,8 +443,8 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     }
   },
   {
@@ -449,8 +462,8 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"1.0\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
     }
   },
   {
@@ -468,8 +481,8 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"0.25\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"0.25\"}}"
     }
   },
   {
@@ -487,8 +500,8 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"5.65685424949238\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDouble\": \"5.65685424949238\"}}"
     }
   },
   {
@@ -506,8 +519,9 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not string"
     }
   },
   {
@@ -525,8 +539,9 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not string"
     }
   },
   {
@@ -544,8 +559,9 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not string"
     }
   },
   {
@@ -563,8 +579,9 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not bool"
     }
   },
   {
@@ -582,8 +599,9 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not bool"
     }
   },
   {
@@ -603,8 +621,9 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not date"
     }
   },
   {
@@ -624,8 +643,8 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberDouble\": \"2.378414230005442\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberDecimal\": \"2.378414230005442133434999941120952\"}}"
     }
   },
   {
@@ -643,8 +662,9 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not array"
     }
   },
   {
@@ -666,8 +686,9 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not array"
     }
   },
   {
@@ -690,8 +711,9 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not array"
     }
   },
   {
@@ -717,8 +739,9 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not array"
     }
   },
   {
@@ -736,8 +759,9 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not object"
     }
   },
   {
@@ -757,8 +781,9 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not object"
     }
   },
   {
@@ -776,8 +801,9 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow only supports numeric values."
+      "error": "MongoExpressionException",
+      "code": 28763,
+      "message": "$pow's exponent must be numeric, not string"
     }
   },
   {
@@ -790,8 +816,9 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow requires two numeric arguments."
+      "error": "MongoExpressionException",
+      "code": 16020,
+      "message": "Expression $pow takes exactly 2 arguments. 0 were passed in."
     }
   },
   {
@@ -806,8 +833,9 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$pow requires two numeric arguments."
+      "error": "MongoExpressionException",
+      "code": 16020,
+      "message": "Expression $pow takes exactly 2 arguments. 1 were passed in."
     }
   }
 ]

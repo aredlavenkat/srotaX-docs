@@ -1,0 +1,1445 @@
+{
+  "reference": "Recorded MongoDB 9.0.4 from 2026-10-25; not a fresh server run",
+  "policy": "Ignore object field order, set-result ordering, decimal scale alone, and at most four ULPs of finite double variation. Retain numeric types and presence. Both rejected is equivalent for broad counts; inspect errorParity separately.",
+  "rawBefore": 175,
+  "rawAfter": 97,
+  "actionableBefore": 150,
+  "actionableAfter": 72,
+  "newlyMatching": [
+    "$year input: ISO date string",
+    "$month input: ISO date string",
+    "$dayOfMonth input: ISO date string",
+    "$dayOfWeek baseline",
+    "$dayOfWeek input: null",
+    "$dayOfWeek input: missing",
+    "$dayOfYear baseline",
+    "$dayOfYear input: null",
+    "$dayOfYear input: missing",
+    "$hour input: ISO date string",
+    "$minute input: ISO date string",
+    "$second input: ISO date string",
+    "$millisecond input: null",
+    "$millisecond input: missing",
+    "$millisecond input: zero",
+    "$millisecond input: negative",
+    "$millisecond input: decimal",
+    "$millisecond input: numeric string",
+    "$millisecond input: decimal128",
+    "$millisecond input: ISO date string",
+    "$isoWeek input: null",
+    "$isoWeek input: missing",
+    "$isoWeek input: zero",
+    "$isoWeek input: negative",
+    "$isoWeek input: decimal",
+    "$isoWeek input: numeric string",
+    "$isoWeek input: decimal128",
+    "$isoWeek input: ISO date string",
+    "$isoDayOfWeek baseline",
+    "$isoDayOfWeek input: null",
+    "$isoDayOfWeek input: missing",
+    "$isoDayOfWeek input: zero",
+    "$isoDayOfWeek input: negative",
+    "$isoDayOfWeek input: decimal",
+    "$isoDayOfWeek input: numeric string",
+    "$isoDayOfWeek input: decimal128",
+    "$isoDayOfWeek input: ISO date string",
+    "$isoWeekYear baseline",
+    "$isoWeekYear input: null",
+    "$isoWeekYear input: missing",
+    "$isoWeekYear input: zero",
+    "$isoWeekYear input: negative",
+    "$isoWeekYear input: decimal",
+    "$isoWeekYear input: numeric string",
+    "$isoWeekYear input: typed date",
+    "$isoWeekYear input: decimal128",
+    "$isoWeekYear input: ISO date string",
+    "$week baseline",
+    "$week input: null",
+    "$week input: missing",
+    "$week input: typed date",
+    "$dateAdd startDate: ISO date string",
+    "$dateAdd omit startDate",
+    "$dateAdd omit unit",
+    "$dateAdd omit amount",
+    "$dateAdd unknown option",
+    "$dateSubtract startDate: ISO date string",
+    "$dateSubtract omit startDate",
+    "$dateSubtract omit unit",
+    "$dateSubtract omit amount",
+    "$dateSubtract unknown option",
+    "$dateDiff startDate: ISO date string",
+    "$dateDiff endDate: ISO date string",
+    "$dateDiff omit startDate",
+    "$dateDiff omit endDate",
+    "$dateDiff omit unit",
+    "$dateDiff unknown option",
+    "$dateTrunc date: ISO date string",
+    "$dateTrunc startOfWeek: null",
+    "$dateTrunc startOfWeek: missing",
+    "$dateTrunc omit date",
+    "$dateTrunc omit unit",
+    "$dateTrunc unknown option",
+    "$dateToParts date: ISO date string",
+    "$dateToParts iso8601: null",
+    "$dateToParts iso8601: missing",
+    "$dateToParts omit date",
+    "$dateToParts unknown option"
+  ],
+  "regressions": [],
+  "changedCases": [
+    {
+      "id": "$year input: ISO date string",
+      "operator": "$year",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"2026\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type string to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$month input: ISO date string",
+      "operator": "$month",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type string to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$dayOfMonth input: ISO date string",
+      "operator": "$dayOfMonth",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"15\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type string to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$dayOfWeek baseline",
+      "operator": "$dayOfWeek",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"2\"}}"
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberInt\": \"3\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"3\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$dayOfWeek input: null",
+      "operator": "$dayOfWeek",
+      "before": {
+        "message": "$dayofweek requires a Date input",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$dayOfWeek input: missing",
+      "operator": "$dayOfWeek",
+      "before": {
+        "message": "$dayofweek requires a Date input",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$dayOfYear baseline",
+      "operator": "$dayOfYear",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberInt\": \"2\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"2\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$dayOfYear input: null",
+      "operator": "$dayOfYear",
+      "before": {
+        "message": "$dayofyear requires a Date input",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$dayOfYear input: missing",
+      "operator": "$dayOfYear",
+      "before": {
+        "message": "$dayofyear requires a Date input",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$hour input: ISO date string",
+      "operator": "$hour",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"15\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type string to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$minute input: ISO date string",
+      "operator": "$minute",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"0\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type string to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$second input: ISO date string",
+      "operator": "$second",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"0\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type string to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$millisecond input: null",
+      "operator": "$millisecond",
+      "before": {
+        "message": "$millisecond: expected date, date-string, or timestamp for field '$probe', but got: null",
+        "error": "RuntimeException"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$millisecond input: missing",
+      "operator": "$millisecond",
+      "before": {
+        "message": "$millisecond: expected date, date-string, or timestamp for field '$probe', but got: null",
+        "error": "RuntimeException"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$millisecond input: zero",
+      "operator": "$millisecond",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"0\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type int to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type int to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$millisecond input: negative",
+      "operator": "$millisecond",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"0\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type int to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type int to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$millisecond input: decimal",
+      "operator": "$millisecond",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"0\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type double to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type double to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$millisecond input: numeric string",
+      "operator": "$millisecond",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"0\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type string to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$millisecond input: decimal128",
+      "operator": "$millisecond",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"0\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type decimal to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type decimal to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$millisecond input: ISO date string",
+      "operator": "$millisecond",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"0\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type string to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$isoWeek input: null",
+      "operator": "$isoWeek",
+      "before": {
+        "message": "$isoWeek: expected date, date-string, or timestamp for field '', but got: null",
+        "error": "RuntimeException"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$isoWeek input: missing",
+      "operator": "$isoWeek",
+      "before": {
+        "message": "$isoWeek: expected date, date-string, or timestamp for field '', but got: null",
+        "error": "RuntimeException"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$isoWeek input: zero",
+      "operator": "$isoWeek",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type int to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type int to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$isoWeek input: negative",
+      "operator": "$isoWeek",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type int to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type int to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$isoWeek input: decimal",
+      "operator": "$isoWeek",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type double to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type double to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$isoWeek input: numeric string",
+      "operator": "$isoWeek",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type string to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$isoWeek input: decimal128",
+      "operator": "$isoWeek",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type decimal to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type decimal to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$isoWeek input: ISO date string",
+      "operator": "$isoWeek",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"3\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type string to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$isoDayOfWeek baseline",
+      "operator": "$isoDayOfWeek",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberInt\": \"2\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"2\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$isoDayOfWeek input: null",
+      "operator": "$isoDayOfWeek",
+      "before": {
+        "message": "$isoDayOfWeek: expected date, date-string, or timestamp for field '', but got: null",
+        "error": "RuntimeException"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$isoDayOfWeek input: missing",
+      "operator": "$isoDayOfWeek",
+      "before": {
+        "message": "$isoDayOfWeek: expected date, date-string, or timestamp for field '', but got: null",
+        "error": "RuntimeException"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$isoDayOfWeek input: zero",
+      "operator": "$isoDayOfWeek",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"3\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type int to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type int to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$isoDayOfWeek input: negative",
+      "operator": "$isoDayOfWeek",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"3\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type int to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type int to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$isoDayOfWeek input: decimal",
+      "operator": "$isoDayOfWeek",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"3\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type double to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type double to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$isoDayOfWeek input: numeric string",
+      "operator": "$isoDayOfWeek",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"3\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type string to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$isoDayOfWeek input: decimal128",
+      "operator": "$isoDayOfWeek",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"3\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type decimal to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type decimal to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$isoDayOfWeek input: ISO date string",
+      "operator": "$isoDayOfWeek",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"4\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type string to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$isoWeekYear baseline",
+      "operator": "$isoWeekYear",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"2024\"}}"
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberLong\": \"2024\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberLong\": \"2024\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$isoWeekYear input: null",
+      "operator": "$isoWeekYear",
+      "before": {
+        "message": "$isoWeekYear: expected date, date-string, or timestamp for field '', but got: null",
+        "error": "RuntimeException"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$isoWeekYear input: missing",
+      "operator": "$isoWeekYear",
+      "before": {
+        "message": "$isoWeekYear: expected date, date-string, or timestamp for field '', but got: null",
+        "error": "RuntimeException"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$isoWeekYear input: zero",
+      "operator": "$isoWeekYear",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1970\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type int to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type int to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$isoWeekYear input: negative",
+      "operator": "$isoWeekYear",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1970\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type int to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type int to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$isoWeekYear input: decimal",
+      "operator": "$isoWeekYear",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1970\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type double to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type double to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$isoWeekYear input: numeric string",
+      "operator": "$isoWeekYear",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1970\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type string to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$isoWeekYear input: typed date",
+      "operator": "$isoWeekYear",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"2026\"}}"
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberLong\": \"2026\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberLong\": \"2026\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$isoWeekYear input: decimal128",
+      "operator": "$isoWeekYear",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1970\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type decimal to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type decimal to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$isoWeekYear input: ISO date string",
+      "operator": "$isoWeekYear",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"2026\"}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type string to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$week baseline",
+      "operator": "$week",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberInt\": \"0\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"0\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$week input: null",
+      "operator": "$week",
+      "before": {
+        "message": "$week requires a Date input",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$week input: missing",
+      "operator": "$week",
+      "before": {
+        "message": "$week requires a Date input",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$week input: typed date",
+      "operator": "$week",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberInt\": \"3\"}}"
+      },
+      "after": {
+        "bson": "{\"v\": {\"$numberInt\": \"2\"}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$numberInt\": \"2\"}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$dateAdd startDate: ISO date string",
+      "operator": "$dateAdd",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1768575600000\"}}}"
+      },
+      "after": {
+        "code": 5166403,
+        "error": "MongoExpressionException",
+        "message": "$dateAdd requires startDate to be convertible to a date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateAdd requires startDate to be convertible to a date",
+        "code": 5166403,
+        "error": "Location5166403"
+      }
+    },
+    {
+      "id": "$dateAdd omit startDate",
+      "operator": "$dateAdd",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "code": 5166402,
+        "error": "MongoExpressionException",
+        "message": "$dateAdd requires startDate, unit, and amount to be present"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateAdd requires startDate, unit, and amount to be present",
+        "code": 5166402,
+        "error": "Location5166402"
+      }
+    },
+    {
+      "id": "$dateAdd omit unit",
+      "operator": "$dateAdd",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "code": 5166402,
+        "error": "MongoExpressionException",
+        "message": "$dateAdd requires startDate, unit, and amount to be present"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateAdd requires startDate, unit, and amount to be present",
+        "code": 5166402,
+        "error": "Location5166402"
+      }
+    },
+    {
+      "id": "$dateAdd omit amount",
+      "operator": "$dateAdd",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "code": 5166402,
+        "error": "MongoExpressionException",
+        "message": "$dateAdd requires startDate, unit, and amount to be present"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateAdd requires startDate, unit, and amount to be present",
+        "code": 5166402,
+        "error": "Location5166402"
+      }
+    },
+    {
+      "id": "$dateAdd unknown option",
+      "operator": "$dateAdd",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "code": 5166401,
+        "error": "MongoExpressionException",
+        "message": "Unrecognized argument to $dateAdd: unexpected. Expected arguments are startDate, unit, amount, and optionally timezone."
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: Unrecognized argument to $dateAdd: unexpected. Expected arguments are startDate, unit, amount, and optionally timezone.",
+        "code": 5166401,
+        "error": "Location5166401"
+      }
+    },
+    {
+      "id": "$dateSubtract startDate: ISO date string",
+      "operator": "$dateSubtract",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1768402800000\"}}}"
+      },
+      "after": {
+        "code": 5166403,
+        "error": "MongoExpressionException",
+        "message": "$dateSubtract requires startDate to be convertible to a date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateSubtract requires startDate to be convertible to a date",
+        "code": 5166403,
+        "error": "Location5166403"
+      }
+    },
+    {
+      "id": "$dateSubtract omit startDate",
+      "operator": "$dateSubtract",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "code": 5166402,
+        "error": "MongoExpressionException",
+        "message": "$dateSubtract requires startDate, unit, and amount to be present"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateSubtract requires startDate, unit, and amount to be present",
+        "code": 5166402,
+        "error": "Location5166402"
+      }
+    },
+    {
+      "id": "$dateSubtract omit unit",
+      "operator": "$dateSubtract",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "code": 5166402,
+        "error": "MongoExpressionException",
+        "message": "$dateSubtract requires startDate, unit, and amount to be present"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateSubtract requires startDate, unit, and amount to be present",
+        "code": 5166402,
+        "error": "Location5166402"
+      }
+    },
+    {
+      "id": "$dateSubtract omit amount",
+      "operator": "$dateSubtract",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "code": 5166402,
+        "error": "MongoExpressionException",
+        "message": "$dateSubtract requires startDate, unit, and amount to be present"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: $dateSubtract requires startDate, unit, and amount to be present",
+        "code": 5166402,
+        "error": "Location5166402"
+      }
+    },
+    {
+      "id": "$dateSubtract unknown option",
+      "operator": "$dateSubtract",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "code": 5166401,
+        "error": "MongoExpressionException",
+        "message": "Unrecognized argument to $dateSubtract: unexpected. Expected arguments are startDate, unit, amount, and optionally timezone."
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: Unrecognized argument to $dateSubtract: unexpected. Expected arguments are startDate, unit, amount, and optionally timezone.",
+        "code": 5166401,
+        "error": "Location5166401"
+      }
+    },
+    {
+      "id": "$dateDiff startDate: ISO date string",
+      "operator": "$dateDiff",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"-743\"}}"
+      },
+      "after": {
+        "code": 5166307,
+        "error": "MongoExpressionException",
+        "message": "$dateDiff requires 'startDate' to be a date, but got string"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateDiff requires 'startDate' to be a date, but got string",
+        "code": 5166307,
+        "error": "Location5166307"
+      }
+    },
+    {
+      "id": "$dateDiff endDate: ISO date string",
+      "operator": "$dateDiff",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$numberLong\": \"745\"}}"
+      },
+      "after": {
+        "code": 5166307,
+        "error": "MongoExpressionException",
+        "message": "$dateDiff requires 'endDate' to be a date, but got string"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateDiff requires 'endDate' to be a date, but got string",
+        "code": 5166307,
+        "error": "Location5166307"
+      }
+    },
+    {
+      "id": "$dateDiff omit startDate",
+      "operator": "$dateDiff",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "code": 5166303,
+        "error": "MongoExpressionException",
+        "message": "Missing 'startDate' parameter to $dateDiff"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: Missing 'startDate' parameter to $dateDiff",
+        "code": 5166303,
+        "error": "Location5166303"
+      }
+    },
+    {
+      "id": "$dateDiff omit endDate",
+      "operator": "$dateDiff",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "code": 5166304,
+        "error": "MongoExpressionException",
+        "message": "Missing 'endDate' parameter to $dateDiff"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: Missing 'endDate' parameter to $dateDiff",
+        "code": 5166304,
+        "error": "Location5166304"
+      }
+    },
+    {
+      "id": "$dateDiff omit unit",
+      "operator": "$dateDiff",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "code": 5166305,
+        "error": "MongoExpressionException",
+        "message": "Missing 'unit' parameter to $dateDiff"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: Missing 'unit' parameter to $dateDiff",
+        "code": 5166305,
+        "error": "Location5166305"
+      }
+    },
+    {
+      "id": "$dateDiff unknown option",
+      "operator": "$dateDiff",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "code": 5166302,
+        "error": "MongoExpressionException",
+        "message": "Unrecognized argument to $dateDiff: unexpected"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: Unrecognized argument to $dateDiff: unexpected",
+        "code": 5166302,
+        "error": "Location5166302"
+      }
+    },
+    {
+      "id": "$dateTrunc date: ISO date string",
+      "operator": "$dateTrunc",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1768435200000\"}}}"
+      },
+      "after": {
+        "code": 5166307,
+        "error": "MongoExpressionException",
+        "message": "$dateTrunc requires 'date' to be a date, but got string"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateTrunc requires 'date' to be a date, but got string",
+        "code": 5166307,
+        "error": "Location5166307"
+      }
+    },
+    {
+      "id": "$dateTrunc startOfWeek: null",
+      "operator": "$dateTrunc",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$dateTrunc startOfWeek: missing",
+      "operator": "$dateTrunc",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": {\"$date\": {\"$numberLong\": \"1704153600000\"}}}",
+        "present": true
+      }
+    },
+    {
+      "id": "$dateTrunc omit date",
+      "operator": "$dateTrunc",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "code": 5439009,
+        "error": "MongoExpressionException",
+        "message": "Missing 'date' parameter to $dateTrunc"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: Missing 'date' parameter to $dateTrunc",
+        "code": 5439009,
+        "error": "Location5439009"
+      }
+    },
+    {
+      "id": "$dateTrunc omit unit",
+      "operator": "$dateTrunc",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "code": 5439010,
+        "error": "MongoExpressionException",
+        "message": "Missing 'unit' parameter to $dateTrunc"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: Missing 'unit' parameter to $dateTrunc",
+        "code": 5439010,
+        "error": "Location5439010"
+      }
+    },
+    {
+      "id": "$dateTrunc unknown option",
+      "operator": "$dateTrunc",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "code": 5439008,
+        "error": "MongoExpressionException",
+        "message": "Unrecognized argument to $dateTrunc: unexpected. Expected arguments are date, unit, and optionally, binSize, timezone, startOfWeek"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: Unrecognized argument to $dateTrunc: unexpected. Expected arguments are date, unit, and optionally, binSize, timezone, startOfWeek",
+        "code": 5439008,
+        "error": "Location5439008"
+      }
+    },
+    {
+      "id": "$dateToParts date: ISO date string",
+      "operator": "$dateToParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": {\"year\": {\"$numberInt\": \"2026\"}, \"month\": {\"$numberInt\": \"1\"}, \"day\": {\"$numberInt\": \"15\"}, \"hour\": {\"$numberInt\": \"15\"}, \"minute\": {\"$numberInt\": \"0\"}, \"second\": {\"$numberInt\": \"0\"}, \"millisecond\": {\"$numberInt\": \"0\"}}}"
+      },
+      "after": {
+        "code": 16006,
+        "error": "MongoExpressionException",
+        "message": "can't convert from BSON type string to Date"
+      },
+      "mongo": {
+        "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to Date",
+        "code": 16006,
+        "error": "Location16006"
+      }
+    },
+    {
+      "id": "$dateToParts iso8601: null",
+      "operator": "$dateToParts",
+      "before": {
+        "message": "iso8601 must be boolean",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$dateToParts iso8601: missing",
+      "operator": "$dateToParts",
+      "before": {
+        "message": "iso8601 must be boolean",
+        "error": "IllegalArgumentException"
+      },
+      "after": {
+        "bson": "{\"v\": null}",
+        "present": true
+      },
+      "mongo": {
+        "bson": "{\"v\": null}",
+        "present": true
+      }
+    },
+    {
+      "id": "$dateToParts omit date",
+      "operator": "$dateToParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "code": 40522,
+        "error": "MongoExpressionException",
+        "message": "Missing 'date' parameter to $dateToParts"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: Missing 'date' parameter to $dateToParts",
+        "code": 40522,
+        "error": "Location40522"
+      }
+    },
+    {
+      "id": "$dateToParts unknown option",
+      "operator": "$dateToParts",
+      "before": {
+        "present": true,
+        "bson": "{\"v\": null}"
+      },
+      "after": {
+        "code": 40520,
+        "error": "MongoExpressionException",
+        "message": "Unrecognized argument to $dateToParts: unexpected"
+      },
+      "mongo": {
+        "message": "Invalid $project :: caused by :: Unrecognized argument to $dateToParts: unexpected",
+        "code": 40520,
+        "error": "Location40520"
+      }
+    }
+  ]
+}

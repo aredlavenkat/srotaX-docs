@@ -11,14 +11,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [{\"k\": \"a\", \"v\": {\"$numberInt\": \"1\"}}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"k\": \"a\", \"v\": {\"$numberInt\": \"1\"}}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"k\": \"a\", \"v\": {\"$numberInt\": \"1\"}}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$objectToArray input: null",
@@ -32,14 +33,15 @@
       "probe": null
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$objectToArray requires a document input."
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$objectToArray input: missing",
@@ -51,14 +53,15 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$objectToArray requires a document input."
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$objectToArray input: zero",
@@ -72,15 +75,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$objectToArray requires a document input."
+      "message": "$objectToArray requires a document input.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $objectToArray requires a document input, found: int",
       "code": 40390,
       "error": "Location40390"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$objectToArray input: negative",
@@ -94,15 +99,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$objectToArray requires a document input."
+      "message": "$objectToArray requires a document input.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $objectToArray requires a document input, found: int",
       "code": 40390,
       "error": "Location40390"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$objectToArray input: decimal",
@@ -116,15 +123,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$objectToArray requires a document input."
+      "message": "$objectToArray requires a document input.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $objectToArray requires a document input, found: double",
       "code": 40390,
       "error": "Location40390"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$objectToArray input: numeric string",
@@ -138,15 +147,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$objectToArray requires a document input."
+      "message": "$objectToArray requires a document input.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $objectToArray requires a document input, found: string",
       "code": 40390,
       "error": "Location40390"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$objectToArray input: text",
@@ -160,15 +171,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$objectToArray requires a document input."
+      "message": "$objectToArray requires a document input.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $objectToArray requires a document input, found: string",
       "code": 40390,
       "error": "Location40390"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$objectToArray input: empty string",
@@ -182,15 +195,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$objectToArray requires a document input."
+      "message": "$objectToArray requires a document input.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $objectToArray requires a document input, found: string",
       "code": 40390,
       "error": "Location40390"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$objectToArray input: boolean",
@@ -204,15 +219,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$objectToArray requires a document input."
+      "message": "$objectToArray requires a document input.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $objectToArray requires a document input, found: bool",
       "code": 40390,
       "error": "Location40390"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$objectToArray input: false",
@@ -226,15 +243,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$objectToArray requires a document input."
+      "message": "$objectToArray requires a document input.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $objectToArray requires a document input, found: bool",
       "code": 40390,
       "error": "Location40390"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$objectToArray input: typed date",
@@ -250,15 +269,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$objectToArray requires a document input."
+      "message": "$objectToArray requires a document input.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $objectToArray requires a document input, found: date",
       "code": 40390,
       "error": "Location40390"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$objectToArray input: decimal128",
@@ -274,15 +295,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$objectToArray requires a document input."
+      "message": "$objectToArray requires a document input.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $objectToArray requires a document input, found: decimal",
       "code": 40390,
       "error": "Location40390"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$objectToArray input: empty array",
@@ -296,15 +319,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$objectToArray requires a document input."
+      "message": "$objectToArray requires a document input.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $objectToArray requires a document input, found: array",
       "code": 40390,
       "error": "Location40390"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$objectToArray input: numeric array",
@@ -322,15 +347,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$objectToArray requires a document input."
+      "message": "$objectToArray requires a document input.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $objectToArray requires a document input, found: array",
       "code": 40390,
       "error": "Location40390"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$objectToArray input: mixed array",
@@ -349,15 +376,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$objectToArray requires a document input."
+      "message": "$objectToArray requires a document input.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $objectToArray requires a document input, found: array",
       "code": 40390,
       "error": "Location40390"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$objectToArray input: nested array",
@@ -379,15 +408,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$objectToArray requires a document input."
+      "message": "$objectToArray requires a document input.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $objectToArray requires a document input, found: array",
       "code": 40390,
       "error": "Location40390"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$objectToArray input: empty object",
@@ -401,14 +432,15 @@
       "probe": {}
     },
     "srotax": {
-      "bson": "{\"v\": []}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": []}"
     },
     "mongo": {
       "bson": "{\"v\": []}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$objectToArray input: object",
@@ -424,14 +456,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": [{\"k\": \"x\", \"v\": {\"$numberInt\": \"1\"}}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"k\": \"x\", \"v\": {\"$numberInt\": \"1\"}}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"k\": \"x\", \"v\": {\"$numberInt\": \"1\"}}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$objectToArray input: ISO date string",
@@ -445,15 +478,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$objectToArray requires a document input."
+      "message": "$objectToArray requires a document input.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $objectToArray requires a document input, found: string",
       "code": 40390,
       "error": "Location40390"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$objectToArray empty arguments",
@@ -465,15 +500,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$objectToArray requires a document input."
+      "message": "$objectToArray requires a document input.",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $objectToArray takes exactly 1 arguments. 0 were passed in.",
       "code": 16020,
       "error": "Location16020"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$objectToArray unknown option",
@@ -487,13 +524,14 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": [{\"k\": \"unexpected\", \"v\": {\"$numberInt\": \"1\"}}]}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": [{\"k\": \"unexpected\", \"v\": {\"$numberInt\": \"1\"}}]}"
     },
     "mongo": {
       "bson": "{\"v\": [{\"k\": \"unexpected\", \"v\": {\"$numberInt\": \"1\"}}]}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   }
 ]

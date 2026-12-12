@@ -9,14 +9,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": \"ca\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"ca\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"ca\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toLower input: null",
@@ -30,14 +31,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": \"\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toLower input: missing",
@@ -49,14 +51,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": \"\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toLower input: zero",
@@ -70,14 +73,15 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$toLower requires a string."
+      "present": true,
+      "bson": "{\"v\": \"0\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"0\"}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toLower input: negative",
@@ -91,14 +95,15 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$toLower requires a string."
+      "present": true,
+      "bson": "{\"v\": \"-2\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"-2\"}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toLower input: decimal",
@@ -112,14 +117,15 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$toLower requires a string."
+      "present": true,
+      "bson": "{\"v\": \"2.5\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2.5\"}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toLower input: numeric string",
@@ -133,14 +139,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": \"12\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"12\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"12\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toLower input: text",
@@ -154,14 +161,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": \"hello\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"hello\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"hello\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toLower input: empty string",
@@ -175,14 +183,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": \"\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toLower input: boolean",
@@ -196,15 +205,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$toLower requires a string."
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type bool to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toLower input: false",
@@ -218,15 +229,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$toLower requires a string."
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type bool to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toLower input: typed date",
@@ -242,14 +255,15 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$toLower requires a string."
+      "present": true,
+      "bson": "{\"v\": \"2026-01-15t15:00:00.000z\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2026-01-15t15:00:00.000z\"}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toLower input: decimal128",
@@ -265,14 +279,15 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$toLower requires a string."
+      "present": true,
+      "bson": "{\"v\": \"1.25\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"1.25\"}",
       "present": true
     },
-    "status": "DIFFERENCE"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toLower input: empty array",
@@ -286,15 +301,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$toLower requires a string."
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toLower input: numeric array",
@@ -312,15 +329,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$toLower requires a string."
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toLower input: mixed array",
@@ -339,15 +358,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$toLower requires a string."
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toLower input: nested array",
@@ -369,15 +390,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$toLower requires a string."
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toLower input: empty object",
@@ -391,15 +414,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$toLower requires a string."
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type object to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toLower input: object",
@@ -415,15 +440,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$toLower requires a string."
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type object to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toLower input: ISO date string",
@@ -437,14 +464,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": \"2026-01-15t15:00:00z\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2026-01-15t15:00:00z\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2026-01-15t15:00:00z\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$toLower empty arguments",
@@ -456,15 +484,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$toLower requires one argument"
+      "message": "$toLower requires one argument",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $toLower takes exactly 1 arguments. 0 were passed in.",
       "code": 16020,
       "error": "Location16020"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$toLower unknown option",
@@ -478,14 +508,16 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$toLower requires a string."
+      "message": "Cannot coerce value to string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Failed to optimize pipeline :: caused by :: can't convert from BSON type object to String",
       "code": 16007,
       "error": "Location16007"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   }
 ]

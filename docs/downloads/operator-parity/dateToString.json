@@ -15,14 +15,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": \"2024-01-02\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2024-01-02\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2024-01-02\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString date: null",
@@ -40,14 +41,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString date: missing",
@@ -63,14 +65,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString date: zero",
@@ -88,15 +91,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate"
+      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type int to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString date: negative",
@@ -114,15 +119,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate"
+      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type int to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString date: decimal",
@@ -140,15 +147,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate"
+      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type double to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString date: numeric string",
@@ -166,15 +175,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate"
+      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString date: text",
@@ -192,15 +203,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate"
+      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString date: empty string",
@@ -218,15 +231,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate"
+      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString date: boolean",
@@ -244,15 +259,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate"
+      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type bool to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString date: false",
@@ -270,15 +287,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate"
+      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type bool to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString date: typed date",
@@ -298,14 +317,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": \"2026-01-15\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2026-01-15\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2026-01-15\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString date: decimal128",
@@ -325,15 +345,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate"
+      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type decimal to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString date: empty array",
@@ -351,15 +373,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate"
+      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString date: numeric array",
@@ -381,15 +405,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate"
+      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString date: mixed array",
@@ -412,15 +438,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate"
+      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString date: nested array",
@@ -446,15 +474,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate"
+      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type array to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString date: empty object",
@@ -472,15 +502,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate"
+      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type object to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString date: object",
@@ -500,15 +532,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate"
+      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type object to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString date: ISO date string",
@@ -526,15 +560,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate"
+      "message": "$dateToString date must be a date, timestamp, or ObjectId; convert strings using $toDate",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: can't convert from BSON type string to Date",
       "code": 16006,
       "error": "Location16006"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString format: null",
@@ -554,14 +590,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString format: missing",
@@ -579,14 +616,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString format: zero",
@@ -606,15 +644,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString format must be a string"
+      "message": "$dateToString format must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateToString requires that 'format' be a string, found: int with value 0",
       "code": 18533,
       "error": "Location18533"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString format: negative",
@@ -634,15 +674,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString format must be a string"
+      "message": "$dateToString format must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateToString requires that 'format' be a string, found: int with value -2",
       "code": 18533,
       "error": "Location18533"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString format: decimal",
@@ -662,15 +704,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString format must be a string"
+      "message": "$dateToString format must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateToString requires that 'format' be a string, found: double with value 2.5",
       "code": 18533,
       "error": "Location18533"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString format: numeric string",
@@ -690,14 +734,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": \"12\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"12\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"12\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString format: text",
@@ -717,14 +762,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": \"hello\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"hello\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"hello\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString format: empty string",
@@ -744,14 +790,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": \"\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString format: boolean",
@@ -771,15 +818,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString format must be a string"
+      "message": "$dateToString format must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateToString requires that 'format' be a string, found: bool with value true",
       "code": 18533,
       "error": "Location18533"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString format: false",
@@ -799,15 +848,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString format must be a string"
+      "message": "$dateToString format must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateToString requires that 'format' be a string, found: bool with value false",
       "code": 18533,
       "error": "Location18533"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString format: typed date",
@@ -829,15 +880,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString format must be a string"
+      "message": "$dateToString format must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateToString requires that 'format' be a string, found: date with value 2026-01-15T15:00:00.000Z",
       "code": 18533,
       "error": "Location18533"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString format: decimal128",
@@ -859,15 +912,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString format must be a string"
+      "message": "$dateToString format must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateToString requires that 'format' be a string, found: decimal with value 1.25",
       "code": 18533,
       "error": "Location18533"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString format: empty array",
@@ -887,15 +942,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString format must be a string"
+      "message": "$dateToString format must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateToString requires that 'format' be a string, found: array with value []",
       "code": 18533,
       "error": "Location18533"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString format: numeric array",
@@ -919,15 +976,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString format must be a string"
+      "message": "$dateToString format must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateToString requires that 'format' be a string, found: array with value [1, 2, 3]",
       "code": 18533,
       "error": "Location18533"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString format: mixed array",
@@ -952,15 +1011,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString format must be a string"
+      "message": "$dateToString format must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateToString requires that 'format' be a string, found: array with value [1, null, \"x\", 3]",
       "code": 18533,
       "error": "Location18533"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString format: nested array",
@@ -988,15 +1049,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString format must be a string"
+      "message": "$dateToString format must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateToString requires that 'format' be a string, found: array with value [[1, 2], [3]]",
       "code": 18533,
       "error": "Location18533"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString format: empty object",
@@ -1016,15 +1079,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString format must be a string"
+      "message": "$dateToString format must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateToString requires that 'format' be a string, found: object with value {}",
       "code": 18533,
       "error": "Location18533"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString format: object",
@@ -1046,15 +1111,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString format must be a string"
+      "message": "$dateToString format must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $dateToString requires that 'format' be a string, found: object with value {x: 1}",
       "code": 18533,
       "error": "Location18533"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString format: ISO date string",
@@ -1074,14 +1141,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": \"2026-01-15T15:00:00Z\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2026-01-15T15:00:00Z\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2026-01-15T15:00:00Z\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString timezone: null",
@@ -1101,14 +1169,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString timezone: missing",
@@ -1126,14 +1195,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString timezone: zero",
@@ -1153,15 +1223,17 @@
       "probe": 0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString timezone must be a string"
+      "message": "$dateToString timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found int",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString timezone: negative",
@@ -1181,15 +1253,17 @@
       "probe": -2
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString timezone must be a string"
+      "message": "$dateToString timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found int",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString timezone: decimal",
@@ -1209,15 +1283,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString timezone must be a string"
+      "message": "$dateToString timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found double",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString timezone: numeric string",
@@ -1237,15 +1313,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "DateTimeException",
-      "message": "Invalid ID for region-based ZoneId, invalid format: 12"
+      "message": "Invalid ID for region-based ZoneId, invalid format: 12",
+      "error": "DateTimeException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: unrecognized time zone identifier: \"12\"",
       "code": 40485,
       "error": "Location40485"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString timezone: text",
@@ -1265,15 +1343,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "ZoneRulesException",
-      "message": "Unknown time-zone ID: hello"
+      "message": "Unknown time-zone ID: hello",
+      "error": "ZoneRulesException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: unrecognized time zone identifier: \"hello\"",
       "code": 40485,
       "error": "Location40485"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString timezone: empty string",
@@ -1293,15 +1373,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "DateTimeException",
-      "message": "Invalid ID for ZoneOffset, invalid format: "
+      "message": "Invalid ID for ZoneOffset, invalid format: ",
+      "error": "DateTimeException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: unrecognized time zone identifier: \"\"",
       "code": 40485,
       "error": "Location40485"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString timezone: boolean",
@@ -1321,15 +1403,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString timezone must be a string"
+      "message": "$dateToString timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found bool",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString timezone: false",
@@ -1349,15 +1433,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString timezone must be a string"
+      "message": "$dateToString timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found bool",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString timezone: typed date",
@@ -1379,15 +1465,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString timezone must be a string"
+      "message": "$dateToString timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found date",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString timezone: decimal128",
@@ -1409,15 +1497,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString timezone must be a string"
+      "message": "$dateToString timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found decimal",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString timezone: empty array",
@@ -1437,15 +1527,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString timezone must be a string"
+      "message": "$dateToString timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found array",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString timezone: numeric array",
@@ -1469,15 +1561,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString timezone must be a string"
+      "message": "$dateToString timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found array",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString timezone: mixed array",
@@ -1502,15 +1596,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString timezone must be a string"
+      "message": "$dateToString timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found array",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString timezone: nested array",
@@ -1538,15 +1634,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString timezone must be a string"
+      "message": "$dateToString timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found array",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString timezone: empty object",
@@ -1566,15 +1664,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString timezone must be a string"
+      "message": "$dateToString timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found object",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString timezone: object",
@@ -1596,15 +1696,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString timezone must be a string"
+      "message": "$dateToString timezone must be a string",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: timezone must evaluate to a string, found object",
       "code": 40517,
       "error": "Location40517"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString timezone: ISO date string",
@@ -1624,15 +1726,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "DateTimeException",
-      "message": "Invalid ID for region-based ZoneId, invalid format: 2026-01-15T15:00:00Z"
+      "message": "Invalid ID for region-based ZoneId, invalid format: 2026-01-15T15:00:00Z",
+      "error": "DateTimeException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: unrecognized time zone identifier: \"2026-01-15T15:00:00Z\"",
       "code": 40485,
       "error": "Location40485"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString onNull: null",
@@ -1653,14 +1757,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": \"2024-01-02\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2024-01-02\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2024-01-02\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString onNull: missing",
@@ -1679,14 +1784,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": \"2024-01-02\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2024-01-02\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2024-01-02\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString onNull: zero",
@@ -1707,14 +1813,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": \"2024-01-02\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2024-01-02\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2024-01-02\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString onNull: negative",
@@ -1735,14 +1842,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": \"2024-01-02\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2024-01-02\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2024-01-02\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString onNull: decimal",
@@ -1763,14 +1871,15 @@
       "probe": 2.5
     },
     "srotax": {
-      "bson": "{\"v\": \"2024-01-02\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2024-01-02\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2024-01-02\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString onNull: numeric string",
@@ -1791,14 +1900,15 @@
       "probe": "12"
     },
     "srotax": {
-      "bson": "{\"v\": \"2024-01-02\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2024-01-02\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2024-01-02\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString onNull: text",
@@ -1819,14 +1929,15 @@
       "probe": "hello"
     },
     "srotax": {
-      "bson": "{\"v\": \"2024-01-02\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2024-01-02\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2024-01-02\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString onNull: empty string",
@@ -1847,14 +1958,15 @@
       "probe": ""
     },
     "srotax": {
-      "bson": "{\"v\": \"2024-01-02\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2024-01-02\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2024-01-02\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString onNull: boolean",
@@ -1875,14 +1987,15 @@
       "probe": true
     },
     "srotax": {
-      "bson": "{\"v\": \"2024-01-02\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2024-01-02\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2024-01-02\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString onNull: false",
@@ -1903,14 +2016,15 @@
       "probe": false
     },
     "srotax": {
-      "bson": "{\"v\": \"2024-01-02\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2024-01-02\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2024-01-02\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString onNull: typed date",
@@ -1933,14 +2047,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": \"2024-01-02\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2024-01-02\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2024-01-02\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString onNull: decimal128",
@@ -1963,14 +2078,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": \"2024-01-02\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2024-01-02\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2024-01-02\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString onNull: empty array",
@@ -1991,14 +2107,15 @@
       "probe": []
     },
     "srotax": {
-      "bson": "{\"v\": \"2024-01-02\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2024-01-02\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2024-01-02\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString onNull: numeric array",
@@ -2023,14 +2140,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": \"2024-01-02\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2024-01-02\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2024-01-02\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString onNull: mixed array",
@@ -2056,14 +2174,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": \"2024-01-02\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2024-01-02\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2024-01-02\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString onNull: nested array",
@@ -2092,14 +2211,15 @@
       ]
     },
     "srotax": {
-      "bson": "{\"v\": \"2024-01-02\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2024-01-02\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2024-01-02\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString onNull: empty object",
@@ -2120,14 +2240,15 @@
       "probe": {}
     },
     "srotax": {
-      "bson": "{\"v\": \"2024-01-02\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2024-01-02\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2024-01-02\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString onNull: object",
@@ -2150,14 +2271,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": \"2024-01-02\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2024-01-02\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2024-01-02\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString onNull: ISO date string",
@@ -2178,14 +2300,15 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "bson": "{\"v\": \"2024-01-02\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2024-01-02\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2024-01-02\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString omit date",
@@ -2200,15 +2323,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString requires date"
+      "message": "$dateToString requires date",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Missing 'date' parameter to $dateToString",
       "code": 18628,
       "error": "Location18628"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString omit format",
@@ -2225,14 +2350,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": \"2024-01-02T03:04:05.006Z\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2024-01-02T03:04:05.006Z\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2024-01-02T03:04:05.006Z\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString omit timezone",
@@ -2249,14 +2375,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": \"2024-01-02\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2024-01-02\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2024-01-02\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString omit onNull",
@@ -2274,14 +2401,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": \"2024-01-02\"}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": \"2024-01-02\"}"
     },
     "mongo": {
       "bson": "{\"v\": \"2024-01-02\"}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$dateToString empty arguments",
@@ -2293,15 +2421,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString requires date"
+      "message": "$dateToString requires date",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: $dateToString only supports an object as its argument",
       "code": 18629,
       "error": "Location18629"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$dateToString unknown option",
@@ -2315,14 +2445,16 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$dateToString requires date"
+      "message": "$dateToString requires date",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Unrecognized argument to $dateToString: unexpected",
       "code": 18534,
       "error": "Location18534"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   }
 ]

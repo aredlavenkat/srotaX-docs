@@ -30,6 +30,8 @@ Optional parameters may be omitted.
 | `find` | Yes | Substring to replace. |
 | `replacement` | Yes | Replacement text. |
 
+Required options `input`, `find`, and `replacement` must be present, even when an operand evaluates to null. Omitted options fail with codes 51749, 51748, and 51747 respectively; unknown options fail with 51750. Validation precedes operand evaluation. A present null/missing field value still returns null for the tested inputs.
+
 ## Behavior
 
 The following observations use the example expression below. Each row substitutes one argument while retaining the other example arguments. A missing field differs from an explicit null; the result shown is what Core actually returned.
@@ -53,8 +55,8 @@ For the `input` argument:
 
 | Invocation | Result |
 | --- | --- |
-| {"$replaceOne":[]} | Error — class java.util.ArrayList cannot be cast to class java.util.Map (java.util.ArrayList and java.util.Map are in module java.base of loader 'bootstrap') |
-| {"$replaceOne":{"unexpected":1}} | null |
+| {"$replaceOne":[]} | Error — $replaceOne requires an object argument |
+| {"$replaceOne":{"unexpected":1}} | Error 51750 — $replaceOne found an unknown argument: unexpected |
 
 ## Examples
 
@@ -107,7 +109,7 @@ Each table changes **only the indicated argument** from the example above. Other
 | empty object | {} | Error — class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstr |
 | object | {"x":1} | Error — class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstr |
 | ISO date string | "2026-01-15T15:00:00Z" | "2026-01-15T15:00:00Z" |
-| omitted named argument | Argument removed | null |
+| omitted named argument | Argument removed | Error 51749 — $replaceOne requires 'input' to be specified |
 
 **Argument: `find`**
 
@@ -132,7 +134,7 @@ Each table changes **only the indicated argument** from the example above. Other
 | empty object | {} | Error — class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstr |
 | object | {"x":1} | Error — class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstr |
 | ISO date string | "2026-01-15T15:00:00Z" | "aba" |
-| omitted named argument | Argument removed | null |
+| omitted named argument | Argument removed | Error 51748 — $replaceOne requires 'find' to be specified |
 
 **Argument: `replacement`**
 
@@ -157,35 +159,31 @@ Each table changes **only the indicated argument** from the example above. Other
 | empty object | {} | Error — class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstr |
 | object | {"x":1} | Error — class org.bson.Document cannot be cast to class java.lang.String (org.bson.Document is in unnamed module of loader 'app'; java.lang.String is in module java.base of loader 'bootstr |
 | ISO date string | "2026-01-15T15:00:00Z" | "2026-01-15T15:00:00Zba" |
-| omitted named argument | Argument removed | null |
+| omitted named argument | Argument removed | Error 51747 — $replaceOne requires 'replacement' to be specified |
 
 
 </details>
 
 ## Verification
 
+Engine evidence: **2026-12-12**, Core **0.1.7-SNAPSHOT**. This is tested source behavior, not confirmation of deployment.
+
 This page records **63 executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.
 
-[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/replaceOne.json). Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
+[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/replaceOne.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
 
 <!-- BEGIN MONGO PARITY -->
 ## MongoDB differences
 
-Compared with **MongoDB 9.0.4**: **19 exact BSON matches**, **40 both rejected**, **4 value/type/acceptance differences**, **0 object-field-order differences**.
+Compared with recorded **MongoDB 9.0.4** results from **2026-10-25**: **19 exact BSON matches**, **44 both rejected**, **0 value/type/acceptance differences**, **0 object-field-order differences**.
 
 “Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.
 
-<details markdown="1">
-<summary>Show observed differences</summary>
+**0 actionable differences; 0 intentionally ignored differences.** Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.
 
-| Tested case | SrotaX | MongoDB |
-| --- | --- | --- |
-| input / omitted named argument | null | Error — Invalid $project :: caused by :: $replaceOne requires 'input' to be specified |
-| find / omitted named argument | null | Error — Invalid $project :: caused by :: $replaceOne requires 'find' to be specified |
-| replacement / omitted named argument | null | Error — Invalid $project :: caused by :: $replaceOne requires 'replacement' to be specified |
-| all / unknown option | null | Error — Invalid $project :: caused by :: $replaceOne found an unknown argument: unexpected |
+4 rejected cases also match the recorded MongoDB error code and message after removing its execution-context prefix.
 
-</details>
+No actionable differences were observed in the compared cases.
 
 [Download full comparison evidence](../../downloads/operator-parity/replaceOne.json).
 

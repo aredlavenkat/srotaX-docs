@@ -36,16 +36,16 @@ For the `vars` argument:
 
 | Input case | Supplied value | Result |
 | --- | --- | --- |
-| null | null | null |
-| missing | Field absent | null |
-| decimal | 2.5 | null |
-| numeric string | "12" | null |
-| text | "hello" | null |
-| boolean | true | null |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | null |
-| empty array | [] | null |
-| numeric array | [1,2,3] | null |
-| object | {"x":1} | null |
+| null | null | Error 17276 — Use of undefined variable: a |
+| missing | Field absent | Error 17276 — Use of undefined variable: a |
+| decimal | 2.5 | Error 17276 — Use of undefined variable: a |
+| numeric string | "12" | Error 17276 — Use of undefined variable: a |
+| text | "hello" | Error 17276 — Use of undefined variable: a |
+| boolean | true | Error 17276 — Use of undefined variable: a |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error 17276 — Use of undefined variable: a |
+| empty array | [] | Error 17276 — Use of undefined variable: a |
+| numeric array | [1,2,3] | Error 17276 — Use of undefined variable: a |
+| object | {"x":1} | Error 17276 — Use of undefined variable: a |
 
 ### Argument handling
 
@@ -87,33 +87,33 @@ Each table changes **only the indicated argument** from the example above. Other
 
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
-| null | null | null |
-| missing | Field absent | null |
-| zero | 0 | null |
-| negative | -2 | null |
-| decimal | 2.5 | null |
-| numeric string | "12" | null |
-| text | "hello" | null |
-| empty string | "" | null |
-| boolean | true | null |
-| false | false | null |
-| typed date | {"$date":"2026-01-15T15:00:00Z"} | null |
-| decimal128 | {"$numberDecimal":"1.25"} | null |
-| empty array | [] | null |
-| numeric array | [1,2,3] | null |
-| mixed array | [1,null,"x",3] | null |
-| nested array | [[1,2],[3]] | null |
-| empty object | {} | null |
-| object | {"x":1} | null |
-| ISO date string | "2026-01-15T15:00:00Z" | null |
-| omitted named argument | Argument removed | null |
+| null | null | Error 17276 — Use of undefined variable: a |
+| missing | Field absent | Error 17276 — Use of undefined variable: a |
+| zero | 0 | Error 17276 — Use of undefined variable: a |
+| negative | -2 | Error 17276 — Use of undefined variable: a |
+| decimal | 2.5 | Error 17276 — Use of undefined variable: a |
+| numeric string | "12" | Error 17276 — Use of undefined variable: a |
+| text | "hello" | Error 17276 — Use of undefined variable: a |
+| empty string | "" | Error 17276 — Use of undefined variable: a |
+| boolean | true | Error 17276 — Use of undefined variable: a |
+| false | false | Error 17276 — Use of undefined variable: a |
+| typed date | {"$date":"2026-01-15T15:00:00Z"} | Error 17276 — Use of undefined variable: a |
+| decimal128 | {"$numberDecimal":"1.25"} | Error 17276 — Use of undefined variable: a |
+| empty array | [] | Error 17276 — Use of undefined variable: a |
+| numeric array | [1,2,3] | Error 17276 — Use of undefined variable: a |
+| mixed array | [1,null,"x",3] | Error 17276 — Use of undefined variable: a |
+| nested array | [[1,2],[3]] | Error 17276 — Use of undefined variable: a |
+| empty object | {} | Error 17276 — Use of undefined variable: a |
+| object | {"x":1} | Error 17276 — Use of undefined variable: a |
+| ISO date string | "2026-01-15T15:00:00Z" | Error 17276 — Use of undefined variable: a |
+| omitted named argument | Argument removed | Error 17276 — Use of undefined variable: a |
 
 **Argument: `in`**
 
 | Input case | Supplied value | SrotaX result |
 | --- | --- | --- |
 | null | null | null |
-| missing | Field absent | null |
+| missing | Field absent | Missing (field omitted) |
 | zero | 0 | 0 (int32) |
 | negative | -2 | -2 (int32) |
 | decimal | 2.5 | 2.5 (double) |
@@ -163,52 +163,28 @@ Input:
 {}
 ```
 
-**SrotaX:** 7.0 (double).
+**SrotaX:** 7 (int32).
 
 </details>
 
 ## Verification
 
+Engine evidence: **2026-12-12**, Core **0.1.7-SNAPSHOT**. This is tested source behavior, not confirmation of deployment.
+
 This page records **44 executed cases**. It covers individual argument substitutions, not every cross-product of arguments, locale, daylight-saving transitions, numeric overflow, collation or resource limits. No untested behavior is guaranteed.
 
-[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/let.json). Errors are observed messages, not stable public error codes. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
+[Download exact expressions, inputs and SrotaX results](../../downloads/operator-behavior/let.json). Typed operator failures preserve their code and message through the pipeline. Matching rejection alone does not establish error parity. The reference generator reads the checked-in execution report; do not edit generated observations by hand.
 
 <!-- BEGIN MONGO PARITY -->
 ## MongoDB differences
 
-Compared with **MongoDB 9.0.4**: **19 exact BSON matches**, **3 both rejected**, **22 value/type/acceptance differences**, **0 object-field-order differences**.
+Compared with recorded **MongoDB 9.0.4** results from **2026-10-25**: **21 exact BSON matches**, **23 both rejected**, **0 value/type/acceptance differences**, **0 object-field-order differences**.
 
 “Exact” includes numeric BSON types and object key order. A value of `3` as int32 differs from `3.0` as double. Object-field-order differences are reported separately; object key ordering is not enforced by the engine regression baseline. Both rejected does not mean the error codes or messages match. This is finite-case evidence, not full compatibility certification.
 
-<details markdown="1">
-<summary>Show observed differences</summary>
+**0 actionable differences; 0 intentionally ignored differences.** Field order, set-result ordering, decimal scale alone and finite double differences of at most four ULPs are excluded from actionable counts. Numeric type and missing/null differences remain actionable.
 
-| Tested case | SrotaX | MongoDB |
-| --- | --- | --- |
-| vars / null | null | Error — Invalid $project :: caused by :: invalid parameter: expected an object (vars) |
-| vars / missing | null | Error — Invalid $project :: caused by :: invalid parameter: expected an object (vars) |
-| vars / zero | null | Error — Invalid $project :: caused by :: invalid parameter: expected an object (vars) |
-| vars / negative | null | Error — Invalid $project :: caused by :: invalid parameter: expected an object (vars) |
-| vars / decimal | null | Error — Invalid $project :: caused by :: invalid parameter: expected an object (vars) |
-| vars / numeric string | null | Error — Invalid $project :: caused by :: invalid parameter: expected an object (vars) |
-| vars / text | null | Error — Invalid $project :: caused by :: invalid parameter: expected an object (vars) |
-| vars / empty string | null | Error — Invalid $project :: caused by :: invalid parameter: expected an object (vars) |
-| vars / boolean | null | Error — Invalid $project :: caused by :: invalid parameter: expected an object (vars) |
-| vars / false | null | Error — Invalid $project :: caused by :: invalid parameter: expected an object (vars) |
-| vars / typed date | null | Error — Invalid $project :: caused by :: invalid parameter: expected an object (vars) |
-| vars / decimal128 | null | Error — Invalid $project :: caused by :: invalid parameter: expected an object (vars) |
-| vars / empty array | null | Error — Invalid $project :: caused by :: invalid parameter: expected an object (vars) |
-| vars / numeric array | null | Error — Invalid $project :: caused by :: invalid parameter: expected an object (vars) |
-| vars / mixed array | null | Error — Invalid $project :: caused by :: invalid parameter: expected an object (vars) |
-| vars / nested array | null | Error — Invalid $project :: caused by :: invalid parameter: expected an object (vars) |
-| vars / empty object | null | Error — Invalid $project :: caused by :: invalid parameter: expected an object (vars) |
-| vars / object | null | Error — Invalid $project :: caused by :: invalid parameter: expected an object (vars) |
-| vars / ISO date string | null | Error — Invalid $project :: caused by :: invalid parameter: expected an object (vars) |
-| in / missing | null | Missing (field omitted) |
-| vars / omitted named argument | null | Error — Invalid $project :: caused by :: Missing 'vars' parameter to $let |
-| all / boundary example | 7.0 (double) | 7 (int32) |
-
-</details>
+No actionable differences were observed in the compared cases.
 
 [Download full comparison evidence](../../downloads/operator-parity/let.json).
 

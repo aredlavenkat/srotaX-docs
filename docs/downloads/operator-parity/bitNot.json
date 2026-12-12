@@ -9,14 +9,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"-6\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"-6\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"-6\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$bitNot value: null",
@@ -30,14 +31,15 @@
       "probe": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$bitNot value: missing",
@@ -49,14 +51,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$bitNot value: zero",
@@ -70,14 +73,15 @@
       "probe": 0
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"-1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"-1\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$bitNot value: negative",
@@ -91,14 +95,15 @@
       "probe": -2
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"1\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"1\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "$bitNot value: decimal",
@@ -112,15 +117,17 @@
       "probe": 2.5
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly"
+      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitNot only supports int and long, not: double.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$bitNot value: numeric string",
@@ -134,15 +141,17 @@
       "probe": "12"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly"
+      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitNot only supports numeric types, not string",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$bitNot value: text",
@@ -156,15 +165,17 @@
       "probe": "hello"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly"
+      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitNot only supports numeric types, not string",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$bitNot value: empty string",
@@ -178,15 +189,17 @@
       "probe": ""
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly"
+      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitNot only supports numeric types, not string",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$bitNot value: boolean",
@@ -200,15 +213,17 @@
       "probe": true
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly"
+      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitNot only supports numeric types, not bool",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$bitNot value: false",
@@ -222,15 +237,17 @@
       "probe": false
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly"
+      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitNot only supports numeric types, not bool",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$bitNot value: typed date",
@@ -246,15 +263,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly"
+      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitNot only supports numeric types, not date",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$bitNot value: decimal128",
@@ -270,15 +289,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly"
+      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitNot only supports int and long, not: decimal.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$bitNot value: empty array",
@@ -292,15 +313,17 @@
       "probe": []
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly"
+      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitNot only supports numeric types, not array",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$bitNot value: numeric array",
@@ -318,15 +341,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly"
+      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitNot only supports numeric types, not array",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$bitNot value: mixed array",
@@ -345,15 +370,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly"
+      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitNot only supports numeric types, not array",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$bitNot value: nested array",
@@ -375,15 +402,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly"
+      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitNot only supports numeric types, not array",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$bitNot value: empty object",
@@ -397,15 +426,17 @@
       "probe": {}
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly"
+      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitNot only supports numeric types, not object",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$bitNot value: object",
@@ -421,15 +452,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly"
+      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitNot only supports numeric types, not object",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$bitNot value: ISO date string",
@@ -443,15 +476,17 @@
       "probe": "2026-01-15T15:00:00Z"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly"
+      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitNot only supports numeric types, not string",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$bitNot empty arguments",
@@ -463,15 +498,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitNot requires exactly one operand"
+      "message": "$bitNot requires exactly one operand",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $bitNot takes exactly 1 arguments. 0 were passed in.",
       "code": 16020,
       "error": "Location16020"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "$bitNot unknown option",
@@ -485,15 +522,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly"
+      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Failed to optimize pipeline :: caused by :: $bitNot only supports numeric types, not object",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "statistics-mongo-cases.json:84",
@@ -507,14 +546,15 @@
       "value": 5
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"-6\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"-6\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"-6\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "statistics-mongo-cases.json:85",
@@ -530,14 +570,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberLong\": \"-6\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberLong\": \"-6\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberLong\": \"-6\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "statistics-mongo-cases.json:86",
@@ -551,14 +592,15 @@
       "value": -2147483648
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"2147483647\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"2147483647\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"2147483647\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "statistics-mongo-cases.json:87",
@@ -574,14 +616,15 @@
       }
     },
     "srotax": {
-      "bson": "{\"v\": {\"$numberLong\": \"9223372036854775807\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberLong\": \"9223372036854775807\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberLong\": \"9223372036854775807\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "statistics-mongo-cases.json:88",
@@ -595,14 +638,15 @@
       "value": null
     },
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "statistics-mongo-cases.json:89",
@@ -616,15 +660,17 @@
       "value": 5.0
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly"
+      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitNot only supports int and long, not: double.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "statistics-mongo-cases.json:90",
@@ -640,15 +686,17 @@
       }
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly"
+      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitNot only supports int and long, not: decimal.",
       "code": 14,
       "error": "TypeMismatch"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "statistics-mongo-cases.json:91",
@@ -662,15 +710,17 @@
       "value": "5"
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly"
+      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitNot only supports numeric types, not string",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "statistics-mongo-cases.json:92",
@@ -686,15 +736,17 @@
       ]
     },
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly"
+      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Executor error during aggregate command on namespace: fluxion_operator_parity_disposable.$cmd.aggregate :: caused by :: $bitNot only supports numeric types, not array",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "statistics-mongo-cases.json:93",
@@ -708,14 +760,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"-6\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"-6\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"-6\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "statistics-mongo-cases.json:94",
@@ -727,15 +780,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitNot requires exactly one operand"
+      "message": "$bitNot requires exactly one operand",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $bitNot takes exactly 1 arguments. 0 were passed in.",
       "code": 16020,
       "error": "Location16020"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "statistics-mongo-cases.json:95",
@@ -750,15 +805,17 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitNot requires exactly one operand"
+      "message": "$bitNot requires exactly one operand",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Invalid $project :: caused by :: Expression $bitNot takes exactly 1 arguments. 2 were passed in.",
       "code": 16020,
       "error": "Location16020"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   },
   {
     "id": "statistics-mongo-cases.json:96",
@@ -770,14 +827,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": null}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": null}"
     },
     "mongo": {
       "bson": "{\"v\": null}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "statistics-mongo-cases.json:97",
@@ -791,14 +849,15 @@
     },
     "input": {},
     "srotax": {
-      "bson": "{\"v\": {\"$numberInt\": \"-6\"}}",
-      "present": true
+      "present": true,
+      "bson": "{\"v\": {\"$numberInt\": \"-6\"}}"
     },
     "mongo": {
       "bson": "{\"v\": {\"$numberInt\": \"-6\"}}",
       "present": true
     },
-    "status": "EXACT_MATCH"
+    "status": "EXACT_MATCH",
+    "actionableStatus": "MATCH"
   },
   {
     "id": "statistics-mongo-cases.json:98",
@@ -814,14 +873,16 @@
     },
     "input": {},
     "srotax": {
-      "error": "IllegalArgumentException",
-      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly"
+      "message": "$bitNot requires an int32 or int64; use $toInt or $toLong explicitly",
+      "error": "IllegalArgumentException"
     },
     "mongo": {
       "message": "Failed to optimize pipeline :: caused by :: $bitNot only supports numeric types, not array",
       "code": 28765,
       "error": "Location28765"
     },
-    "status": "BOTH_REJECTED"
+    "status": "BOTH_REJECTED",
+    "actionableStatus": "MATCH",
+    "errorParity": "NOT_ESTABLISHED"
   }
 ]

@@ -1,5 +1,6 @@
 """Reader-facing argument descriptions; catalog enum labels never become API values."""
 DESCRIPTIONS = {
+ 'base':'Optional radix from 2 to 36 for string-to-int/long conversion; omit for decimal integer parsing.',
  'input':'Expression supplying the value to process. A field reference such as `"$price"` reads from the current document.',
  'value':'Expression supplying the value to evaluate.', 'number':'Numeric expression. Repeat the argument when the syntax accepts multiple operands.',
  'integer':'Integer expression used in the bitwise operation.', 'expression':'Expression to evaluate as a condition.',
@@ -25,6 +26,7 @@ DESCRIPTIONS = {
  'isoWeekYear':'ISO week-numbering year. Use the ISO fields instead of the calendar year/month/day fields.',
  'isoWeek':'ISO week number.', 'isoDayOfWeek':'ISO weekday number.', 'iso8601':'Boolean selecting ISO week-based output fields.',
  'as':'Literal variable name for the current array item; defaults to `"this"`. Refer to it as `$$name` in the nested expression.',
+ 'limit':'Optional maximum matching items. Use a positive integral value; null or omission means no limit.',
  'cond':'Condition evaluated for each array item. Items with a matching condition are retained.',
  'n':'Positive integer count of elements to return.',
  'body':'Literal function body understood by the engine function implementation.',
@@ -56,6 +58,15 @@ DESCRIPTIONS = {
  'useLongestLength':'Literal boolean. Defaults to `false` (shortest input); `true` uses the longest input and pads shorter inputs.',
 }
 OVERRIDES={
+ ('$function','body'):'Literal JavaScript function definition or single expression. Expressions are wrapped with return; bare statement bodies and multiple statements are unsupported.',
+ ('$function','args'):'Expression resolving to an argument array. Supports literal arrays, field references and computed arrays; null/missing and non-array results fail.',
+ ('$range','start'):'Inclusive start; numeric value exactly representable as int32.',
+ ('$range','end'):'Exclusive end; numeric value exactly representable as int32.',
+ ('$range','step'):'Nonzero numeric increment exactly representable as int32; defaults to 1. Negative values generate descending ranges.',
+ ('$topN','n'):'Nonnegative integral count; zero returns an empty array, null/missing returns null.',
+ ('$topN','sortBy'):'Optional literal sort direction or ordered field-direction object. Omission defaults to ascending order (1).',
+ ('$setField','field'):'Constant string expression naming the field. Document field-path references are rejected; use `$literal` for names beginning with `$`.',
+ ('$unsetField','field'):'Constant string expression naming the field. Document field-path references are rejected; use `$literal` for names beginning with `$`.',
  ('$divide','left'):'Dividend expression.',('$divide','right'):'Divisor expression.',
  ('$subtract','left'):'Expression to subtract from.',('$subtract','right'):'Expression to subtract.',
  ('$pow','left'):'Base expression.',('$pow','right'):'Exponent expression.',

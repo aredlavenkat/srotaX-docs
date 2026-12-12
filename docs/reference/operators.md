@@ -12,9 +12,9 @@ Each page separates SrotaX behavior from an optional MongoDB comparison section.
 | [$acos](operators/acos.md) | Computes inverse cosine. | 22 |
 | [$acosh](operators/acosh.md) | Computes inverse hyperbolic cosine. | 22 |
 | [$add](operators/add.md) | Adds numbers, or adds millisecond offsets to a single date. | 43 |
-| [$allElementsTrue](operators/allElementsTrue.md) | Tests whether every array value is truthy under Fluxion coercion. | 22 |
+| [$allElementsTrue](operators/allElementsTrue.md) | Tests whether every array value is truthy under MongoDB coercion. | 22 |
 | [$and](operators/and.md) | Requires all expression results to be truthy. | 41 |
-| [$anyElementTrue](operators/anyElementTrue.md) | Tests whether any array value is truthy under Fluxion coercion. | 22 |
+| [$anyElementTrue](operators/anyElementTrue.md) | Tests whether any array value is truthy under MongoDB coercion. | 22 |
 | [$arrayElemAt](operators/arrayElemAt.md) | Reads an array item at a positive or negative index. | 42 |
 | [$arrayToObject](operators/arrayToObject.md) | Converts key/value entries into an object. | 22 |
 | [$asin](operators/asin.md) | Computes inverse sine. | 22 |
@@ -55,11 +55,11 @@ Each page separates SrotaX behavior from an optional MongoDB comparison section.
 | [$eq](operators/eq.md) | Tests equality using BSON-aware comparison. | 41 |
 | [$exp](operators/exp.md) | Raises e to the supplied exponent. | 22 |
 | [$expr](operators/expr.md) | Evaluates an expression as a Fluxion passthrough extension. | 22 |
-| [$filter](operators/filter.md) | Keeps array elements satisfying a boolean condition. | 64 |
+| [$filter](operators/filter.md) | Keeps array elements whose condition is truthy, with an optional positive limit. | 64 |
 | [$first](operators/first.md) | Reads the first array element. | 22 |
 | [$firstN](operators/firstN.md) | Returns a new array without changing the source list. | 43 |
 | [$floor](operators/floor.md) | Rounds downward to a whole number. | 22 |
-| [$function](operators/function.md) | Executes a JavaScript function in a restricted GraalJS context. | 61 |
+| [$function](operators/function.md) | Executes a JavaScript function definition or single expression in a restricted GraalJS context. | 61 |
 | [$getField](operators/getField.md) | Reads a named field from an explicit object. | 44 |
 | [$gt](operators/gt.md) | Tests whether the first value is greater. | 41 |
 | [$gte](operators/gte.md) | Tests whether the first value is greater or equal. | 41 |
@@ -106,7 +106,7 @@ Each page separates SrotaX behavior from an optional MongoDB comparison section.
 | [$percentile](operators/percentile.md) | Computes single-document statistics, ignoring nonnumeric values. | 86 |
 | [$pow](operators/pow.md) | Raises the first number to the second power. | 41 |
 | [$radiansToDegrees](operators/radiansToDegrees.md) | Computes conversion from radians to degrees. | 22 |
-| [$range](operators/range.md) | Generates numbers from an inclusive start to an exclusive end. | 41 |
+| [$range](operators/range.md) | Generates int32 values from an inclusive start to an exclusive end; operands must be exactly representable as int32. | 41 |
 | [$reduce](operators/reduce.md) | Folds an array into an accumulated value. | 64 |
 | [$regexFind](operators/regexFind.md) | Finds the first regex match and its UTF-16 index. | 63 |
 | [$regexFindAll](operators/regexFindAll.md) | Finds regex matches and their UTF-16 indexes. | 63 |
@@ -127,9 +127,9 @@ Each page separates SrotaX behavior from an optional MongoDB comparison section.
 | [$sin](operators/sin.md) | Computes sine. | 22 |
 | [$sinh](operators/sinh.md) | Computes hyperbolic sine. | 22 |
 | [$size](operators/size.md) | Counts elements of an array. | 22 |
-| [$slice](operators/slice.md) | Extracts an array segment; negative indexes are not Mongo-compatible. | 60 |
+| [$slice](operators/slice.md) | Extracts an array segment, including negative positions and two-argument negative counts. | 60 |
 | [$sortArray](operators/sortArray.md) | Returns a new array without changing the source list. | 42 |
-| [$split](operators/split.md) | Splits text using a Java regular-expression delimiter. | 41 |
+| [$split](operators/split.md) | Splits text using a literal string delimiter. | 41 |
 | [$sqrt](operators/sqrt.md) | Computes the square root. | 23 |
 | [$startsWith](operators/startsWith.md) | Checks a literal text prefix. | 41 |
 | [$stdDevPop](operators/stdDevPop.md) | Computes single-document statistics, ignoring nonnumeric values. | 81 |
